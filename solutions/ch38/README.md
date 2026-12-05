@@ -8,7 +8,9 @@ Condensed but usable architectures for the six projects in [`book/part-viii/38-m
 
 **Architecture:** `Map<Key, Node>` + doubly linked list (MRU at head, LRU at tail). `get`/`put` splice in O(1).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class ImageLruCache(private val capacity: Int) {
@@ -40,7 +42,7 @@ class ImageLruCache(private val capacity: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class ImageLruCache {
@@ -75,7 +77,7 @@ final class ImageLruCache {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class ImageLruCache {
@@ -120,7 +122,7 @@ class _Node {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class ImageLruCache {
@@ -149,6 +151,9 @@ class ImageLruCache {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Production note:** Prefer `LruCache` / Coil / SDWebImage / `cached_network_image` — still know the DLL+map interview form.
 
 **Android UI, both toolkits:** the cache sits behind one app-wide loader that serves XML screens (`Glide.with(view).load(url).into(imageView)` or Coil `imageView.load(url)`) and Compose screens (Coil `AsyncImage(model = url, …)`) alike — one memory LRU, sized in bytes. The differences are size resolution (measured `ImageView` vs layout constraints) and cancellation (rebinding the `ImageView` / `onViewRecycled` vs leaving composition). Wiring code: [Chapter 18](../../book/part-v/18-caching-strategies.md#in-practice-on-android-imageview-views-vs-asyncimage-compose).
@@ -157,7 +162,9 @@ class ImageLruCache {
 
 ## P2. Autocomplete Trie
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class AutoComplete {
@@ -189,7 +196,7 @@ class AutoComplete {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class AutoComplete {
@@ -221,7 +228,7 @@ final class AutoComplete {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class AutoComplete {
@@ -262,7 +269,7 @@ class _TNode {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class AutoComplete {
@@ -294,13 +301,20 @@ class AutoComplete {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3. Offline-First Feed
 
 **Architecture:** `items: Array<Entity>` + `ids: Set` / `Map<id, index>`; merge pages; diff by identity.
 
-### Kotlin (core)
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*core*
 
 ```kotlin
 data class Entity(val id: String, val body: String)
@@ -336,7 +350,9 @@ class FeedBuffer {
 }
 ```
 
-### Swift / Dart / TypeScript
+#### **Swift**
+
+*/ Dart / TypeScript*
 
 Same shape: ordered array + id set/map; `applyPage` filters unseen ids; `diff` uses set difference on ids and field compare for updates. Keep **stable ids** for list keys (Chapter 19).
 
@@ -391,6 +407,9 @@ final class FeedBuffer {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Android wiring (Views and Compose)
 
 One ViewModel publishes `buffer.snapshot()` as a fresh immutable list; each toolkit renders it. On device you do not call `diff` yourself — `ListAdapter` (DiffUtil) and `LazyColumn` (`key`) derive the edits from identity. `diff` stays as the interview/test form.
@@ -430,7 +449,9 @@ fun FeedList(viewModel: FeedViewModel, listState: LazyListState) {
 
 ## P4. Task Scheduler (Priority Queue)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Task(val id: String, val priority: Int, val seq: Long, val run: () -> Unit)
@@ -454,7 +475,7 @@ class TaskScheduler {
 }
 ```
 
-### Swift
+#### **Swift**
 
 Use a binary heap of `(priority, seq, id)`; higher priority first; lazy cancel set — same as Kotlin.
 
@@ -526,7 +547,7 @@ final class TaskScheduler {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class TaskScheduler {
@@ -600,7 +621,7 @@ class _T {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type T = { id: string; priority: number; seq: number; run: () => void };
@@ -657,11 +678,18 @@ class TaskScheduler {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P5. Navigation Back Stack
 
 ### Four-language core (same API)
+
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class NavStack {
@@ -675,6 +703,8 @@ class NavStack {
 }
 ```
 
+#### **Swift**
+
 ```swift
 final class NavStack {
     private var stack: [String] = []
@@ -686,6 +716,8 @@ final class NavStack {
     func snapshot() -> [String] { stack }
 }
 ```
+
+#### **Dart**
 
 ```dart
 class NavStack {
@@ -701,6 +733,8 @@ class NavStack {
 }
 ```
 
+#### **TypeScript**
+
 ```typescript
 class NavStack {
   private stack: string[] = [];
@@ -714,6 +748,8 @@ class NavStack {
   snapshot() { return this.stack.slice(); }
 }
 ```
+
+<!-- tabs:end -->
 
 ### Android: the same API over the real back stacks
 
@@ -756,7 +792,11 @@ State restoration (the "serialize stack" criterion) is built in on both sides: `
 
 ## P6. Thread-Safe Request Coalescer
 
-### Kotlin (coroutines)
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*coroutines*
 
 ```kotlin
 class Coalescer<T> {
@@ -778,7 +818,9 @@ class Coalescer<T> {
 
 Uses **`coroutineScope` + `Mutex`** — not `GlobalScope` — so work stays structured and cancellable with the caller (ViewModel/`viewModelScope`).
 
-### Swift (actor)
+#### **Swift**
+
+*actor*
 
 ```swift
 actor Coalescer<T> {
@@ -793,7 +835,7 @@ actor Coalescer<T> {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Coalescer<T> {
@@ -807,7 +849,7 @@ class Coalescer<T> {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class Coalescer<T> {
@@ -821,6 +863,9 @@ class Coalescer<T> {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Test idea:** fire 100 parallel `load("x")` with a producer that sleeps 50ms and increments a counter — counter must end at **1**.
 

@@ -47,7 +47,9 @@ Brute force tries every divisor from `min(a, b)` down, or walks the multiples of
 
 **Complexity:** Time O(log min(a, b)), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 tailrec fun gcd(a: Long, b: Long): Long = if (b == 0L) a else gcd(b, a % b)
@@ -58,7 +60,7 @@ fun lcm(a: Long, b: Long): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func gcd(_ a: Int, _ b: Int) -> Int { b == 0 ? a : gcd(b, a % b) }
@@ -70,7 +72,7 @@ func lcm(_ a: Int, _ b: Int) -> Int? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int gcd(int a, int b) => b == 0 ? a : gcd(b, a % b);
@@ -83,7 +85,7 @@ int lcm(int a, int b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function gcd(a: number, b: number): number {
@@ -98,6 +100,9 @@ function lcm(a: number, b: number): number {
   return result;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -115,7 +120,9 @@ Binary exponentiation. Write the exponent in binary. Squaring gives base¹, base
 
 **Complexity:** Time O(log exponent), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun modPow(base: Long, exponent: Long, mod: Long): Long {
@@ -132,7 +139,7 @@ fun modPow(base: Long, exponent: Long, mod: Long): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func modPow(_ base: Int, _ exponent: Int, _ mod: Int) -> Int {
@@ -149,7 +156,7 @@ func modPow(_ base: Int, _ exponent: Int, _ mod: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int modPow(int base, int exponent, int mod) {
@@ -166,7 +173,7 @@ int modPow(int base, int exponent, int mod) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // BigInt: b * b can reach ~1e18, past the 2^53 limit where number loses digits.
@@ -184,6 +191,9 @@ function modPow(base: bigint, exponent: bigint, mod: bigint): bigint {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q3. All Primes up to n (Sieve)
@@ -200,7 +210,9 @@ Flip the question: instead of asking "what divides x?", take each prime `p` and 
 
 **Complexity:** Time O(n log log n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun primesUpTo(n: Int): List<Int> {
@@ -221,7 +233,7 @@ fun primesUpTo(n: Int): List<Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func primesUpTo(_ n: Int) -> [Int] {
@@ -238,7 +250,7 @@ func primesUpTo(_ n: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> primesUpTo(int n) {
@@ -254,7 +266,7 @@ List<int> primesUpTo(int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function primesUpTo(n: number): number[] {
@@ -269,6 +281,9 @@ function primesUpTo(n: number): number[] {
   return primes;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -286,7 +301,9 @@ Return `⌊√x⌋` for any non-negative `Long`, without `Math.sqrt` — for exa
 
 **Complexity:** Time O(log x) — about 32 steps for a `Long`; Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isqrt(x: Long): Long {
@@ -301,7 +318,7 @@ fun isqrt(x: Long): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isqrt(_ x: Int) -> Int {
@@ -316,7 +333,7 @@ func isqrt(_ x: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int isqrt(int x) {
@@ -335,7 +352,7 @@ int isqrt(int x) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // BigInt so the input can be any 64-bit value, like Kotlin's Long.
@@ -350,6 +367,9 @@ function isqrt(x: bigint): bigint {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -367,7 +387,9 @@ The easy version builds the value in a `Long` and checks the range at the end. I
 
 **Complexity:** Time O(length), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun parseIntStrict(s: String): Int? {
@@ -386,7 +408,7 @@ fun parseIntStrict(s: String): Int? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func parseIntStrict(_ s: String) -> Int32? {
@@ -407,7 +429,7 @@ func parseIntStrict(_ s: String) -> Int32? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 const int intMin = -2147483648;                      // 32-bit limits; Dart's own int is 64-bit
@@ -429,7 +451,7 @@ int? parseIntStrict(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const INT_MIN = -2147483648;
@@ -451,6 +473,9 @@ function parseIntStrict(s: string): number | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q6. Fraction to Recurring Decimal (Fee Split Display)
@@ -467,7 +492,9 @@ Do long division. A repeating part starts the moment a **remainder repeats**. Ke
 
 **Complexity:** Time O(d), Space O(d), where d is the denominator
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun fractionToDecimal(numerator: Long, denominator: Long): String {
@@ -496,7 +523,7 @@ fun fractionToDecimal(numerator: Long, denominator: Long): String {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func fractionToDecimal(_ numerator: Int, _ denominator: Int) -> String {
@@ -524,7 +551,7 @@ func fractionToDecimal(_ numerator: Int, _ denominator: Int) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String fractionToDecimal(int numerator, int denominator) {
@@ -552,7 +579,7 @@ String fractionToDecimal(int numerator, int denominator) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // BigInt: |numerator| up to 2^63 is past number's exact range.
@@ -579,6 +606,9 @@ function fractionToDecimal(numerator: bigint, denominator: bigint): string {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q7. Trailing Zeros of n! (Big Number Sanity Check)
@@ -595,7 +625,9 @@ Each trailing zero is a 10 = 2 × 5. There are always more 2s than 5s, so count 
 
 **Complexity:** Time O(log₅ n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun trailingZerosOfFactorial(n: Long): Long {
@@ -610,7 +642,7 @@ fun trailingZerosOfFactorial(n: Long): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func trailingZerosOfFactorial(_ n: Int) -> Int {
@@ -625,7 +657,7 @@ func trailingZerosOfFactorial(_ n: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int trailingZerosOfFactorial(int n) {
@@ -640,7 +672,7 @@ int trailingZerosOfFactorial(int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // BigInt: n can be 10^18, which number cannot hold exactly.
@@ -650,6 +682,9 @@ function trailingZerosOfFactorial(n: bigint): bigint {
   return count;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -667,7 +702,9 @@ It is base 26, but the digits are 1..26 instead of 0..25 — there is no zero. S
 
 **Complexity:** Time O(log₂₆ n) both ways, Space O(length)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun columnTitle(number: Int): String {
@@ -691,7 +728,7 @@ fun columnNumber(title: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func columnTitle(_ number: Int) -> String {
@@ -719,7 +756,7 @@ func columnNumber(_ title: String) -> Int? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 const int int32Max = 2147483647;                     // same limit as Kotlin's Int
@@ -749,7 +786,7 @@ int columnNumber(String title) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const INT32_MAX = 2147483647;                       // same limit as Kotlin's Int
@@ -780,6 +817,9 @@ function columnNumber(title: string): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q9. Do Two Signature Fields Overlap? (Field Placement Check)
@@ -796,7 +836,9 @@ The shared part is itself a box: left edge = the bigger left, right edge = the s
 
 **Complexity:** Time O(1), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Box(val left: Int, val top: Int, val right: Int, val bottom: Int)
@@ -808,7 +850,7 @@ fun overlapArea(a: Box, b: Box): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Box { let left: Int32; let top: Int32; let right: Int32; let bottom: Int32 }
@@ -820,7 +862,7 @@ func overlapArea(_ a: Box, _ b: Box) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -837,7 +879,7 @@ int overlapArea(Box a, Box b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Box = { left: number; top: number; right: number; bottom: number };
@@ -848,6 +890,9 @@ function overlapArea(a: Box, b: Box): number {
   return width > 0 && height > 0 ? width * height : 0;   // touching edges don't overlap
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -865,7 +910,9 @@ Only one number matters: `scale = viewWidthPx / pageWidthPt`. Page → screen: `
 
 **Complexity:** Time O(1) per point, Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // PDF: points (1/72 inch), origin bottom-left, y grows up. Screen: pixels, origin top-left, y grows down.
@@ -880,7 +927,7 @@ data class PageMapping(val pageWidthPt: Double, val pageHeightPt: Double, val vi
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 // PDF: points (1/72 inch), origin bottom-left, y grows up. Screen: pixels, origin top-left, y grows down.
@@ -900,7 +947,7 @@ struct PageMapping {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 // PDF: points (1/72 inch), origin bottom-left, y grows up. Screen: pixels, origin top-left, y grows down.
@@ -918,7 +965,7 @@ class PageMapping {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // PDF: points, origin bottom-left, y up. Screen: pixels, origin top-left, y down.
@@ -943,6 +990,9 @@ class PageMapping {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q11. Short IDs in Base 62 (Signing Link Codes)
@@ -959,7 +1009,9 @@ Same as writing a number in decimal, with 62 digits instead of 10: take `value %
 
 **Complexity:** Time O(log₆₂ n), Space O(length)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 private const val ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
@@ -986,7 +1038,7 @@ fun fromBase62(text: String): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 private let alphabet = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
@@ -1017,7 +1069,7 @@ func fromBase62(_ text: String) -> Int? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 const String alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -1045,7 +1097,7 @@ int fromBase62(String text) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -1072,6 +1124,9 @@ function fromBase62(text: string): bigint {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q12. Random Sample from a Stream (Reservoir Sampling of Audit Events)
@@ -1088,7 +1143,9 @@ Brute force stores everything, shuffles, takes `k` — O(n) memory. Better: keep
 
 **Complexity:** Time O(n), Space O(k), one pass
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import kotlin.random.Random
@@ -1107,7 +1164,7 @@ fun <T> reservoirSample(items: Sequence<T>, k: Int, random: Random = Random.Defa
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func reservoirSample<T, S: Sequence, G: RandomNumberGenerator>(
@@ -1126,7 +1183,7 @@ func reservoirSample<T, S: Sequence, G: RandomNumberGenerator>(
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -1148,7 +1205,7 @@ List<T> reservoirSample<T>(Iterable<T> items, int k, [Random? random]) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // rand() returns a float in [0, 1); pass a seeded one in tests.
@@ -1166,6 +1223,9 @@ function reservoirSample<T>(items: Iterable<T>, k: number, rand: () => number = 
   return reservoir;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

@@ -27,7 +27,9 @@ Protect a mutable `Int` so concurrent increments cannot lose updates. Options: *
 
 Badge counts, analytics event tallies, in-flight request counters. Keep critical sections tiny — never do I/O under the lock. UI reads should hop to the main thread *after* reading a snapshot.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.util.concurrent.atomic.AtomicInteger
@@ -48,7 +50,7 @@ class MutexCounter {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 actor SafeCounter {
@@ -74,7 +76,7 @@ final class QueueCounter {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:async';
@@ -103,7 +105,7 @@ class SerialCounter {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class SerialCounter {
@@ -123,6 +125,9 @@ class SerialCounter {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -148,7 +153,9 @@ Maintain a FIFO buffer with capacity `C`. **Put/send** waits (blocks or suspends
 
 Image decode pipelines, WebSocket fan-in, log shippers. Bound buffers to tens or hundreds of chunks; drop or sample telemetry if losing data is acceptable. Prefer structured concurrency cancellation so suspended senders do not leak.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.util.concurrent.locks.ReentrantLock
@@ -183,7 +190,8 @@ fun <T> boundedChannel(capacity: Int) = Channel<T>(capacity)
 // producer: channel.send(x)  // suspends when full
 // consumer: channel.receive() / for (x in channel)
 ```
-### Swift
+
+#### **Swift**
 
 ```swift
 actor BoundedAsyncQueue<T> {
@@ -230,7 +238,7 @@ actor BoundedAsyncQueue<T> {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:async';
@@ -276,7 +284,7 @@ class BoundedAsyncQueue<T> {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class BoundedAsyncQueue<T> {
@@ -315,6 +323,9 @@ class BoundedAsyncQueue<T> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Detect if a race explanation is correct
@@ -347,7 +358,9 @@ Short design answers. No full apps required; counter/queue code above is the cod
 
 Interviewers care that you spot **shared mutable state** and **compound actions**, not that you recite lock bitmasks. Prefer confinement and structured concurrency on iOS/Android over sprinkling locks everywhere.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 enum class Verdict { CORRECT, INCORRECT }
@@ -362,7 +375,7 @@ fun grade(explanationId: String): Verdict = when (explanationId) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 enum Verdict { case correct, incorrect }
@@ -381,7 +394,7 @@ func grade(_ explanationId: String) throws -> Verdict {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 enum Verdict { correct, incorrect }
@@ -395,6 +408,9 @@ Verdict grade(String explanationId) => switch (explanationId) {
       _ => throw ArgumentError('unknown'),
     };
 ```
+
+<!-- tabs:end -->
+
 
 ### Optional tiny “quiz harness” (TypeScript)
 

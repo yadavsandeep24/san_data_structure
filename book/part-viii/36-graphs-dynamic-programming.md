@@ -36,7 +36,9 @@ Scan the grid. At each unvisited `1`, flood its island with an **explicit stack*
 
 **Complexity:** Time O(R·C), Space O(R·C) worst-case stack
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxAreaOfIsland(grid: Array<IntArray>): Int {
@@ -68,7 +70,7 @@ fun maxAreaOfIsland(grid: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxAreaOfIsland(_ grid: [[Int]]) -> Int {
@@ -98,7 +100,7 @@ func maxAreaOfIsland(_ grid: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int maxAreaOfIsland(List<List<int>> grid) {
@@ -129,7 +131,7 @@ int maxAreaOfIsland(List<List<int>> grid) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxAreaOfIsland(grid: number[][]): number {
@@ -161,6 +163,9 @@ function maxAreaOfIsland(grid: number[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** Use an explicit stack rather than recursion: a 1000×1000 all-ones grid would overflow the default thread stack on Android. The Kotlin, Dart and TypeScript versions change the grid in place, so pass in a copy if the UI still renders the original; Swift arrays are values, so the Swift version works on a local copy.
 
 ---
@@ -183,7 +188,9 @@ Run a **multi-source BFS**: enqueue every `2` at once and process the queue laye
 
 **Complexity:** Time O(R·C), Space O(R·C)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun orangesRotting(grid: Array<IntArray>): Int {
@@ -216,7 +223,7 @@ fun orangesRotting(grid: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func orangesRotting(_ grid: [[Int]]) -> Int {
@@ -251,7 +258,7 @@ func orangesRotting(_ grid: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int orangesRotting(List<List<int>> grid) {
@@ -288,7 +295,7 @@ int orangesRotting(List<List<int>> grid) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function orangesRotting(grid: number[][]): number {
@@ -322,6 +329,9 @@ function orangesRotting(grid: number[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q3. Pacific Atlantic Water Flow (Map Tiles Draining to Both Coasts)
@@ -342,7 +352,9 @@ Brute force: from every cell, search downhill and check which oceans it touches,
 
 **Complexity:** Time O(R·C), Space O(R·C)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun pacificAtlantic(heights: Array<IntArray>): List<List<Int>> {
@@ -378,7 +390,7 @@ fun pacificAtlantic(heights: Array<IntArray>): List<List<Int>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func pacificAtlantic(_ heights: [[Int]]) -> [[Int]] {
@@ -410,7 +422,7 @@ func pacificAtlantic(_ heights: [[Int]]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> pacificAtlantic(List<List<int>> heights) {
@@ -449,7 +461,7 @@ List<List<int>> pacificAtlantic(List<List<int>> heights) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function pacificAtlantic(heights: number[][]): number[][] {
@@ -484,6 +496,9 @@ function pacificAtlantic(heights: number[][]): number[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** This multi-source reverse search is a useful trick in its own right: whenever you are asked "which cells can reach X?", start from X once instead of starting from every cell.
 
 ---
@@ -506,7 +521,9 @@ Invert the question. Flood from every border `O` and mark those cells `S` (safe)
 
 **Complexity:** Time O(R·C), Space O(R·C) worst-case stack
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun solve(board: Array<CharArray>) {
@@ -536,7 +553,7 @@ fun solve(board: Array<CharArray>) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func solve(_ board: inout [[Character]]) {
@@ -562,7 +579,7 @@ func solve(_ board: inout [[Character]]) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void solve(List<List<String>> board) {
@@ -598,7 +615,7 @@ void solve(List<List<String>> board) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function solve(board: string[][]): void {
@@ -622,6 +639,9 @@ function solve(board: string[][]): void {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** A paint-bucket tool on a large bitmap should run this on a background thread. On Android, post the finished `Bitmap` to an `ImageView`, or in Compose swap the `ImageBitmap` held in state, so the canvas never shows a half-filled frame.
 
 ---
@@ -644,7 +664,9 @@ A tree has exactly **n − 1 edges**, so reject any other count straight away. T
 
 **Complexity:** Time O(n · α(n)), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun validTree(n: Int, edges: Array<IntArray>): Boolean {
@@ -675,7 +697,7 @@ fun validTree(n: Int, edges: Array<IntArray>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func validTree(_ n: Int, _ edges: [[Int]]) -> Bool {
@@ -705,7 +727,7 @@ func validTree(_ n: Int, _ edges: [[Int]]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool validTree(int n, List<List<int>> edges) {
@@ -735,7 +757,7 @@ bool validTree(int n, List<List<int>> edges) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function validTree(n: number, edges: number[][]): boolean {
@@ -764,6 +786,9 @@ function validTree(n: number, edges: number[][]): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** Validate server-sent hierarchies (folders, comment threads, org charts) before rendering an expandable tree. A cycle there turns into an infinite recursion in the tree adapter.
 
 ---
@@ -787,7 +812,9 @@ Brute force: recurse over both choices from both starts, O(2^n).
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minCostClimbingStairs(cost: IntArray): Int {
@@ -802,7 +829,7 @@ fun minCostClimbingStairs(cost: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minCostClimbingStairs(_ cost: [Int]) -> Int {
@@ -816,7 +843,7 @@ func minCostClimbingStairs(_ cost: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int minCostClimbingStairs(List<int> cost) {
@@ -830,7 +857,7 @@ int minCostClimbingStairs(List<int> cost) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minCostClimbingStairs(cost: number[]): number {
@@ -843,6 +870,9 @@ function minCostClimbingStairs(cost: number[]): number {
   return oneBack;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -866,7 +896,9 @@ The first and last slots cannot both be taken, so solve the **linear** problem t
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun rob(nums: IntArray): Int {
@@ -885,7 +917,7 @@ fun rob(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func rob(_ nums: [Int]) -> Int {
@@ -903,7 +935,7 @@ func rob(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int rob(List<int> nums) {
@@ -922,7 +954,7 @@ int rob(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function rob(nums: number[]): number {
@@ -939,6 +971,9 @@ function rob(nums: number[]): number {
   return Math.max(robLine(0, nums.length - 2), robLine(1, nums.length - 1));
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -961,7 +996,9 @@ Brute force: recursive split into 1- or 2-digit pieces, O(2^n).
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun numDecodings(s: String): Int {
@@ -979,7 +1016,7 @@ fun numDecodings(s: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func numDecodings(_ s: String) -> Int {
@@ -999,7 +1036,7 @@ func numDecodings(_ s: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int numDecodings(String s) {
@@ -1017,7 +1054,7 @@ int numDecodings(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function numDecodings(s: string): number {
@@ -1034,6 +1071,9 @@ function numDecodings(s: string): number {
   return prev1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -1055,7 +1095,9 @@ Brute force: O(n²) DP where `dp[i] = 1 + max(dp[j])` over `j < i` with `a[j] < 
 
 **Complexity:** Time O(n log n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun lengthOfLIS(nums: IntArray): Int {
@@ -1075,7 +1117,7 @@ fun lengthOfLIS(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func lengthOfLIS(_ nums: [Int]) -> Int {
@@ -1092,7 +1134,7 @@ func lengthOfLIS(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int lengthOfLIS(List<int> nums) {
@@ -1117,7 +1159,7 @@ int lengthOfLIS(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function lengthOfLIS(nums: number[]): number {
@@ -1134,6 +1176,9 @@ function lengthOfLIS(nums: number[]): number {
   return tails.length;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** `tails` is not itself an LIS. If the UI must highlight the actual days, also store a predecessor index for each element and walk back from the end.
 
@@ -1158,7 +1203,9 @@ Brute force: recursion over the next top-up, exponential.
 
 **Complexity:** Time O(target · |nums|), Space O(target)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun combinationSum4(nums: IntArray, target: Int): Long {
@@ -1171,7 +1218,7 @@ fun combinationSum4(nums: IntArray, target: Int): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func combinationSum4(_ nums: [Int], _ target: Int) -> Int {
@@ -1184,7 +1231,7 @@ func combinationSum4(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int combinationSum4(List<int> nums, int target) {
@@ -1199,7 +1246,7 @@ int combinationSum4(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function combinationSum4(nums: number[], target: number): bigint {
@@ -1211,6 +1258,9 @@ function combinationSum4(nums: number[], target: number): bigint {
   return ways[target];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -1233,7 +1283,9 @@ Brute force: enumerate subsequences of one string, O(2^n · m).
 
 **Complexity:** Time O(n·m), Space O(m)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestCommonSubsequence(a: String, b: String): Int {
@@ -1250,7 +1302,7 @@ fun longestCommonSubsequence(a: String, b: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func longestCommonSubsequence(_ a: String, _ b: String) -> Int {
@@ -1268,7 +1320,7 @@ func longestCommonSubsequence(_ a: String, _ b: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int longestCommonSubsequence(String a, String b) {
@@ -1285,7 +1337,7 @@ int longestCommonSubsequence(String a, String b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestCommonSubsequence(a: string, b: string): number {
@@ -1301,6 +1353,9 @@ function longestCommonSubsequence(a: string, b: string): number {
   return dp[b.length];
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** List diffing is built on the same idea. `DiffUtil` (RecyclerView / `ListAdapter`) uses Myers' algorithm, which finds a shortest edit script, the dual of an LCS. Compose's `LazyColumn` instead relies on stable `key`s to match items. Either way, the work belongs off the main thread for long lists.
 
@@ -1325,7 +1380,9 @@ Brute force: recursion over buy/sell/skip choices, O(2^n).
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxProfit(prices: IntArray): Int {
@@ -1342,7 +1399,7 @@ fun maxProfit(prices: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxProfit(_ prices: [Int]) -> Int {
@@ -1359,7 +1416,7 @@ func maxProfit(_ prices: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int maxProfit(List<int> prices) {
@@ -1376,7 +1433,7 @@ int maxProfit(List<int> prices) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxProfit(prices: number[]): number {
@@ -1392,6 +1449,9 @@ function maxProfit(prices: number[]): number {
   return Math.max(sold, rest);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -1414,7 +1474,9 @@ Brute force: recursion over how many of each coin to use, exponential.
 
 **Complexity:** Time O(amount · |coins|), Space O(amount)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun change(amount: Int, coins: IntArray): Int {
@@ -1427,7 +1489,7 @@ fun change(amount: Int, coins: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func change(_ amount: Int, _ coins: [Int]) -> Int {
@@ -1440,7 +1502,7 @@ func change(_ amount: Int, _ coins: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int change(int amount, List<int> coins) {
@@ -1455,7 +1517,7 @@ int change(int amount, List<int> coins) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function change(amount: number, coins: number[]): number {
@@ -1467,6 +1529,9 @@ function change(amount: number, coins: number[]): number {
   return ways[amount];
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Real money should be held in minor units (paise or cents) as integers, never `Double`. See [Ch 39](../part-ix/39-money-idempotency-reliability.md).
 
@@ -1492,7 +1557,9 @@ Let `P` be the plus group: `P - (total - P) = target`, so `P = (total + target) 
 
 **Complexity:** Time O(n · P), Space O(P)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import kotlin.math.abs
@@ -1510,7 +1577,7 @@ fun findTargetSumWays(nums: IntArray, target: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findTargetSumWays(_ nums: [Int], _ target: Int) -> Int {
@@ -1527,7 +1594,7 @@ func findTargetSumWays(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findTargetSumWays(List<int> nums, int target) {
@@ -1545,7 +1612,7 @@ int findTargetSumWays(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findTargetSumWays(nums: number[], target: number): number {
@@ -1560,6 +1627,9 @@ function findTargetSumWays(nums: number[], target: number): number {
   return ways[want];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

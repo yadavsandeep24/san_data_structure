@@ -86,7 +86,9 @@ Input: timestamps sorted ascending, possibly with repeats from a retried sync. K
 
 Invariant: `a[0 until write]` holds the unique values seen so far. The last kept value is `a[write - 1]`.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun dedupeSortedInPlace(a: IntArray): Int {
@@ -102,7 +104,7 @@ fun dedupeSortedInPlace(a: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func dedupeSortedInPlace(_ a: inout [Int]) -> Int {
@@ -116,7 +118,7 @@ func dedupeSortedInPlace(_ a: inout [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int dedupeSortedInPlace(List<int> a) {
@@ -132,7 +134,7 @@ int dedupeSortedInPlace(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function dedupeSortedInPlace(a: number[]): number {
@@ -148,6 +150,8 @@ function dedupeSortedInPlace(a: number[]): number {
 }
 ```
 
+<!-- tabs:end -->
+
 **Complexity:** O(n) time, O(1) extra space. **Mobile note:** this is safe to run on the main thread for a few thousand items. The point is that it allocates nothing, so a scroll-time GC pause can't happen.
 
 ---
@@ -158,7 +162,9 @@ function dedupeSortedInPlace(a: number[]): number {
 
 Invariant: `query[0 until qi]` has been matched, in order, inside `name[0 until ni]`.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isSubsequence(query: String, name: String): Boolean {
@@ -171,7 +177,7 @@ fun isSubsequence(query: String, name: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isSubsequence(_ query: String, _ name: String) -> Bool {
@@ -185,7 +191,7 @@ func isSubsequence(_ query: String, _ name: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isSubsequence(String query, String name) {
@@ -199,7 +205,7 @@ bool isSubsequence(String query, String name) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isSubsequence(query: string, name: string): boolean {
@@ -213,11 +219,17 @@ function isSubsequence(query: string, name: string): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
 **Complexity:** O(|name|) time, O(1) extra space (the Swift version builds an array from the short query, which costs O(|query|)). **Mobile note:** Dart and TypeScript compare UTF-16 code units. That's fine for Latin names, but it splits emoji and some scripts. Chapter 26 covers grapheme-safe comparison.
 
 ---
 
 ## Worked example 3: middle of a linked list (fast/slow)
+
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Node(val value: Int, var next: Node? = null)
@@ -232,6 +244,67 @@ fun middleNode(head: Node?): Node? {
     return slow // for even length, the second of the two middles
 }
 ```
+
+#### **Swift**
+
+```swift
+final class Node {
+    let value: Int
+    var next: Node?
+    init(_ value: Int, _ next: Node? = nil) { self.value = value; self.next = next }
+}
+
+func middleNode(_ head: Node?) -> Node? {
+    var slow = head
+    var fast = head
+    while let f = fast, let afterF = f.next {
+        slow = slow?.next
+        fast = afterF.next
+    }
+    return slow // for even length, the second of the two middles
+}
+```
+
+#### **Dart**
+
+```dart
+class Node {
+  final int value;
+  Node? next;
+  Node(this.value, [this.next]);
+}
+
+Node? middleNode(Node? head) {
+  var slow = head;
+  var fast = head;
+  while (fast != null && fast.next != null) {
+    slow = slow!.next;
+    fast = fast.next!.next;
+  }
+  return slow; // for even length, the second of the two middles
+}
+```
+
+#### **TypeScript**
+
+```typescript
+// Named ListNode because `Node` clashes with the DOM's global Node type.
+class ListNode {
+  constructor(public value: number, public next: ListNode | null = null) {}
+}
+
+function middleNode(head: ListNode | null): ListNode | null {
+  let slow = head;
+  let fast = head;
+  while (fast !== null && fast.next !== null) {
+    slow = slow!.next;
+    fast = fast.next.next;
+  }
+  return slow; // for even length, the second of the two middles
+}
+```
+
+<!-- tabs:end -->
 
 The same skeleton detects a cycle: if `fast` ever lands on the same node as `slow`, there is a loop (Chapter 4, Floyd's algorithm). Starting `fast` k steps ahead finds the k-th node from the end in one pass ([Ch 34 Q2](../part-viii/34-linked-lists-trees.md)).
 

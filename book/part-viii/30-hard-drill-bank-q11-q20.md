@@ -18,7 +18,9 @@ Expand right; shrink left while distinct count > k; track best length.
 
 **Complexity:** Time O(n), Space O(|Σ|)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun lengthOfLongestSubstringKDistinct(s: String, k: Int): Int {
@@ -39,7 +41,7 @@ fun lengthOfLongestSubstringKDistinct(s: String, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func lengthOfLongestSubstringKDistinct(_ s: String, _ k: Int) -> Int {
@@ -61,7 +63,7 @@ func lengthOfLongestSubstringKDistinct(_ s: String, _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int lengthOfLongestSubstringKDistinct(String s, int k) {
@@ -81,7 +83,7 @@ int lengthOfLongestSubstringKDistinct(String s, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function lengthOfLongestSubstringKDistinct(s: string, k: number): number {
@@ -101,6 +103,9 @@ function lengthOfLongestSubstringKDistinct(s: string, k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q12. Edit Distance
@@ -117,7 +122,9 @@ Classic Levenshtein 2-row DP.
 
 **Complexity:** Time O(mn), Space O(min(m,n))
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minDistance(word1: String, word2: String): Int {
@@ -137,7 +144,7 @@ fun minDistance(word1: String, word2: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minDistance(_ word1: String, _ word2: String) -> Int {
@@ -158,7 +165,7 @@ func minDistance(_ word1: String, _ word2: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -180,7 +187,7 @@ int minDistance(String word1, String word2) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minDistance(word1: string, word2: string): number {
@@ -200,6 +207,9 @@ function minDistance(word1: string, word2: string): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q13. Binary Tree Maximum Path Sum
@@ -216,7 +226,9 @@ For each node return gain if path continues upward: `val + max(0, left, right)`.
 
 **Complexity:** Time O(n), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxPathSum(root: TreeNode?): Int {
@@ -233,7 +245,7 @@ fun maxPathSum(root: TreeNode?): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxPathSum(_ root: TreeNode?) -> Int {
@@ -250,7 +262,7 @@ func maxPathSum(_ root: TreeNode?) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -270,7 +282,7 @@ int maxPathSum(TreeNode root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxPathSum(root: TreeNode | null): number {
@@ -286,6 +298,9 @@ function maxPathSum(root: TreeNode | null): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -303,7 +318,9 @@ Max-heap (lower half) + min-heap (upper); balance sizes.
 
 **Complexity:** add O(log n), median O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class MedianFinder {
@@ -322,7 +339,7 @@ class MedianFinder {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class MedianFinder {
@@ -344,7 +361,7 @@ final class MedianFinder {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class MedianFinder {
@@ -369,7 +386,7 @@ class MedianFinder {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MedianFinder {
@@ -404,6 +421,9 @@ class MedianFinder {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Say in interview:** “Production code uses binary heaps for O(log n) `addNum`; Kotlin above uses `PriorityQueue`; the Swift/Dart/TS versions use sorted inserts for clarity.” Binary-heap TypeScript version: [`solutions/ch30`](../../solutions/ch30/README.md#q14-find-median-from-data-stream-typescript-two-heap-or-swift-or-dart).
 
 ---
@@ -422,7 +442,9 @@ Union emails that co-occur; map email → name; group by root; sort.
 
 **Complexity:** Time ~O(E α(n) + E log E), Space O(E)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun accountsMerge(accounts: List<List<String>>): List<List<String>> {
@@ -455,7 +477,7 @@ fun accountsMerge(accounts: List<List<String>>): List<List<String>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func accountsMerge(_ accounts: [[String]]) -> [[String]] {
@@ -485,7 +507,7 @@ func accountsMerge(_ accounts: [[String]]) -> [[String]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<String>> accountsMerge(List<List<String>> accounts) {
@@ -521,7 +543,7 @@ List<List<String>> accountsMerge(List<List<String>> accounts) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function accountsMerge(accounts: string[][]): string[][] {
@@ -554,6 +576,9 @@ function accountsMerge(accounts: string[][]): string[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q16. Regular Expression Matching
@@ -570,7 +595,9 @@ Implement `.` and `*` matching full string (LeetCode 10). Framing: validate mask
 
 **Complexity:** Time O(mn), Space O(mn) (compressible)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isMatch(s: String, p: String): Boolean {
@@ -592,7 +619,7 @@ fun isMatch(s: String, p: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isMatch(_ s: String, _ p: String) -> Bool {
@@ -617,7 +644,7 @@ func isMatch(_ s: String, _ p: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isMatch(String s, String p) {
@@ -641,7 +668,7 @@ bool isMatch(String s, String p) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isMatch(s: string, p: string): boolean {
@@ -663,6 +690,9 @@ function isMatch(s: string, p: string): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q17. Bus Routes (Hard BFS)
@@ -679,7 +709,9 @@ Map stop → buses. BFS buses (or stops with bus-count). Mark visited buses.
 
 **Complexity:** Time O(Σ |route|), Space O(Σ |route|)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun numBusesToDestination(routes: Array<IntArray>, source: Int, target: Int): Int {
@@ -711,7 +743,7 @@ fun numBusesToDestination(routes: Array<IntArray>, source: Int, target: Int): In
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func numBusesToDestination(_ routes: [[Int]], _ source: Int, _ target: Int) -> Int {
@@ -742,7 +774,7 @@ func numBusesToDestination(_ routes: [[Int]], _ source: Int, _ target: Int) -> I
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int numBusesToDestination(List<List<int>> routes, int source, int target) {
@@ -776,7 +808,7 @@ int numBusesToDestination(List<List<int>> routes, int source, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function numBusesToDestination(routes: number[][], source: number, target: number): number {
@@ -809,6 +841,9 @@ function numBusesToDestination(routes: number[][], source: number, target: numbe
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q18. Parallel Courses or Minimum Semesters
@@ -825,7 +860,9 @@ Kahn by layers; each layer = one semester.
 
 **Complexity:** Time O(V+E), Space O(V+E)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minimumSemesters(n: Int, relations: Array<IntArray>): Int {
@@ -851,7 +888,7 @@ fun minimumSemesters(n: Int, relations: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minimumSemesters(_ n: Int, _ relations: [[Int]]) -> Int {
@@ -879,7 +916,7 @@ func minimumSemesters(_ n: Int, _ relations: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int minimumSemesters(int n, List<List<int>> relations) {
@@ -906,7 +943,7 @@ int minimumSemesters(int n, List<List<int>> relations) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minimumSemesters(n: number, relations: number[][]): number {
@@ -929,6 +966,9 @@ function minimumSemesters(n: number, relations: number[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q19. Design Hit Counter (Rate Limit Window)
@@ -945,7 +985,9 @@ Queue of timestamps; on get, drop `< t-299`. Optional: bucket by second.
 
 **Complexity:** hit O(1) amortized, getHits O(k) expired pops
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class HitCounter {
@@ -958,7 +1000,7 @@ class HitCounter {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class HitCounter {
@@ -971,7 +1013,7 @@ final class HitCounter {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -988,7 +1030,7 @@ class HitCounter {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class HitCounter {
@@ -1000,6 +1042,9 @@ class HitCounter {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -1019,7 +1064,9 @@ Build graph on currencies; Bellman-Ford `|V|` relaxations; if an extra relaxatio
 
 **Complexity:** Time O(V·E), Space O(V+E)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun hasArbitrage(pairs: List<Triple<String, String, Double>>): Boolean {
@@ -1039,7 +1086,7 @@ fun hasArbitrage(pairs: List<Triple<String, String, Double>>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 import Foundation
@@ -1060,7 +1107,7 @@ func hasArbitrage(_ pairs: [(String, String, Double)]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -1090,7 +1137,7 @@ bool hasArbitrage(List<(String, String, double)> pairs) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function hasArbitrage(pairs: [string, string, number][]): boolean {
@@ -1108,6 +1155,9 @@ function hasArbitrage(pairs: [string, string, number][]): boolean {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Interview talk track:** never multiply many floats of rates for the decision — use logs; still treat rates as market data with tolerances (`1e-12`). Client apps rarely run arbitrage scanners; the question tests graph fluency under a money story.
 

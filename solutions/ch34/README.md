@@ -20,7 +20,9 @@ Full **Kotlin + TypeScript** solutions live inline in [`book/part-viii/34-linked
 
 ## Shared node classes (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 final class ListNode {
@@ -37,7 +39,7 @@ final class TreeNode {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class ListNode {
@@ -54,11 +56,16 @@ class TreeNode {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q1 — Reorder list (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func reorderList(_ head: ListNode?) {
@@ -77,7 +84,7 @@ func reorderList(_ head: ListNode?) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void reorderList(ListNode? head) {
@@ -107,11 +114,16 @@ void reorderList(ListNode? head) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q10 — Kth smallest element in a BST (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func kthSmallest(_ root: TreeNode?, _ k: Int) -> Int {
@@ -128,7 +140,7 @@ func kthSmallest(_ root: TreeNode?, _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int kthSmallest(TreeNode? root, int k) {
@@ -148,11 +160,16 @@ int kthSmallest(TreeNode? root, int k) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q11 — Construct tree from preorder + inorder (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func buildTree(_ preorder: [Int], _ inorder: [Int]) -> TreeNode? {
@@ -171,7 +188,7 @@ func buildTree(_ preorder: [Int], _ inorder: [Int]) -> TreeNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 TreeNode? buildTree(List<int> preorder, List<int> inorder) {
@@ -189,6 +206,9 @@ TreeNode? buildTree(List<int> preorder, List<int> inorder) {
   return build(0, inorder.length - 1);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

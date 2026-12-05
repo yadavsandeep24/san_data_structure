@@ -18,7 +18,9 @@ DFS/BFS/Union-Find over unvisited nodes; each start increments count.
 
 **Complexity:** Time O(n²) for matrix, Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findCircleNum(isConnected: Array<IntArray>): Int {
@@ -34,7 +36,7 @@ fun findCircleNum(isConnected: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findCircleNum(_ isConnected: [[Int]]) -> Int {
@@ -50,7 +52,7 @@ func findCircleNum(_ isConnected: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findCircleNum(List<List<int>> isConnected) {
@@ -70,7 +72,7 @@ int findCircleNum(List<List<int>> isConnected) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findCircleNum(isConnected: number[][]): number {
@@ -86,6 +88,9 @@ function findCircleNum(isConnected: number[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q22. Clone Graph
 
 **Topic:** Graphs BFS/DFS
@@ -100,7 +105,9 @@ Hash map `old → new`. DFS/BFS: create clone, then wire neighbors via map.
 
 **Complexity:** Time O(V+E), Space O(V)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class GraphNode(var `val`: Int, val neighbors: MutableList<GraphNode> = mutableListOf())
@@ -118,7 +125,7 @@ fun cloneGraph(node: GraphNode?): GraphNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class GraphNode {
@@ -140,7 +147,7 @@ func cloneGraph(_ node: GraphNode?) -> GraphNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class GraphNode {
@@ -161,7 +168,7 @@ GraphNode? cloneGraph(GraphNode? node) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class GraphNode {
@@ -182,6 +189,9 @@ function cloneGraph(node: GraphNode | null): GraphNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q23. Course Schedule (Cycle Detect)
 
 **Topic:** Graphs BFS/DFS
@@ -196,7 +206,9 @@ Build adj + indegree; Kahn’s BFS topological sort; if processed < n ⇒ cycle.
 
 **Complexity:** Time O(V+E), Space O(V+E)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun canFinish(numCourses: Int, prerequisites: Array<IntArray>): Boolean {
@@ -214,7 +226,7 @@ fun canFinish(numCourses: Int, prerequisites: Array<IntArray>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func canFinish(_ numCourses: Int, _ prerequisites: [[Int]]) -> Bool {
@@ -232,7 +244,7 @@ func canFinish(_ numCourses: Int, _ prerequisites: [[Int]]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -252,7 +264,7 @@ bool canFinish(int numCourses, List<List<int>> prerequisites) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function canFinish(numCourses: number, prerequisites: number[][]): boolean {
@@ -270,6 +282,9 @@ function canFinish(numCourses: number, prerequisites: number[][]): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q24. Shortest Path in Unweighted Graph
 
 **Topic:** Graphs BFS/DFS
@@ -284,7 +299,9 @@ BFS; first time reaching `end` is minimal hops. Mark seen on enqueue.
 
 **Complexity:** Time O(V+E), Space O(V)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun shortestPath(g: Map<Int, List<Int>>, start: Int, end: Int): Int {
@@ -306,7 +323,7 @@ fun shortestPath(g: Map<Int, List<Int>>, start: Int, end: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func shortestPath(_ g: [Int: [Int]], _ start: Int, _ end: Int) -> Int {
@@ -329,7 +346,7 @@ func shortestPath(_ g: [Int: [Int]], _ start: Int, _ end: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int shortestPath(Map<int, List<int>> g, int start, int end) {
@@ -352,7 +369,7 @@ int shortestPath(Map<int, List<int>> g, int start, int end) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function shortestPath(g: Map<number, number[]>, start: number, end: number): number {
@@ -375,6 +392,9 @@ function shortestPath(g: Map<number, number[]>, start: number, end: number): num
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q25. Kth Largest Element
 
 **Topic:** Heaps
@@ -389,7 +409,9 @@ Size-k min-heap of largest values; root is answer. Or QuickSelect average O(n).
 
 **Complexity:** Time O(n log k), Space O(k)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findKthLargest(nums: IntArray, k: Int): Int {
@@ -402,7 +424,7 @@ fun findKthLargest(nums: IntArray, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 // Min-heap via array for interview clarity
@@ -435,7 +457,7 @@ func findKthLargest(_ nums: [Int], _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 // Min-heap via list for interview clarity
@@ -467,7 +489,7 @@ int findKthLargest(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // Min-heap via array for interview clarity
@@ -499,6 +521,9 @@ function findKthLargest(nums: number[], k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q26. Merge K Sorted Lists (Feed Merge)
 
 **Topic:** Heaps
@@ -513,7 +538,9 @@ Min-heap of current heads keyed by value; pop, append, push next. The Dart/TS sk
 
 **Complexity:** Time O(N log k), Space O(k) (heap) or O(1) extra beyond output for pairwise merge
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun mergeKLists(lists: Array<ListNode?>): ListNode? {
@@ -530,7 +557,7 @@ fun mergeKLists(lists: Array<ListNode?>): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 // No stdlib heap: pairwise divide-and-conquer, like the Dart/TS sketches
@@ -560,7 +587,7 @@ func mergeKLists(_ lists: [ListNode?]) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 ListNode? mergeKLists(List<ListNode?> lists) {
@@ -588,7 +615,7 @@ ListNode? mergeKLists(List<ListNode?> lists) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function mergeKLists(lists: (ListNode | null)[]): ListNode | null {
@@ -612,6 +639,9 @@ function mergeKLists(lists: (ListNode | null)[]): ListNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q27. Meeting Rooms or Min Platforms (Heap)
 
 **Topic:** Heaps
@@ -626,7 +656,9 @@ Sort by start; min-heap of end times; if next start >= earliest end, reuse; else
 
 **Complexity:** Time O(n log n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minMeetingRooms(intervals: Array<IntArray>): Int {
@@ -642,7 +674,7 @@ fun minMeetingRooms(intervals: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minMeetingRooms(_ intervals: [[Int]]) -> Int {
@@ -661,7 +693,7 @@ func minMeetingRooms(_ intervals: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int minMeetingRooms(List<List<int>> intervals) {
@@ -700,7 +732,7 @@ int minMeetingRooms(List<List<int>> intervals) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minMeetingRooms(intervals: number[][]): number {
@@ -740,6 +772,9 @@ function minMeetingRooms(intervals: number[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q28. Climbing Stairs
 
 **Topic:** DP lite
@@ -754,7 +789,9 @@ Ways to climb `n` stairs taking 1 or 2 at a time. Framing: count onboarding path
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun climbStairs(n: Int): Int {
@@ -767,7 +804,7 @@ fun climbStairs(n: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func climbStairs(_ n: Int) -> Int {
@@ -778,7 +815,7 @@ func climbStairs(_ n: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int climbStairs(int n) {
@@ -791,7 +828,7 @@ int climbStairs(int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function climbStairs(n: number): number {
@@ -801,6 +838,9 @@ function climbStairs(n: number): number {
   return b;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q29. House Robber
 
@@ -816,7 +856,9 @@ Max sum of non-adjacent houses. Framing: max score picking non-adjacent feed car
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun rob(nums: IntArray): Int {
@@ -829,7 +871,7 @@ fun rob(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func rob(_ nums: [Int]) -> Int {
@@ -842,7 +884,7 @@ func rob(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int rob(List<int> nums) {
@@ -855,7 +897,7 @@ int rob(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function rob(nums: number[]): number {
@@ -867,6 +909,9 @@ function rob(nums: number[]): number {
   return prev1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q30. Coin Change
 
@@ -882,7 +927,9 @@ Fewest coins to make `amount` from unlimited `coins`, or -1. Framing: fewest den
 
 **Complexity:** Time O(amount · |coins|), Space O(amount)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun coinChange(coins: IntArray, amount: Int): Int {
@@ -895,7 +942,7 @@ fun coinChange(coins: IntArray, amount: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func coinChange(_ coins: [Int], _ amount: Int) -> Int {
@@ -908,7 +955,7 @@ func coinChange(_ coins: [Int], _ amount: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int coinChange(List<int> coins, int amount) {
@@ -923,7 +970,7 @@ int coinChange(List<int> coins, int amount) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function coinChange(coins: number[], amount: number): number {
@@ -935,6 +982,9 @@ function coinChange(coins: number[], amount: number): number {
   return dp[amount] > amount ? -1 : dp[amount];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

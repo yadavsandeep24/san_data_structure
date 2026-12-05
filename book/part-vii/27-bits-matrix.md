@@ -31,7 +31,9 @@ Test bit i:   (x & (1 << i)) != 0
 
 Pack independent booleans into one integer — network permissions, decoder options, UI bar button items.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 object Perm {
@@ -43,7 +45,9 @@ fun canWrite(flags: Int) = flags and Perm.WRITE != 0
 fun grantWrite(flags: Int) = flags or Perm.WRITE
 ```
 
-**Swift — OptionSet**
+#### **Swift**
+
+*OptionSet*
 
 ```swift
 struct Perm: OptionSet {
@@ -57,7 +61,7 @@ p.contains(.write) // true
 p.remove(.write)
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 abstract final class Perm {
@@ -70,7 +74,9 @@ bool canWrite(int flags) => (flags & Perm.write) != 0;
 int grantWrite(int flags) => flags | Perm.write;
 ```
 
-**TypeScript** — a frozen object instead of an `enum`
+#### **TypeScript**
+
+A frozen object instead of an `enum`
 
 ```typescript
 const Perm = { READ: 1 << 0, WRITE: 1 << 1, EXEC: 1 << 2 } as const;
@@ -78,6 +84,9 @@ const Perm = { READ: 1 << 0, WRITE: 1 << 1, EXEC: 1 << 2 } as const;
 const canWrite = (flags: number) => (flags & Perm.WRITE) !== 0;
 const grantWrite = (flags: number) => flags | Perm.WRITE;
 ```
+
+<!-- tabs:end -->
+
 
 All four: same shift masks with `&` / `|` / `^`; document bit meanings in one place.
 
@@ -87,14 +96,16 @@ All four: same shift masks with `&` / `|` / `^`; document bit meanings in one pl
 
 Every element appears twice except one. XOR is associative/commutative and `x ^ x = 0`, `x ^ 0 = x` → XOR everything; result is the singleton.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun singleNumber(nums: IntArray): Int =
     nums.fold(0) { acc, x -> acc xor x }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func singleNumber(_ nums: [Int]) -> Int {
@@ -102,13 +113,13 @@ func singleNumber(_ nums: [Int]) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int singleNumber(List<int> nums) => nums.fold(0, (acc, x) => acc ^ x);
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function singleNumber(nums: number[]): number {
@@ -116,18 +127,23 @@ function singleNumber(nums: number[]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Power of two
 
 Positive `n` is a power of two iff it has exactly one bit set: `n > 0 && (n and (n - 1)) == 0`.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isPowerOfTwo(n: Int): Boolean =
     n > 0 && (n and (n - 1)) == 0
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func isPowerOfTwo(_ n: Int) -> Bool {
@@ -135,13 +151,13 @@ func isPowerOfTwo(_ n: Int) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool isPowerOfTwo(int n) => n > 0 && (n & (n - 1)) == 0;
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function isPowerOfTwo(n: number): boolean {
@@ -149,11 +165,16 @@ function isPowerOfTwo(n: number): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Count bits (Brian Kernighan / built-ins)
 
 Clear lowest set bit repeatedly: `n &= n - 1` until zero — loops once per set bit.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun hammingWeight(n: Int): Int {
@@ -167,7 +188,7 @@ fun hammingWeight(n: Int): Int {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func hammingWeight(_ n: Int) -> Int {
@@ -181,7 +202,7 @@ func hammingWeight(_ n: Int) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int hammingWeight(int n) {
@@ -195,7 +216,7 @@ int hammingWeight(int n) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function hammingWeight(n: number): number {
@@ -208,6 +229,9 @@ function hammingWeight(n: number): number {
   return c;
 }
 ```
+
+<!-- tabs:end -->
+
 
 Kotlin: `Integer.bitCount(n)` / `n.countOneBits()`. Swift: `n.nonzeroBitCount`.
 
@@ -240,7 +264,11 @@ Grid of `'1'` land / `'0'` water. For each unvisited land cell, increment count 
 
 Time O(rows · cols), space O(rows · cols) worst-case recursion/queue.
 
-### Kotlin — islands
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*islands*
 
 ```kotlin
 fun numIslands(grid: Array<CharArray>): Int {
@@ -260,7 +288,9 @@ fun numIslands(grid: Array<CharArray>): Int {
 }
 ```
 
-### Swift — islands
+#### **Swift**
+
+*islands*
 
 ```swift
 func numIslands(_ grid: inout [[Character]]) -> Int {
@@ -281,7 +311,9 @@ func numIslands(_ grid: inout [[Character]]) -> Int {
 }
 ```
 
-### Dart — islands
+#### **Dart**
+
+*islands*
 
 ```dart
 int numIslands(List<List<String>> grid) {
@@ -307,7 +339,13 @@ int numIslands(List<List<String>> grid) {
 }
 ```
 
-### Kotlin — rotate 90°
+<!-- tabs:end -->
+
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*rotate 90°*
 
 ```kotlin
 fun rotate(matrix: Array<IntArray>) {
@@ -321,7 +359,9 @@ fun rotate(matrix: Array<IntArray>) {
 }
 ```
 
-### Swift — rotate 90°
+#### **Swift**
+
+*rotate 90°*
 
 ```swift
 func rotate(_ matrix: inout [[Int]]) {
@@ -339,7 +379,9 @@ func rotate(_ matrix: inout [[Int]]) {
 }
 ```
 
-### Dart — rotate 90°
+#### **Dart**
+
+*rotate 90°*
 
 ```dart
 void rotate(List<List<int>> matrix) {
@@ -357,7 +399,9 @@ void rotate(List<List<int>> matrix) {
 }
 ```
 
-### TypeScript — rotate 90°
+#### **TypeScript**
+
+*rotate 90°*
 
 ```typescript
 function rotate(matrix: number[][]): void {
@@ -371,7 +415,13 @@ function rotate(matrix: number[][]): void {
 }
 ```
 
-### Kotlin — flood fill
+<!-- tabs:end -->
+
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*flood fill*
 
 ```kotlin
 fun floodFill(image: Array<IntArray>, sr: Int, sc: Int, newColor: Int) {
@@ -386,7 +436,9 @@ fun floodFill(image: Array<IntArray>, sr: Int, sc: Int, newColor: Int) {
 }
 ```
 
-### Swift — flood fill
+#### **Swift**
+
+*flood fill*
 
 ```swift
 func floodFill(_ image: inout [[Int]], _ sr: Int, _ sc: Int, _ newColor: Int) {
@@ -401,7 +453,9 @@ func floodFill(_ image: inout [[Int]], _ sr: Int, _ sc: Int, _ newColor: Int) {
 }
 ```
 
-### Dart — flood fill
+#### **Dart**
+
+*flood fill*
 
 ```dart
 void floodFill(List<List<int>> image, int sr, int sc, int newColor) {
@@ -420,7 +474,9 @@ void floodFill(List<List<int>> image, int sr, int sc, int newColor) {
 }
 ```
 
-### TypeScript — flood fill
+#### **TypeScript**
+
+*flood fill*
 
 ```typescript
 function floodFill(image: number[][], sr: number, sc: number, newColor: number): void {
@@ -435,6 +491,8 @@ function floodFill(image: number[][], sr: number, sc: number, newColor: number):
   dfs(sr, sc);
 }
 ```
+
+<!-- tabs:end -->
 
 ### TypeScript — single number + islands sketch
 
@@ -462,6 +520,7 @@ function numIslands(grid: string[][]): number {
   return count;
 }
 ```
+
 
 ## Complexity
 

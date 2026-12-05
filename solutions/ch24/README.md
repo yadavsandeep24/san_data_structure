@@ -26,7 +26,9 @@ Linear DP / Fibonacci: `dp[i] = dp[i-1] + dp[i-2]` with `dp[1]=1`, `dp[2]=2`. Ro
 
 Teaching example. Unlikely to appear as stairs in product code; the pattern matches “number of ways to schedule two-length actions.” Prefer closed form or matrix exponentiation only if n is huge and you need exact counts.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun climbStairs(n: Int): Int {
@@ -42,7 +44,7 @@ fun climbStairs(n: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func climbStairs(_ n: Int) -> Int {
@@ -57,7 +59,7 @@ func climbStairs(_ n: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int climbStairs(int n) {
@@ -72,7 +74,7 @@ int climbStairs(int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function climbStairs(n: number): number {
@@ -86,6 +88,9 @@ function climbStairs(n: number): number {
   return b;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -111,7 +116,9 @@ function climbStairs(n: number): number {
 
 Interview classic. Product analogues (pick non-adjacent notification slots, non-adjacent ad placements) exist but usually need extra constraints — do not force this recurrence onto layout.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun rob(nums: IntArray): Int {
@@ -126,7 +133,7 @@ fun rob(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func rob(_ nums: [Int]) -> Int {
@@ -140,7 +147,7 @@ func rob(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int rob(List<int> nums) {
@@ -154,7 +161,7 @@ int rob(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function rob(nums: number[]): number {
@@ -167,6 +174,9 @@ function rob(nums: number[]): number {
   return prev1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -195,7 +205,9 @@ This is correct for arbitrary denominations (unlike greedy).
 
 Use for loyalty-point redemption math with weird denominations. Keep `amount` modest (e.g. ≤ 10⁴–10⁵). Huge amounts belong on the backend. Do not run nested loops on the UI thread for large tables.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun coinChange(coins: IntArray, amount: Int): Int {
@@ -211,7 +223,7 @@ fun coinChange(coins: IntArray, amount: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func coinChange(_ coins: [Int], _ amount: Int) -> Int {
@@ -228,7 +240,7 @@ func coinChange(_ coins: [Int], _ amount: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int coinChange(List<int> coins, int amount) {
@@ -246,7 +258,7 @@ int coinChange(List<int> coins, int amount) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function coinChange(coins: number[], amount: number): number {
@@ -261,3 +273,6 @@ function coinChange(coins: number[], amount: number): number {
   return dp[amount] >= inf ? -1 : dp[amount];
 }
 ```
+
+<!-- tabs:end -->
+

@@ -38,7 +38,9 @@ Brute force: rebuild an infix string and re-parse it with precedence rules, whic
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun evalRPN(tokens: Array<String>): Int {
@@ -63,7 +65,7 @@ fun evalRPN(tokens: Array<String>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func evalRPN(_ tokens: [String]) -> Int {
@@ -86,7 +88,7 @@ func evalRPN(_ tokens: [String]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int evalRPN(List<String> tokens) {
@@ -113,7 +115,7 @@ int evalRPN(List<String> tokens) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function evalRPN(tokens: string[]): number {
@@ -133,6 +135,9 @@ function evalRPN(tokens: string[]): number {
   return stack.pop()!;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Postfix needs no precedence or parentheses at evaluation time, which is why calculator apps convert once (shunting-yard) and then evaluate on every keystroke cheaply.
 
@@ -154,7 +159,9 @@ Brute force: for each day scan forward until something warmer appears, O(n²). O
 
 **Complexity:** Time O(n) (each index is pushed and popped at most once), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun dailyTemperatures(temps: IntArray): IntArray {
@@ -171,7 +178,7 @@ fun dailyTemperatures(temps: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func dailyTemperatures(_ temps: [Int]) -> [Int] {
@@ -188,7 +195,7 @@ func dailyTemperatures(_ temps: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> dailyTemperatures(List<int> temps) {
@@ -205,7 +212,7 @@ List<int> dailyTemperatures(List<int> temps) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function dailyTemperatures(temps: number[]): number[] {
@@ -221,6 +228,9 @@ function dailyTemperatures(temps: number[]): number[] {
   return ans;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** The same next-greater-element pattern answers "how long until the price beats today's" for a price-alert badge, in a single pass over the series.
 
@@ -242,7 +252,9 @@ Brute force: for every pair `(i, j)` take `min(heights[i..j]) * width`, O(n²). 
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun largestRectangleArea(heights: IntArray): Int {
@@ -261,7 +273,7 @@ fun largestRectangleArea(heights: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func largestRectangleArea(_ heights: [Int]) -> Int {
@@ -280,7 +292,7 @@ func largestRectangleArea(_ heights: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int largestRectangleArea(List<int> heights) {
@@ -299,7 +311,7 @@ int largestRectangleArea(List<int> heights) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function largestRectangleArea(heights: number[]): number {
@@ -317,6 +329,9 @@ function largestRectangleArea(heights: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** It is the core of "maximal rectangle" in a 0/1 grid (run it per row), which is how you would find the largest free area to place an overlay in a tile-based layout.
 
@@ -338,7 +353,9 @@ Brute force: linear scan for the minimum, O(n). Optimal: compare `nums[mid]` wit
 
 **Complexity:** Time O(log n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findMin(nums: IntArray): Int {
@@ -353,7 +370,7 @@ fun findMin(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findMin(_ nums: [Int]) -> Int {
@@ -367,7 +384,7 @@ func findMin(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findMin(List<int> nums) {
@@ -384,7 +401,7 @@ int findMin(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findMin(nums: number[]): number {
@@ -397,6 +414,9 @@ function findMin(nums: number[]): number {
   return nums[lo];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -416,7 +436,9 @@ Brute force: `indexOf`, O(n). Optimal: at every step at least one half around `m
 
 **Complexity:** Time O(log n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchRotated(nums: IntArray, target: Int): Int {
@@ -435,7 +457,7 @@ fun searchRotated(nums: IntArray, target: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func searchRotated(_ nums: [Int], _ target: Int) -> Int {
@@ -453,7 +475,7 @@ func searchRotated(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int searchRotated(List<int> nums, int target) {
@@ -471,7 +493,7 @@ int searchRotated(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function searchRotated(nums: number[], target: number): number {
@@ -488,6 +510,9 @@ function searchRotated(nums: number[], target: number): number {
   return -1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -507,7 +532,9 @@ Brute force: linear scan, O(n). Optimal: reuse the sorted-half test, but when `n
 
 **Complexity:** Time O(log n) average, O(n) worst case (e.g. `[1, 1, 1, 0, 1]`), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchRotatedWithDups(nums: IntArray, target: Int): Boolean {
@@ -529,7 +556,7 @@ fun searchRotatedWithDups(nums: IntArray, target: Int): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func searchRotatedWithDups(_ nums: [Int], _ target: Int) -> Bool {
@@ -550,7 +577,7 @@ func searchRotatedWithDups(_ nums: [Int], _ target: Int) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool searchRotatedWithDups(List<int> nums, int target) {
@@ -571,7 +598,7 @@ bool searchRotatedWithDups(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function searchRotatedWithDups(nums: number[], target: number): boolean {
@@ -592,6 +619,9 @@ function searchRotatedWithDups(nums: number[], target: number): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q7. Search a 2D Matrix (Paged Sorted Catalogue)
@@ -610,7 +640,9 @@ Brute force: scan every cell, O(m·n), or binary search each row, O(m log n). Op
 
 **Complexity:** Time O(log(m·n)), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchMatrix(matrix: Array<IntArray>, target: Int): Boolean {
@@ -631,7 +663,7 @@ fun searchMatrix(matrix: Array<IntArray>, target: Int): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func searchMatrix(_ matrix: [[Int]], _ target: Int) -> Bool {
@@ -648,7 +680,7 @@ func searchMatrix(_ matrix: [[Int]], _ target: Int) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool searchMatrix(List<List<int>> matrix, int target) {
@@ -669,7 +701,7 @@ bool searchMatrix(List<List<int>> matrix, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function searchMatrix(matrix: number[][], target: number): boolean {
@@ -686,6 +718,9 @@ function searchMatrix(matrix: number[][], target: number): boolean {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -705,7 +740,9 @@ Brute force: try `k = 1, 2, 3, ...` until the hours fit, O(max · n). Optimal: t
 
 **Complexity:** Time O(n log max), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minEatingSpeed(piles: IntArray, h: Int): Int {
@@ -721,7 +758,7 @@ fun minEatingSpeed(piles: IntArray, h: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minEatingSpeed(_ piles: [Int], _ h: Int) -> Int {
@@ -735,7 +772,7 @@ func minEatingSpeed(_ piles: [Int], _ h: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int minEatingSpeed(List<int> piles, int h) {
@@ -749,7 +786,7 @@ int minEatingSpeed(List<int> piles, int h) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minEatingSpeed(piles: number[], h: number): number {
@@ -764,6 +801,9 @@ function minEatingSpeed(piles: number[], h: number): number {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This "guess the answer, check feasibility" shape fits capacity questions such as the smallest batch size or bitrate that finishes a sync within a background-task window.
 
@@ -785,7 +825,9 @@ Brute force: keep every `(time, value)` pair and scan backwards on `get`, O(n) p
 
 **Complexity:** `set` O(1), `get` O(log n) per key, Space O(total entries)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TimeMap {
@@ -815,7 +857,7 @@ class TimeMap {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TimeMap {
@@ -844,7 +886,7 @@ final class TimeMap {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class TimeMap {
@@ -874,7 +916,7 @@ class TimeMap {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TimeMap {
@@ -900,6 +942,9 @@ class TimeMap {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This is the read path for "what was the config or FX rate at the time this payment was created": keep the history append-only and answer point-in-time reads with a floor search.
 

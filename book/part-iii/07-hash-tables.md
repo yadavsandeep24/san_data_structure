@@ -82,7 +82,9 @@ Three patterns you will ship constantly:
 2. **Dedup** — `seen.add(id)` / `if (id in map) skip` while merging paginated pages.
 3. **Memo / cache** — `key → expensiveResult` with size cap or TTL (pair with Chapter 18).
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // Normalize API list once
@@ -90,7 +92,7 @@ fun indexById(posts: List<Post>): Map<String, Post> =
     posts.associateBy { it.id }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 // Normalize API list once
@@ -99,7 +101,7 @@ func indexById(_ posts: [Post]) -> [String: Post] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 // Normalize API list once
@@ -107,7 +109,7 @@ Map<String, Post> indexById(List<Post> posts) =>
     {for (final p in posts) p.id: p};
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 // Normalize API list once
@@ -116,9 +118,14 @@ function indexById(posts: Post[]): Map<string, Post> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Worked code: HashMap / Dictionary / Map
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val ages = hashMapOf<String, Int>()
@@ -137,7 +144,7 @@ for ((title, rows) in sections) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 var ages: [String: Int] = [:]
@@ -159,7 +166,7 @@ for title in sectionOrder {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 final ages = <String, int>{};
@@ -178,7 +185,7 @@ for (final e in sections.entries) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const ages = new Map<string, number>();
@@ -200,11 +207,16 @@ for (const [title, rows] of sections) {
 const byId: Record<string, Post> = Object.create(null);
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: frequency map
 
 Count occurrences in one pass — building block for anagrams, majority element, and “first unique”.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun freq(s: String): Map<Char, Int> {
@@ -214,7 +226,7 @@ fun freq(s: String): Map<Char, Int> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func freq(_ s: String) -> [Character: Int] {
@@ -224,7 +236,7 @@ func freq(_ s: String) -> [Character: Int] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 Map<String, int> freq(String s) {
@@ -234,7 +246,7 @@ Map<String, int> freq(String s) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function freq(s: string): Map<string, number> {
@@ -244,11 +256,16 @@ function freq(s: string): Map<string, number> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: two-sum with a map
 
 For each value `x` at index `i`, ask whether `target - x` was already seen. Store `value → index` as you scan. One pass, O(n) time, O(n) space — far better than nested loops on a 10k-product price list.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun twoSum(nums: IntArray, target: Int): IntArray {
@@ -262,7 +279,7 @@ fun twoSum(nums: IntArray, target: Int): IntArray {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
@@ -275,7 +292,7 @@ func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 List<int> twoSum(List<int> nums, int target) {
@@ -290,7 +307,7 @@ List<int> twoSum(List<int> nums, int target) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function twoSum(nums: number[], target: number): number[] {
@@ -304,6 +321,9 @@ function twoSum(nums: number[], target: number): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## LinkedHashMap and ordered maps
 
 When product requirements say “settings appear in the order we registered them” or “LRU: move accessed key to end”, you need **insertion order** or **access order**, not hash order.
@@ -315,7 +335,9 @@ When product requirements say “settings appear in the order we registered them
 | Keys sorted alphabetically | TreeMap / SplayTreeMap / sort keys |
 | Evict least recently used | LinkedHashMap access-order (Java), or explicit LRU list + map |
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // Sketch: id → node, plus doubly linked list for LRU order (Chapter 18 expands this)
@@ -332,7 +354,7 @@ class LruSketch<K, V>(private val capacity: Int) {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 // Sketch: Dictionary has no access order — keep keys in recency order
@@ -362,7 +384,7 @@ final class LruSketch<K: Hashable, V> {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 // Default Map is insertion-ordered: remove + re-insert on access = access order
@@ -384,7 +406,7 @@ class LruSketch<K, V> {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 // Map iterates in insertion order: delete + set on access = access order
@@ -409,6 +431,9 @@ class LruSketch<K, V> {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Common mistakes
 

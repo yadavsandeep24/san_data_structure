@@ -29,7 +29,9 @@ Full **Kotlin, Swift, Dart and TypeScript** solutions for all 20 problems live i
 
 ## Q1 — Median of two sorted arrays (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func findMedianSortedArrays(_ a: [Int], _ b: [Int]) -> Double {
@@ -56,7 +58,7 @@ func findMedianSortedArrays(_ a: [Int], _ b: [Int]) -> Double {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -86,11 +88,16 @@ double findMedianSortedArrays(List<int> a, List<int> b) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q9 — LFU cache (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 /// Insertion-ordered key set: O(1) append / remove / first (doubly linked list over dictionaries).
@@ -161,7 +168,7 @@ final class LFUCache {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class LFUCache {
@@ -211,11 +218,18 @@ class LFUCache {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q14: Find median from data stream (TypeScript two-heap or Swift or Dart)
 
-### TypeScript (binary heap sketch)
+<!-- tabs:start -->
+
+#### **TypeScript**
+
+*binary heap sketch*
 
 ```typescript
 class MedianFinderHeaps {
@@ -274,7 +288,7 @@ class MedianFinderHeaps {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class MedianFinder {
@@ -298,7 +312,7 @@ final class MedianFinder {
 
 *(Contest/production: replace sorted inserts with binary heaps as in TypeScript above.)*
 
-### Dart
+#### **Dart**
 
 ```dart
 class MedianFinder {
@@ -323,11 +337,16 @@ class MedianFinder {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q16 — Regular expression matching (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func isMatch(_ s: String, _ p: String) -> Bool {
@@ -352,7 +371,7 @@ func isMatch(_ s: String, _ p: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isMatch(String s, String p) {
@@ -376,11 +395,16 @@ bool isMatch(String s, String p) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q20 — Currency arbitrage (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 import Foundation
@@ -401,7 +425,7 @@ func hasArbitrage(_ pairs: [(String, String, Double)]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -430,6 +454,9 @@ bool hasArbitrage(List<(String, String, double)> pairs) {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

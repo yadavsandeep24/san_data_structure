@@ -29,7 +29,9 @@ Sort by start, then check neighbours only: if any `meetings[i].start < meetings[
 
 Run this when the user saves an event to show a "conflicts with…" warning. For an incremental check (one new event against an already-sorted day), binary search the insertion point and compare only the two neighbours: O(log n).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun canAttendAll(meetings: List<IntArray>): Boolean {
@@ -41,7 +43,7 @@ fun canAttendAll(meetings: List<IntArray>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func canAttendAll(_ meetings: [(start: Int, end: Int)]) -> Bool {
@@ -53,7 +55,7 @@ func canAttendAll(_ meetings: [(start: Int, end: Int)]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool canAttendAll(List<List<int>> meetings) {
@@ -65,7 +67,7 @@ bool canAttendAll(List<List<int>> meetings) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function canAttendAll(meetings: [number, number][]): boolean {
@@ -76,6 +78,9 @@ function canAttendAll(meetings: [number, number][]): boolean {
   return true;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -104,7 +109,9 @@ The descending tie-break matters. For `[1, 4)` and `[1, 6)`, the longer one must
 
 Media players get buffered ranges from several fetches. Dropping covered ranges before merging keeps the progress-bar drawing to a handful of segments.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun removeCoveredIntervals(intervals: List<IntArray>): Int {
@@ -121,7 +128,7 @@ fun removeCoveredIntervals(intervals: List<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func removeCoveredIntervals(_ intervals: [(start: Int, end: Int)]) -> Int {
@@ -135,7 +142,7 @@ func removeCoveredIntervals(_ intervals: [(start: Int, end: Int)]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int removeCoveredIntervals(List<List<int>> intervals) {
@@ -153,7 +160,7 @@ int removeCoveredIntervals(List<List<int>> intervals) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function removeCoveredIntervals(intervals: [number, number][]): number {
@@ -169,6 +176,9 @@ function removeCoveredIntervals(intervals: [number, number][]): number {
   return kept;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -195,7 +205,9 @@ Sort both lists by start, then use **two pointers**. The overlap of `A[i]` and `
 
 This powers "suggest a time" in a scheduling sheet. Both availabilities are usually already sorted from the server, so the on-device cost is a linear scan on each drag.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun meetingScheduler(slotsA: List<IntArray>, slotsB: List<IntArray>, duration: Int): IntArray? {
@@ -213,7 +225,7 @@ fun meetingScheduler(slotsA: List<IntArray>, slotsB: List<IntArray>, duration: I
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func meetingScheduler(_ slotsA: [(start: Int, end: Int)], _ slotsB: [(start: Int, end: Int)], _ duration: Int) -> (start: Int, end: Int)? {
@@ -230,7 +242,7 @@ func meetingScheduler(_ slotsA: [(start: Int, end: Int)], _ slotsB: [(start: Int
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int>? meetingScheduler(List<List<int>> slotsA, List<List<int>> slotsB, int duration) {
@@ -251,7 +263,7 @@ List<int>? meetingScheduler(List<List<int>> slotsA, List<List<int>> slotsB, int 
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function meetingScheduler(
@@ -273,3 +285,6 @@ function meetingScheduler(
   return null;
 }
 ```
+
+<!-- tabs:end -->
+

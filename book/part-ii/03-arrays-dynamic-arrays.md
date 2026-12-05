@@ -69,7 +69,9 @@ Elements sit in contiguous memory. Scanning an array plays well with CPU caches 
 
 ## Worked code: append vs insert front
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val end = ArrayList<Int>(4)
@@ -79,7 +81,7 @@ end.add(0, 99)      // O(n) — shifts right
 val frontHeavy = ArrayDeque<Int>() // better for front ops — Chapter 6
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 var end = [Int]()
@@ -90,7 +92,7 @@ var reserved: [Int] = []
 reserved.reserveCapacity(10_000) // avoid repeated growth copies
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 final end = <int>[];
@@ -101,13 +103,16 @@ final fixed = List<int>.filled(3, 0); // fixed length
 // fixed.add(1); → throws
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const end: number[] = [];
 end.push(1);                  // O(1) amortized
 end.unshift(99);              // O(n) — avoid in hot paths
 ```
+
+<!-- tabs:end -->
+
 
 **Label the habit:** building a timeline by `insert(0, …)` for every page is O(n²) overall. Append chronologically then reverse once, or use a structure suited to front insert.
 

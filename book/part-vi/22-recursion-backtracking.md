@@ -27,14 +27,16 @@ fun f(state):
 
 ### Tiny example — factorial (teaching only)
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun fact(n: Int): Long =
     if (n <= 1) 1L else n * fact(n - 1)
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func fact(_ n: Int) -> Int {
@@ -42,13 +44,13 @@ func fact(_ n: Int) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int fact(int n) => n <= 1 ? 1 : n * fact(n - 1);
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function fact(n: number): number {
@@ -56,13 +58,18 @@ function fact(n: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 Prefer a loop for real factorial; the point is the shape: base `n <= 1`, recursive `n - 1`.
 
 ## View-tree recursion (mobile-shaped)
 
 Count leaves in a simplified view tree, or find the first node matching an ID — the same DFS pattern as binary trees (Chapter 9–10).
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class ViewNode(val id: String, val children: List<ViewNode> = emptyList())
@@ -81,7 +88,7 @@ fun findById(node: ViewNode, target: String): ViewNode? {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class ViewNode {
@@ -98,7 +105,7 @@ func countLeaves(_ node: ViewNode) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class ViewNode {
@@ -113,7 +120,7 @@ int countLeaves(ViewNode node) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 type ViewNode = { id: string; children?: ViewNode[] };
@@ -124,6 +131,9 @@ function countLeaves(node: ViewNode): number {
   return kids.reduce((s, c) => s + countLeaves(c), 0);
 }
 ```
+
+<!-- tabs:end -->
+
 
 For production tree walks over untrusted depth, prefer an **explicit stack** (Chapter 5) so max depth is heap-limited and catchable.
 
@@ -188,7 +198,9 @@ Interviewers love subsets / combinations / word search because they test the tem
 
 Digit map: `2→abc`, `3→def`, …
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun letterCombinations(digits: String): List<String> {
@@ -209,7 +221,9 @@ fun letterCombinations(digits: String): List<String> {
 }
 ```
 
-**Swift** — `wholeNumberValue` instead of force-unwrapping `asciiValue`
+#### **Swift**
+
+`wholeNumberValue` instead of force-unwrapping `asciiValue`
 
 ```swift
 func letterCombinations(_ digits: String) -> [String] {
@@ -231,7 +245,7 @@ func letterCombinations(_ digits: String) -> [String] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 List<String> letterCombinations(String digits) {
@@ -256,7 +270,7 @@ List<String> letterCombinations(String digits) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function letterCombinations(digits: string): string[] {
@@ -279,6 +293,9 @@ function letterCombinations(digits: string): string[] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 Full four-language solutions for subsets, combination sum, and letters live under `solutions/ch22`.
 

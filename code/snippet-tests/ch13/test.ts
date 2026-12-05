@@ -10,4 +10,7 @@ for (let t = 0; t < 500; t++) {
   const c = a.map(x => Math.abs(x) % 3); const c2 = [...c]; sortColors(c2); eq(c2, [...c].sort(), 'colors');
 }
 eq(isSubsequence('jdoe', 'John Doe'), true, 'sub1'); eq(isSubsequence('jdx', 'John Doe'), false, 'sub2'); eq(isSubsequence('', 'x'), true, 'sub3');
+eq(middleNode(new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4)))))?.value, 3, 'mid even');
+eq(middleNode(new ListNode(1, new ListNode(2, new ListNode(3))))?.value, 2, 'mid odd');
+eq(middleNode(null), null, 'mid empty');
 console.log('ts tests passed');

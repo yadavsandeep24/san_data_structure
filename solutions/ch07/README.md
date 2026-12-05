@@ -22,7 +22,9 @@ Scan once. Keep a map `value → index` of numbers already seen. For each `nums[
 
 Same pattern as “find cart line for SKU” or “match transaction id in a local buffer” without nested loops on the main thread.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun twoSum(nums: IntArray, target: Int): IntArray {
@@ -37,7 +39,7 @@ fun twoSum(nums: IntArray, target: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
@@ -50,7 +52,7 @@ func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> twoSum(List<int> nums, int target) {
@@ -64,7 +66,7 @@ List<int> twoSum(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function twoSum(nums: number[], target: number): number[] {
@@ -77,6 +79,9 @@ function twoSum(nums: number[], target: number): number[] {
   return [];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -105,7 +110,11 @@ Count with `Map<T, Int>`, then invert or filter (e.g. all keys with count ≥ k)
 
 Grouping chat messages by `dayKey`, photos by `assetCollection`, or analytics events by `name` is the same `key → list` fold — do it once when the payload arrives, not inside `build()`.
 
-### Kotlin — group anagrams
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*group anagrams*
 
 ```kotlin
 fun groupAnagrams(strs: Array<String>): List<List<String>> {
@@ -124,7 +133,7 @@ fun frequencyMap(items: List<String>): Map<String, Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func groupAnagrams(_ strs: [String]) -> [[String]] {
@@ -137,7 +146,7 @@ func groupAnagrams(_ strs: [String]) -> [[String]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<String>> groupAnagrams(List<String> strs) {
@@ -150,7 +159,7 @@ List<List<String>> groupAnagrams(List<String> strs) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function groupAnagrams(strs: string[]): string[][] {
@@ -164,6 +173,9 @@ function groupAnagrams(strs: string[]): string[][] {
   return [...map.values()];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -189,7 +201,9 @@ Two passes: (1) build frequency map of characters; (2) scan the string in order 
 
 Useful for “first undelivered unique notification type” style dedup keys; keep the frequency table tiny (enum / string codes), not full message bodies.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun firstUniqChar(s: String): Int {
@@ -200,7 +214,7 @@ fun firstUniqChar(s: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func firstUniqChar(_ s: String) -> Int {
@@ -211,7 +225,7 @@ func firstUniqChar(_ s: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int firstUniqChar(String s) {
@@ -227,7 +241,7 @@ int firstUniqChar(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function firstUniqChar(s: string): number {
@@ -239,3 +253,6 @@ function firstUniqChar(s: string): number {
   return -1;
 }
 ```
+
+<!-- tabs:end -->
+

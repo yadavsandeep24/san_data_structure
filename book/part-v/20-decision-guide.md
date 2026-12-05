@@ -116,7 +116,9 @@ On device, **constants and locality** matter: arrays beat node-pointer structure
 
 **Requirement:** show line items in add-order; “Add” must O(1) detect existing SKU and increment qty.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Cart {
@@ -134,7 +136,7 @@ class Cart {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class Cart {
@@ -155,7 +157,7 @@ final class Cart {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class Cart {
@@ -175,7 +177,7 @@ class Cart {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class Cart {
@@ -198,11 +200,16 @@ class Cart {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Recent-search list (capacity k, MRU display)
 
 Keep the last *k* unique queries for a search screen. Re-adding a term bumps it to newest; dequeue from the front when over capacity. Use a set for membership. `list()` returns **most-recent-first** for chip UI. Prefer a head-index queue so front removal stays O(1) amortized (Chapter 6); duplicate bump via `indexOf`/`splice` is O(k) — production uses doubly linked list + map.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class RecentSearches(private val k: Int) {
@@ -227,7 +234,7 @@ class RecentSearches(private val k: Int) {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class RecentSearches {
@@ -255,7 +262,7 @@ final class RecentSearches {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class RecentSearches {
@@ -282,7 +289,7 @@ class RecentSearches {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class RecentSearches {
@@ -309,6 +316,9 @@ class RecentSearches {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -379,7 +389,11 @@ Full model solutions:
 
 ### Fix-this-code prompt
 
-**Kotlin (Views)**
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*Views*
 
 ```kotlin
 // CartActivity.bindRow — called for every visible row during scroll
@@ -388,7 +402,9 @@ fun bindRow(sku: String, cartSkus: List<String>, check: CheckBox) {
 }
 ```
 
-**Swift (UIKit)**
+#### **Swift**
+
+*UIKit*
 
 ```swift
 // CartViewController.configure — called for every visible cell during scroll
@@ -397,7 +413,9 @@ func configure(_ cell: UITableViewCell, sku: String, cartSkus: [String]) {
 }
 ```
 
-**Dart (Flutter)**
+#### **Dart**
+
+*Flutter*
 
 ```dart
 // Cart list itemBuilder — runs for every visible row during scroll
@@ -410,7 +428,9 @@ Widget buildRow(String sku, List<String> cartSkus) {
 }
 ```
 
-**TypeScript (React Native)**
+#### **TypeScript**
+
+*React Native*
 
 ```tsx
 // FlatList renderItem — runs for every visible row during scroll
@@ -418,6 +438,9 @@ const renderRow = (sku: string, cartSkus: string[]) => (
   <Switch value={cartSkus.includes(sku)} /> // ???
 );
 ```
+
+<!-- tabs:end -->
+
 
 The Jetpack Compose version of the same bug is `Checkbox(checked = cartSkus.contains(sku), …)` inside a `LazyColumn` item — it runs on every recomposition of every visible row.
 

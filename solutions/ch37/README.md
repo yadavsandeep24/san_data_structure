@@ -23,7 +23,9 @@ Full **Kotlin, Swift, Dart and TypeScript** solutions live inline in [`book/part
 
 Both use 64-bit `Int`, so the same 3,037,000,499 cap applies. Swift traps on overflow instead of wrapping; Dart's VM `int` wraps silently, so the cap matters even more there (and on Dart web, `int` is a JS double — use `BigInt.modPow`).
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func modPow(_ base: Int, _ exponent: Int, _ mod: Int) -> Int {
@@ -40,7 +42,7 @@ func modPow(_ base: Int, _ exponent: Int, _ mod: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int modPow(int base, int exponent, int mod) {
@@ -57,13 +59,18 @@ int modPow(int base, int exponent, int mod) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q5 — Parse an integer strictly (Swift / Dart)
 
 Swift targets `Int32` so the limits match Kotlin's `Int`. Dart has no 32-bit int type, so the limits are constants.
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func parseIntStrict(_ s: String) -> Int32? {
@@ -84,7 +91,7 @@ func parseIntStrict(_ s: String) -> Int32? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 const int intMin = -2147483648;                      // 32-bit limits; Dart's own int is 64-bit
@@ -106,13 +113,18 @@ int? parseIntStrict(String s) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q6 — Fraction to recurring decimal (Swift / Dart)
 
 Swift has no built-in big integer. It uses `UInt` magnitudes (so `|Int.min|` fits) and a 128-bit multiply/divide for `remainder * 10`, which can pass `UInt64.max` when the denominator is huge. Dart uses `BigInt`, like the Kotlin version.
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func fractionToDecimal(_ numerator: Int, _ denominator: Int) -> String {
@@ -140,7 +152,7 @@ func fractionToDecimal(_ numerator: Int, _ denominator: Int) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String fractionToDecimal(int numerator, int denominator) {
@@ -168,13 +180,18 @@ String fractionToDecimal(int numerator, int denominator) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q12 — Reservoir sampling (Swift / Dart)
 
 Inject the generator so tests can seed it (Swift: any `RandomNumberGenerator`, e.g. a small SplitMix64; Dart: `Random(seed)`).
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func reservoirSample<T, S: Sequence, G: RandomNumberGenerator>(
@@ -193,7 +210,7 @@ func reservoirSample<T, S: Sequence, G: RandomNumberGenerator>(
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -214,6 +231,9 @@ List<T> reservoirSample<T>(Iterable<T> items, int k, [Random? random]) {
   return reservoir;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

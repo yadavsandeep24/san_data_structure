@@ -28,7 +28,9 @@ Greedy farthest-reach: scan left to right. If index `i` is beyond `farthest`, it
 
 Same idea as “can the user finish this pager / wizard given skip allowances?” Safe on main thread for normal list sizes. Do not recurse every jump path — that is exponential.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun canJump(nums: IntArray): Boolean {
@@ -42,7 +44,7 @@ fun canJump(nums: IntArray): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func canJump(_ nums: [Int]) -> Bool {
@@ -56,7 +58,7 @@ func canJump(_ nums: [Int]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool canJump(List<int> nums) {
@@ -71,7 +73,7 @@ bool canJump(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function canJump(nums: number[]): boolean {
@@ -84,6 +86,9 @@ function canJump(nums: number[]): boolean {
   return true;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -108,7 +113,9 @@ Minimum removals so intervals do not overlap ≡ `n - maximum non-overlapping co
 
 Calendar “remove fewest conflicting local drafts” before sync. Sort/copy off the main thread if the user has thousands of events; the greedy scan itself is cheap.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun eraseOverlapIntervals(intervals: Array<IntArray>): Int {
@@ -127,7 +134,7 @@ fun eraseOverlapIntervals(intervals: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func eraseOverlapIntervals(_ intervals: [[Int]]) -> Int {
@@ -146,7 +153,7 @@ func eraseOverlapIntervals(_ intervals: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int eraseOverlapIntervals(List<List<int>> intervals) {
@@ -165,7 +172,7 @@ int eraseOverlapIntervals(List<List<int>> intervals) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function eraseOverlapIntervals(intervals: number[][]): number {
@@ -180,6 +187,9 @@ function eraseOverlapIntervals(intervals: number[][]): number {
   return removals;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -205,7 +215,9 @@ Sort greed factors and cookie sizes ascending. Two pointers: for each child in o
 
 Lite matching pattern: assign limited download slots or promo codes to the “smallest need first” to maximize satisfied users. Document that this maximizes *count*, not total utility.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findContentChildren(g: IntArray, s: IntArray): Int {
@@ -221,7 +233,7 @@ fun findContentChildren(g: IntArray, s: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findContentChildren(_ g: [Int], _ s: [Int]) -> Int {
@@ -236,7 +248,7 @@ func findContentChildren(_ g: [Int], _ s: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findContentChildren(List<int> g, List<int> s) {
@@ -251,7 +263,7 @@ int findContentChildren(List<int> g, List<int> s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findContentChildren(g: number[], s: number[]): number {
@@ -265,3 +277,6 @@ function findContentChildren(g: number[], s: number[]): number {
   return i;
 }
 ```
+
+<!-- tabs:end -->
+

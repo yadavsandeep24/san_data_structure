@@ -28,7 +28,9 @@ Model courses `0..numCourses-1` as nodes; each prerequisite `[a, b]` means edge 
 
 Feature-flag / module init order on app launch. Keep graphs small on device; large dependency resolution belongs in CI. Never run heavy graph builds on the UI thread at cold start without measuring.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun canFinish(numCourses: Int, prerequisites: Array<IntArray>): Boolean {
@@ -52,7 +54,7 @@ fun canFinish(numCourses: Int, prerequisites: Array<IntArray>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func canFinish(_ numCourses: Int, _ prerequisites: [[Int]]) -> Bool {
@@ -77,7 +79,7 @@ func canFinish(_ numCourses: Int, _ prerequisites: [[Int]]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool canFinish(int numCourses, List<List<int>> prerequisites) {
@@ -101,7 +103,7 @@ bool canFinish(int numCourses, List<List<int>> prerequisites) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function canFinish(numCourses: number, prerequisites: number[][]): boolean {
@@ -124,6 +126,9 @@ function canFinish(numCourses: number, prerequisites: number[][]): boolean {
   return seen === numCourses;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -149,7 +154,9 @@ function canFinish(numCourses: number, prerequisites: number[][]): boolean {
 
 Models “time until all devices get a config push” or CDN fan-out latency sketches. Prefer server-side for large graphs; on device keep V small. Do not block UI while running Dijkstra on thousands of nodes.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun networkDelayTime(times: Array<IntArray>, n: Int, k: Int): Int {
@@ -178,7 +185,7 @@ fun networkDelayTime(times: Array<IntArray>, n: Int, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func networkDelayTime(_ times: [[Int]], _ n: Int, _ k: Int) -> Int {
@@ -236,7 +243,7 @@ struct MinHeapPair {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'package:collection/collection.dart';
@@ -270,7 +277,7 @@ int networkDelayTime(List<List<int>> times, int n, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MinHeapPair {
@@ -339,6 +346,9 @@ function networkDelayTime(times: number[][], n: number, k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Connected components or redundant connection
@@ -367,7 +377,9 @@ function networkDelayTime(times: number[][], n: number, k: number): number {
 
 Offline device clustering, merge of local conflict graphs, “same account across installs” sketches. Prefer DSU over repeated DFS when the edge stream is dynamic. Keep `n` bounded in memory on device.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class UnionFind(n: Int) {
@@ -408,7 +420,7 @@ fun findRedundantConnection(edges: Array<IntArray>): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class UnionFind {
@@ -451,7 +463,7 @@ func findRedundantConnection(_ edges: [[Int]]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class UnionFind {
@@ -498,7 +510,7 @@ List<int> findRedundantConnection(List<List<int>> edges) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class UnionFind {
@@ -539,3 +551,6 @@ function findRedundantConnection(edges: number[][]): number[] {
   return [];
 }
 ```
+
+<!-- tabs:end -->
+

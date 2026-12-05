@@ -99,7 +99,11 @@ UI toolkits do **not** change your algorithmic class. `RecyclerView` and `FlatLi
 
 Count how often each id appears — classic linear pass, **Θ(n)** time, **O(u)** space for u unique keys.
 
-### Kotlin — Θ(n) time, O(u) space
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*Θ(n) time, O(u) space*
 
 ```kotlin
 fun frequencies(ids: List<String>): Map<String, Int> {
@@ -111,7 +115,7 @@ fun frequencies(ids: List<String>): Map<String, Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func frequencies(_ ids: [String]) -> [String: Int] {
@@ -123,7 +127,7 @@ func frequencies(_ ids: [String]) -> [String: Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 Map<String, int> frequencies(List<String> ids) {
@@ -135,7 +139,7 @@ Map<String, int> frequencies(List<String> ids) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function frequencies(ids: string[]): Map<string, number> {
@@ -146,6 +150,9 @@ function frequencies(ids: string[]): Map<string, number> {
   return counts;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ### Contrast: accidental quadratic
 

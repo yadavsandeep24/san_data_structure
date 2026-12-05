@@ -27,7 +27,9 @@ Represent money as `(amountMinor: integer, currencyCode: ISO 4217)`. All arithme
 
 Never put `Double` in Room/Core Data/SharedPreferences as the source of truth for balances. Persist minor units + currency code.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Money(val amountMinor: Long, val currencyCode: String) {
@@ -61,7 +63,7 @@ fun parseMajorToMinor(text: String, scale: Int = 2): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Money: Equatable {
@@ -106,7 +108,7 @@ func parseMajorToMinor(_ text: String, scale: Int = 2) -> Int64 {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Money {
@@ -136,7 +138,7 @@ int parseMajorToMinor(String text, {int scale = 2}) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 export type Money = { amountMinor: number; currencyCode: string };
@@ -164,6 +166,9 @@ export function formatMoney(m: Money, locale = "en-IN"): string {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P2: Idempotent client with coalescing and persisted key
@@ -190,7 +195,11 @@ export function formatMoney(m: Money, locale = "en-IN"): string {
 
 Tie to Chapter 28 single-flight. UI disable is insufficient alone.
 
-### Kotlin (sketch)
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*sketch*
 
 ```kotlin
 data class PaymentIntent(
@@ -255,7 +264,7 @@ class IdempotentPaymentClient(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 import Foundation
@@ -320,7 +329,7 @@ actor IdempotentPaymentClient {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -404,7 +413,7 @@ String _uuidV4() {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 export type PaymentIntent = {
@@ -480,6 +489,9 @@ export class IdempotentPaymentClient {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Offline intent queue flush without double-charge
@@ -510,7 +522,9 @@ Never: dequeue → mint new UUID → POST.
 
 UI shows **Pending** until reconciled. Optimistic “Paid” is a product bug for real money.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class OfflinePaymentQueue(
@@ -568,7 +582,7 @@ interface PendingListStore {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 enum PaymentFailure: Error {
@@ -631,7 +645,7 @@ final class OfflinePaymentQueue {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class PermanentPaymentException implements Exception {
@@ -689,7 +703,7 @@ class OfflinePaymentQueue {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type PendingListStore = { loadAll(): Promise<string[]>; saveAll(ids: string[]): Promise<void> };
@@ -747,6 +761,9 @@ export class OfflinePaymentQueue {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ### Flash answers
 

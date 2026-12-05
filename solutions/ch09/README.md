@@ -28,7 +28,9 @@ Recursive definition: empty tree has depth 0; otherwise depth = 1 + max(depth(le
 
 Mirrors “how deep is this Compose/SwiftUI subtree?” mental model — and on the Android View side, “how deep is this `ViewGroup` hierarchy?”, where depth costs real measure/layout passes (Chapter 9). For untrusted depth prefer iterative BFS.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TreeNode(var value: Int) {
@@ -42,7 +44,7 @@ fun maxDepth(root: TreeNode?): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TreeNode {
@@ -58,7 +60,7 @@ func maxDepth(_ root: TreeNode?) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -76,7 +78,7 @@ int maxDepth(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TreeNode {
@@ -93,6 +95,9 @@ function maxDepth(root: TreeNode | null): number {
   return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -117,7 +122,9 @@ At each node, swap `left` and `right`, then recurse (or recurse first then swap 
 
 Cute interview classic; also a reminder that UI trees are mutable on Android Views / UIKit but often rebuilt immutably in Compose / SwiftUI / Flutter / RN — “invert” there means constructing a mirrored structure, not mutating in place.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun invertTree(root: TreeNode?): TreeNode? {
@@ -129,7 +136,7 @@ fun invertTree(root: TreeNode?): TreeNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func invertTree(_ root: TreeNode?) -> TreeNode? {
@@ -141,7 +148,7 @@ func invertTree(_ root: TreeNode?) -> TreeNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 TreeNode? invertTree(TreeNode? root) {
@@ -153,7 +160,7 @@ TreeNode? invertTree(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function invertTree(root: TreeNode | null): TreeNode | null {
@@ -164,6 +171,9 @@ function invertTree(root: TreeNode | null): TreeNode | null {
   return root;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -189,7 +199,9 @@ Compare two nodes: both null → true; one null → false; values differ → fal
 
 Useful when snapshot-testing a small logical tree (nav state, form section tree) rather than full UI pixels.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isSameTree(p: TreeNode?, q: TreeNode?): Boolean {
@@ -200,7 +212,7 @@ fun isSameTree(p: TreeNode?, q: TreeNode?): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isSameTree(_ p: TreeNode?, _ q: TreeNode?) -> Bool {
@@ -210,7 +222,7 @@ func isSameTree(_ p: TreeNode?, _ q: TreeNode?) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isSameTree(TreeNode? p, TreeNode? q) {
@@ -221,7 +233,7 @@ bool isSameTree(TreeNode? p, TreeNode? q) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
@@ -230,3 +242,6 @@ function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
   return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
 }
 ```
+
+<!-- tabs:end -->
+

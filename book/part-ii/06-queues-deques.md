@@ -55,7 +55,11 @@ Always document which policy you chose; “silent drop” without metrics is a p
 
 ## Implementations (four languages)
 
-### Kotlin — ArrayDeque as queue
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*ArrayDeque as queue*
 
 ```kotlin
 val q = ArrayDeque<String>()
@@ -64,7 +68,9 @@ q.addLast("b")
 val front = q.removeFirst() // "a"
 ```
 
-### Swift — queue with head index
+#### **Swift**
+
+*queue with head index*
 
 Swift’s `Array` has no amortized O(1) remove-first. Use a head index and compact occasionally:
 
@@ -97,7 +103,9 @@ struct Queue<Element> {
 }
 ```
 
-### Dart — Queue
+#### **Dart**
+
+*Queue*
 
 ```dart
 import 'dart:collection';
@@ -108,7 +116,9 @@ q.addLast('b');
 final front = q.removeFirst(); // a
 ```
 
-### TypeScript — head-index pattern
+#### **TypeScript**
+
+*head-index pattern*
 
 ```typescript
 class Queue<T> {
@@ -134,6 +144,9 @@ class Queue<T> {
   get size(): number { return this.data.length - this.head; }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Classic patterns
 
@@ -170,7 +183,9 @@ class MyQueue {
 
 Maintain a deque of indices with values in **decreasing** order. The front is the window max. Evict indices outside the window; evict from the back while the new value is larger. Use a real deque or a **head index** — never `shift`/`removeAt(0)` in the hot path if you claim O(n).
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxSlidingWindow(nums: IntArray, k: Int): IntArray {
@@ -187,7 +202,7 @@ fun maxSlidingWindow(nums: IntArray, k: Int): IntArray {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
@@ -203,7 +218,7 @@ func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -222,7 +237,7 @@ List<int> maxSlidingWindow(List<int> nums, int k) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function maxSlidingWindow(nums: number[], k: number): number[] {
@@ -239,6 +254,9 @@ function maxSlidingWindow(nums: number[], k: number): number[] {
   return res;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Useful for “max FPS / max RSS over last N samples” dashboards — O(n) total, not O(nk).
 

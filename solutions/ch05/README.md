@@ -22,7 +22,9 @@ Scan left to right. Push opening brackets onto a stack. On a closing bracket, po
 
 Same pattern validates nested navigation deep-links or custom markup before rendering. Keep it iterative; do not recurse on untrusted input length.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValid(s: String): Boolean {
@@ -38,7 +40,7 @@ fun isValid(s: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isValid(_ s: String) -> Bool {
@@ -55,7 +57,7 @@ func isValid(_ s: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isValid(String s) {
@@ -73,7 +75,7 @@ bool isValid(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isValid(s: string): boolean {
@@ -86,6 +88,9 @@ function isValid(s: string): boolean {
   return st.length === 0;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -112,7 +117,9 @@ Alternative: store pairs `(value, minSoFar)` in one stack.
 
 Use for live “lowest RSS / lowest battery sample in session” without scanning history each frame. Bound history length if samples are continuous.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class MinStack {
@@ -134,7 +141,7 @@ class MinStack {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class MinStack {
@@ -156,7 +163,7 @@ final class MinStack {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class MinStack {
@@ -178,7 +185,7 @@ class MinStack {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MinStack {
@@ -200,6 +207,9 @@ class MinStack {
   getMin(): number { return this.mins[this.mins.length - 1]; }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -226,7 +236,9 @@ Split on `/`. Use a stack of path segments. Ignore `""` and `"."`. On `".."`, po
 
 Useful when normalizing deep-link paths or file URIs before comparison. Never `eval` path strings; stack-normalize then allowlist prefixes.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun simplifyPath(path: String): String {
@@ -242,7 +254,7 @@ fun simplifyPath(path: String): String {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func simplifyPath(_ path: String) -> String {
@@ -258,7 +270,7 @@ func simplifyPath(_ path: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String simplifyPath(String path) {
@@ -275,7 +287,7 @@ String simplifyPath(String path) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function simplifyPath(path: string): string {
@@ -291,3 +303,6 @@ function simplifyPath(path: string): string {
   return '/' + st.join('/');
 }
 ```
+
+<!-- tabs:end -->
+

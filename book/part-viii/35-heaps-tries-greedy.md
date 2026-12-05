@@ -36,7 +36,9 @@ Keep a **min-heap of size k**. Its root is the smallest of the top k, which is e
 
 **Complexity:** Time O(log k) per `add` (O(n log k) to build), Space O(k)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.util.PriorityQueue
@@ -56,7 +58,7 @@ class KthLargest(private val k: Int, nums: IntArray) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Heap<T> {
@@ -114,7 +116,7 @@ final class KthLargest {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Heap<T> {
@@ -178,7 +180,7 @@ class KthLargest {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class Heap<T> {
@@ -241,6 +243,9 @@ class KthLargest {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** Bounded memory no matter how long the stream runs, so it is safe to keep in a ViewModel for a live leaderboard. Post only the cutoff to the UI (`LiveData`/`StateFlow` for Views, `collectAsState` for Compose), not the heap.
 
 ---
@@ -263,7 +268,9 @@ Keep a **max-heap of size k** keyed by squared distance (no `sqrt` needed). When
 
 **Complexity:** Time O(n log k), Space O(k)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.util.PriorityQueue
@@ -279,7 +286,7 @@ fun kClosest(points: Array<IntArray>, k: Int): Array<IntArray> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 // uses Heap<T> from Q1
@@ -296,7 +303,7 @@ func kClosest(_ points: [[Int]], _ k: Int) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 // uses Heap<T> from Q1
@@ -315,7 +322,7 @@ List<List<int>> kClosest(List<List<int>> points, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // uses Heap<T> from Q1
@@ -331,6 +338,9 @@ function kClosest(points: number[][], k: number): number[][] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Real geo pins need haversine or a projected distance; the squared-distance trick holds only on a small, locally flat area. Use `Long` in Kotlin, because squared coordinates can overflow `Int`.
 
@@ -354,7 +364,9 @@ Counting formula: let `maxF` be the highest frequency and `maxCount` the number 
 
 **Complexity:** Time O(T), Space O(1) (26 counters)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun leastInterval(tasks: CharArray, n: Int): Int {
@@ -368,7 +380,7 @@ fun leastInterval(tasks: CharArray, n: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func leastInterval(_ tasks: [Character], _ n: Int) -> Int {
@@ -383,7 +395,7 @@ func leastInterval(_ tasks: [Character], _ n: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int leastInterval(List<String> tasks, int n) {
@@ -398,7 +410,7 @@ int leastInterval(List<String> tasks, int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function leastInterval(tasks: string[], n: number): number {
@@ -410,6 +422,9 @@ function leastInterval(tasks: string[], n: number): number {
   return Math.max(tasks.length, (maxF - 1) * (n + 1) + maxCount);
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This is the same shape as rate-limiting a category of local notifications or analytics flushes. On Android, a real scheduler is WorkManager with backoff, but the formula still tells you the lower bound on total time.
 
@@ -433,7 +448,9 @@ Store words in a **trie**. A plain letter follows one edge. A `.` tries every ch
 
 **Complexity:** Time O(L) to add; search is O(L) without dots and up to O(26^d · L) in the worst case with d dots. Space O(total letters)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class WordDictionary {
@@ -467,7 +484,7 @@ class WordDictionary {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TrieNode {
@@ -507,7 +524,7 @@ final class WordDictionary {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class TrieNode {
@@ -542,7 +559,7 @@ class WordDictionary {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type TrieNode = { next: Map<string, TrieNode>; end: boolean };
@@ -579,6 +596,9 @@ class WordDictionary {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** For type-ahead, debounce input (~150–300 ms) and run the search off the main thread (`Dispatchers.Default`). Then publish the results to a `RecyclerView` adapter or a Compose `LazyColumn`.
 
 ---
@@ -601,7 +621,9 @@ Put all the words in a **trie** and run one DFS from each cell, walking the grid
 
 **Complexity:** Time O(R·C · 4·3^(L-1)) worst case, Space O(total letters in words)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findWords(board: Array<CharArray>, words: Array<String>): List<String> {
@@ -635,7 +657,7 @@ fun findWords(board: Array<CharArray>, words: Array<String>): List<String> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class WordNode {
@@ -680,7 +702,7 @@ func findWords(_ board: [[Character]], _ words: [String]) -> [String] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class WordNode {
@@ -725,7 +747,7 @@ List<String> findWords(List<List<String>> board, List<String> words) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type WNode = { next: Map<string, WNode>; word: string | null };
@@ -762,6 +784,9 @@ function findWords(board: string[][], words: string[]): string[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** In a word game, build the trie once when the dictionary loads (off the main thread), not on every board shuffle.
 
 ---
@@ -784,7 +809,9 @@ Treat it as **implicit BFS**. `curEnd` is the furthest index reachable with the 
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun jump(nums: IntArray): Int {
@@ -802,7 +829,7 @@ fun jump(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func jump(_ nums: [Int]) -> Int {
@@ -820,7 +847,7 @@ func jump(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int jump(List<int> nums) {
@@ -838,7 +865,7 @@ int jump(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function jump(nums: number[]): number {
@@ -853,6 +880,9 @@ function jump(nums: number[]): number {
   return jumps;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -874,7 +904,9 @@ If `sum(gas) < sum(cost)`, the answer is `-1`. Otherwise sweep once with a runni
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun canCompleteCircuit(gas: IntArray, cost: IntArray): Int {
@@ -894,7 +926,7 @@ fun canCompleteCircuit(gas: IntArray, cost: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func canCompleteCircuit(_ gas: [Int], _ cost: [Int]) -> Int {
@@ -912,7 +944,7 @@ func canCompleteCircuit(_ gas: [Int], _ cost: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int canCompleteCircuit(List<int> gas, List<int> cost) {
@@ -930,7 +962,7 @@ int canCompleteCircuit(List<int> gas, List<int> cost) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function canCompleteCircuit(gas: number[], cost: number[]): number {
@@ -947,6 +979,9 @@ function canCompleteCircuit(gas: number[], cost: number[]): number {
   return total >= 0 ? start : -1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -968,7 +1003,9 @@ The **smallest remaining value must start a run**, because nothing smaller can a
 
 **Complexity:** Time O(n log n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.util.TreeMap
@@ -988,7 +1025,7 @@ fun isNStraightHand(hand: IntArray, groupSize: Int): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isNStraightHand(_ hand: [Int], _ groupSize: Int) -> Bool {
@@ -1008,7 +1045,7 @@ func isNStraightHand(_ hand: [Int], _ groupSize: Int) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isNStraightHand(List<int> hand, int groupSize) {
@@ -1031,7 +1068,7 @@ bool isNStraightHand(List<int> hand, int groupSize) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isNStraightHand(hand: number[], groupSize: number): boolean {
@@ -1051,6 +1088,9 @@ function isNStraightHand(hand: number[], groupSize: number): boolean {
   return true;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -1072,7 +1112,9 @@ Any triplet with a value **above** the target in some position can never be used
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun mergeTriplets(triplets: Array<IntArray>, target: IntArray): Boolean {
@@ -1085,7 +1127,7 @@ fun mergeTriplets(triplets: Array<IntArray>, target: IntArray): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func mergeTriplets(_ triplets: [[Int]], _ target: [Int]) -> Bool {
@@ -1098,7 +1140,7 @@ func mergeTriplets(_ triplets: [[Int]], _ target: [Int]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool mergeTriplets(List<List<int>> triplets, List<int> target) {
@@ -1113,7 +1155,7 @@ bool mergeTriplets(List<List<int>> triplets, List<int> target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function mergeTriplets(triplets: number[][], target: number[]): boolean {
@@ -1125,6 +1167,9 @@ function mergeTriplets(triplets: number[][], target: number[]): boolean {
   return hit.every(Boolean);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -1146,7 +1191,9 @@ Record the **last index** of every letter. Sweep, stretching `end` to the last o
 
 **Complexity:** Time O(n), Space O(1) (26 slots)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun partitionLabels(s: String): List<Int> {
@@ -1166,7 +1213,7 @@ fun partitionLabels(s: String): List<Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func partitionLabels(_ s: String) -> [Int] {
@@ -1186,7 +1233,7 @@ func partitionLabels(_ s: String) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> partitionLabels(String s) {
@@ -1207,7 +1254,7 @@ List<int> partitionLabels(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function partitionLabels(s: string): number[] {
@@ -1225,6 +1272,9 @@ function partitionLabels(s: string): number[] {
   return sizes;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This is the same reasoning as batching an offline mutation queue so that all writes to one record land in the same upload chunk, which keeps each chunk independently retryable.
 
@@ -1248,7 +1298,9 @@ Track the **range** `[lo, hi]` of possible open counts. `(` raises both, `)` low
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun checkValidString(s: String): Boolean {
@@ -1267,7 +1319,7 @@ fun checkValidString(s: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func checkValidString(_ s: String) -> Bool {
@@ -1285,7 +1337,7 @@ func checkValidString(_ s: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool checkValidString(String s) {
@@ -1308,7 +1360,7 @@ bool checkValidString(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function checkValidString(s: string): boolean {
@@ -1323,6 +1375,9 @@ function checkValidString(s: string): boolean {
   return lo === 0;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

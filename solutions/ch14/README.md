@@ -29,7 +29,9 @@ Fixed window. Keep the running sum of the last `k` values. The maximum average c
 
 "Best 1-second FPS stretch" for a performance report. Keep sums as integers (frame counts or microseconds) and only convert to a floating-point value for display.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findMaxAverage(nums: IntArray, k: Int): Double {
@@ -44,7 +46,7 @@ fun findMaxAverage(nums: IntArray, k: Int): Double {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findMaxAverage(_ nums: [Int], _ k: Int) -> Double {
@@ -59,7 +61,7 @@ func findMaxAverage(_ nums: [Int], _ k: Int) -> Double {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 double findMaxAverage(List<int> nums, int k) {
@@ -76,7 +78,7 @@ double findMaxAverage(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findMaxAverage(nums: number[], k: number): number {
@@ -90,6 +92,9 @@ function findMaxAverage(nums: number[], k: number): number {
   return best / k;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -116,7 +121,9 @@ Variable window. Restate the problem: find the longest window containing **at mo
 
 "Longest streak of days online, forgiving up to k missed days" for an engagement badge. It runs on device over a few hundred booleans, so main-thread cost is negligible.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestOnes(a: IntArray, k: Int): Int {
@@ -135,7 +142,7 @@ fun longestOnes(a: IntArray, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func longestOnes(_ a: [Int], _ k: Int) -> Int {
@@ -152,7 +159,7 @@ func longestOnes(_ a: [Int], _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int longestOnes(List<int> a, int k) {
@@ -169,7 +176,7 @@ int longestOnes(List<int> a, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestOnes(a: number[], k: number): number {
@@ -187,6 +194,9 @@ function longestOnes(a: number[], k: number): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -215,7 +225,9 @@ The general version ("at most k distinct") is the same code with `2` replaced by
 
 "Longest browsing session that stayed within two categories" is a feature for on-device personalization. Raw events never leave the device. Only the summary is computed.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun totalFruit(types: IntArray): Int {
@@ -236,7 +248,7 @@ fun totalFruit(types: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func totalFruit(_ types: [Int]) -> Int {
@@ -256,7 +268,7 @@ func totalFruit(_ types: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int totalFruit(List<int> types) {
@@ -280,7 +292,7 @@ int totalFruit(List<int> types) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function totalFruit(types: number[]): number {
@@ -301,3 +313,6 @@ function totalFruit(types: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+

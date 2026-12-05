@@ -20,7 +20,9 @@ Iterative: walk the list once, reversing `next` pointers while holding `prev`, `
 
 Reversing a huge in-memory list on the main thread can hitch; if this is part of offline sync, do it off-main and publish the new head atomically.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class ListNode(var value: Int, var next: ListNode? = null)
@@ -46,7 +48,7 @@ fun reverseListRecursive(head: ListNode?): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class ListNode {
@@ -79,7 +81,7 @@ func reverseListRecursive(_ head: ListNode?) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class ListNode {
@@ -109,7 +111,7 @@ ListNode? reverseListRecursive(ListNode? head) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class ListNode {
@@ -137,6 +139,9 @@ function reverseListRecursive(head: ListNode | null): ListNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P2: Detect cycle
@@ -160,7 +165,9 @@ Floyd’s tortoise and hare: `slow` moves one step, `fast` two. Meeting ⇒ cycl
 
 Prefer Floyd over hashing node identities when scanning large offline graphs; constant extra memory matters under image-cache pressure.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun hasCycle(head: ListNode?): Boolean {
@@ -193,7 +200,7 @@ fun detectCycle(head: ListNode?): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func hasCycle(_ head: ListNode?) -> Bool {
@@ -226,7 +233,7 @@ func detectCycle(_ head: ListNode?) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool hasCycle(ListNode? head) {
@@ -259,7 +266,7 @@ ListNode? detectCycle(ListNode? head) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function hasCycle(head: ListNode | null): boolean {
@@ -292,6 +299,9 @@ function detectCycle(head: ListNode | null): ListNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: LRU cache get/put
@@ -320,6 +330,10 @@ Bound by memory, not only count. For bitmaps, store decoded size and evict until
 
 Use the complete `LRUCache` classes in [Chapter 4](../../book/part-ii/04-linked-lists.md#lru-cache-hashmap-and-doubly-linked-list). Minimal test harness:
 
+<!-- tabs:start -->
+
+#### **Kotlin**
+
 ```kotlin
 val cache = LRUCache(2)
 cache.put(1, 1)
@@ -330,6 +344,8 @@ check(cache.get(2) == -1)
 check(cache.get(3) == 3)
 ```
 
+#### **Swift**
+
 ```swift
 let cache = LRUCache(2)
 cache.put(1, 1)
@@ -339,6 +355,8 @@ cache.put(3, 3)          // evicts key 2
 precondition(cache.get(2) == -1)
 precondition(cache.get(3) == 3)
 ```
+
+#### **Dart**
 
 ```dart
 void main() {
@@ -352,6 +370,8 @@ void main() {
 }
 ```
 
+#### **TypeScript**
+
 ```typescript
 const cache = new LRUCache(2);
 cache.put(1, 1);
@@ -360,3 +380,5 @@ console.assert(cache.get(1) === 1);
 cache.put(3, 3); // evicts 2
 console.assert(cache.get(2) === -1);
 ```
+
+<!-- tabs:end -->

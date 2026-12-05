@@ -22,7 +22,9 @@ Treat the city/friend matrix as an undirected graph: `isConnected[i][j] == 1` me
 
 Same algorithm as counting isolated sync cohorts or Bluetooth mesh clusters from an adjacency dump — keep the matrix off-heap / compact if n grows.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findCircleNum(isConnected: Array<IntArray>): Int {
@@ -45,7 +47,7 @@ fun findCircleNum(isConnected: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findCircleNum(_ isConnected: [[Int]]) -> Int {
@@ -66,7 +68,7 @@ func findCircleNum(_ isConnected: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findCircleNum(List<List<int>> isConnected) {
@@ -89,7 +91,7 @@ int findCircleNum(List<List<int>> isConnected) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findCircleNum(isConnected: number[][]): number {
@@ -111,6 +113,9 @@ function findCircleNum(isConnected: number[][]): number {
   return count;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -136,7 +141,9 @@ Each original node has a `val` and `neighbors: List<Node>`. Use a map `old → n
 
 Cloning a navigation subgraph or offline social neighborhood for a preview screen — never mutate the source of truth while the UI holds the clone.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Node(var `val`: Int) {
@@ -159,7 +166,7 @@ fun cloneGraph(node: Node?): Node? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class Node {
@@ -183,7 +190,7 @@ func cloneGraph(_ node: Node?) -> Node? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Node {
@@ -209,7 +216,7 @@ Node? cloneGraph(Node? node) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class GraphNode {
@@ -236,6 +243,9 @@ function cloneGraph(node: GraphNode | null): GraphNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Shortest path unweighted
@@ -261,7 +271,9 @@ BFS from the source. First time you reach the target, the hop count is minimal. 
 
 “Minimum screens to Checkout from Home” or “minimum friend hops to this profile” — same BFS. Do not use DFS for hop counts.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun shortestPath(
@@ -295,7 +307,7 @@ fun shortestPath(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func shortestPath(
@@ -328,7 +340,7 @@ func shortestPath(
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -362,7 +374,7 @@ import 'dart:collection';
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function shortestPath(
@@ -393,3 +405,6 @@ function shortestPath(
   return null;
 }
 ```
+
+<!-- tabs:end -->
+

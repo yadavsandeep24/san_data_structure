@@ -27,7 +27,9 @@ Backtracking over indices: at position `i`, either skip `nums[i]` or include it.
 
 Interview staple. In apps, “all subsets of user-selected filters” is only sane for tiny n (e.g. ≤ 12 toggles). Prefer explicit product rules over generating 2ⁿ UI states.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun subsets(nums: IntArray): List<List<Int>> {
@@ -48,7 +50,7 @@ fun subsets(nums: IntArray): List<List<Int>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func subsets(_ nums: [Int]) -> [[Int]] {
@@ -69,7 +71,7 @@ func subsets(_ nums: [Int]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> subsets(List<int> nums) {
@@ -90,7 +92,7 @@ List<List<int>> subsets(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function subsets(nums: number[]): number[][] {
@@ -110,6 +112,9 @@ function subsets(nums: number[]): number[][] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -137,7 +142,9 @@ Sorting first enables early break when `candidates[j] > remain`.
 
 Maps to “ways to spend store credit with reusable SKUs” only at tiny catalogs. Prefer DP coin-change counting or server-side rules for real commerce.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun combinationSum(candidates: IntArray, target: Int): List<List<Int>> {
@@ -162,7 +169,7 @@ fun combinationSum(candidates: IntArray, target: Int): List<List<Int>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func combinationSum(_ candidates: [Int], _ target: Int) -> [[Int]] {
@@ -187,7 +194,7 @@ func combinationSum(_ candidates: [Int], _ target: Int) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> combinationSum(List<int> candidates, int target) {
@@ -212,7 +219,7 @@ List<List<int>> combinationSum(List<int> candidates, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function combinationSum(candidates: number[], target: number): number[][] {
@@ -236,6 +243,9 @@ function combinationSum(candidates: number[], target: number): number[][] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -261,7 +271,9 @@ Classic backtracking on digit positions. Map `'2'..'9'` to letter groups. At ind
 
 Same shape as building autocomplete paths from a small key graph. Fine for SMS T9-style demos; production keyboards use tries and language models, not raw 4ⁿ enumeration on the UI thread.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun letterCombinations(digits: String): List<String> {
@@ -285,7 +297,7 @@ fun letterCombinations(digits: String): List<String> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func letterCombinations(_ digits: String) -> [String] {
@@ -311,7 +323,7 @@ func letterCombinations(_ digits: String) -> [String] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<String> letterCombinations(String digits) {
@@ -336,7 +348,7 @@ List<String> letterCombinations(String digits) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function letterCombinations(digits: string): string[] {
@@ -359,3 +371,6 @@ function letterCombinations(digits: string): string[] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+

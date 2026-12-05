@@ -13,5 +13,7 @@ void main() {
     final c = a.map((x) => x.abs() % 3).toList(); final c2 = [...c]; sortColors(c2); eq(c2, [...c]..sort(), 'colors');
   }
   eq(isSubsequence('jdoe', 'John Doe'), true, 's1'); eq(isSubsequence('jdx', 'John Doe'), false, 's2');
+  final l = Node(1, Node(2, Node(3, Node(4))));
+  eq(middleNode(l)?.value, 3, 'mid even'); eq(middleNode(Node(1, Node(2, Node(3))))?.value, 2, 'mid odd'); eq(middleNode(null), null, 'mid empty');
   print('dart tests passed');
 }

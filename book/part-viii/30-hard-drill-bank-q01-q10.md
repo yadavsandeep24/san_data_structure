@@ -18,7 +18,9 @@ Binary-search the partition of the shorter array so left sides together hold hal
 
 **Complexity:** Time O(log(min(m,n))), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findMedianSortedArrays(a: IntArray, b: IntArray): Double {
@@ -49,7 +51,7 @@ fun findMedianSortedArrays(a: IntArray, b: IntArray): Double {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findMedianSortedArrays(_ a: [Int], _ b: [Int]) -> Double {
@@ -76,7 +78,7 @@ func findMedianSortedArrays(_ a: [Int], _ b: [Int]) -> Double {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -106,7 +108,7 @@ double findMedianSortedArrays(List<int> a, List<int> b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findMedianSortedArrays(a: number[], b: number[]): number {
@@ -134,6 +136,9 @@ function findMedianSortedArrays(a: number[], b: number[]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q2. Trapping Rain Water (Price Spike Wells)
@@ -150,7 +155,9 @@ Two pointers; water at a cell is limited by the **shorter** side’s max so far.
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun trap(height: IntArray): Int {
@@ -174,7 +181,7 @@ fun trap(height: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func trap(_ height: [Int]) -> Int {
@@ -192,7 +199,7 @@ func trap(_ height: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int trap(List<int> height) {
@@ -218,7 +225,7 @@ int trap(List<int> height) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function trap(height: number[]): number {
@@ -238,6 +245,9 @@ function trap(height: number[]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q3. Longest Consecutive Sequence
@@ -254,7 +264,9 @@ Put all in a set. Only start a streak when `x-1` is absent; walk forward.
 
 **Complexity:** Time O(n) expected, Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestConsecutive(nums: IntArray): Int {
@@ -271,7 +283,7 @@ fun longestConsecutive(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func longestConsecutive(_ nums: [Int]) -> Int {
@@ -288,7 +300,7 @@ func longestConsecutive(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int longestConsecutive(List<int> nums) {
@@ -307,7 +319,7 @@ int longestConsecutive(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestConsecutive(nums: number[]): number {
@@ -322,6 +334,9 @@ function longestConsecutive(nums: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -339,7 +354,9 @@ Return whether `s` can be segmented into dictionary words. Framing: route deep-l
 
 **Complexity:** Time O(n² · W) naive / O(n²) with set lookups bounded by max word length, Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun wordBreak(s: String, wordDict: List<String>): Boolean {
@@ -357,7 +374,7 @@ fun wordBreak(s: String, wordDict: List<String>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func wordBreak(_ s: String, _ wordDict: [String]) -> Bool {
@@ -376,7 +393,7 @@ func wordBreak(_ s: String, _ wordDict: [String]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -397,7 +414,7 @@ bool wordBreak(String s, List<String> wordDict) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function wordBreak(s: string, wordDict: string[]): boolean {
@@ -416,6 +433,9 @@ function wordBreak(s: string, wordDict: string[]): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q5. Serialize or Deserialize Binary Tree
@@ -432,7 +452,9 @@ Level-order with explicit null markers, or preorder with null sentinels.
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TreeNode(var `val`: Int) {
@@ -479,7 +501,7 @@ class Codec {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TreeNode {
@@ -535,7 +557,7 @@ final class Codec {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -592,7 +614,7 @@ class Codec {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TreeNode {
@@ -638,6 +660,9 @@ function deserialize(data: string): TreeNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q6. Course Schedule II (Return Order)
@@ -654,7 +679,9 @@ Kahn: indegrees + queue of zeros; append as processed.
 
 **Complexity:** Time O(V+E), Space O(V+E)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findOrder(numCourses: Int, prerequisites: Array<IntArray>): IntArray {
@@ -677,7 +704,7 @@ fun findOrder(numCourses: Int, prerequisites: Array<IntArray>): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findOrder(_ numCourses: Int, _ prerequisites: [[Int]]) -> [Int] {
@@ -701,7 +728,7 @@ func findOrder(_ numCourses: Int, _ prerequisites: [[Int]]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> findOrder(int numCourses, List<List<int>> prerequisites) {
@@ -722,7 +749,7 @@ List<int> findOrder(int numCourses, List<List<int>> prerequisites) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findOrder(numCourses: number, prerequisites: number[][]): number[] {
@@ -744,6 +771,9 @@ function findOrder(numCourses: number, prerequisites: number[][]): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q7. Alien Dictionary (Harder Graph Variant)
@@ -760,7 +790,9 @@ Compare consecutive words; first differing chars give `u → v` (u before v). Va
 
 **Complexity:** Time O(C) total chars, Space O(1) alphabet / O(Σ unique letters)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun alienOrder(words: Array<String>): String {
@@ -797,7 +829,7 @@ fun alienOrder(words: Array<String>): String {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func alienOrder(_ words: [String]) -> String {
@@ -832,7 +864,7 @@ func alienOrder(_ words: [String]) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -871,7 +903,7 @@ String alienOrder(List<String> words) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function alienOrder(words: string[]): string {
@@ -910,6 +942,9 @@ function alienOrder(words: string[]): string {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q8. Merge Intervals and Insert Interval Combo
@@ -926,7 +961,9 @@ Sort by start for merge. For insert: emit before, merge overlapping, emit after.
 
 **Complexity:** Merge O(n log n); Insert O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun merge(intervals: Array<IntArray>): Array<IntArray> {
@@ -960,7 +997,7 @@ fun insert(intervals: Array<IntArray>, newInterval: IntArray): Array<IntArray> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func merge(_ intervals: [[Int]]) -> [[Int]] {
@@ -995,7 +1032,7 @@ func insert(_ intervals: [[Int]], _ newInterval: [Int]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -1039,7 +1076,7 @@ List<List<int>> insert(List<List<int>> intervals, List<int> newInterval) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function merge(intervals: number[][]): number[][] {
@@ -1072,6 +1109,9 @@ function insert(intervals: number[][], newInterval: number[]): number[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q9. LFU Cache
@@ -1088,7 +1128,9 @@ Capacity `cap`. `get`/`put` O(1) average; evict **least frequently used**, tie �
 
 **Complexity:** O(1) amortized per op
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class LFUCache(private val capacity: Int) {
@@ -1135,7 +1177,7 @@ class LFUCache(private val capacity: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 /// Insertion-ordered key set: O(1) append / remove / first (doubly linked list over dictionaries).
@@ -1206,7 +1248,7 @@ final class LFUCache {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class LFUCache {
@@ -1256,7 +1298,7 @@ class LFUCache {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class LFUCache {
@@ -1309,6 +1351,9 @@ class LFUCache {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q10. Design Tweet or Timeline (Simplified)
@@ -1325,7 +1370,9 @@ User → tweets (newest first); follow graph. Feed: max-heap merge of up to 10 l
 
 **Complexity:** post O(1); feed O(F log F) with F followees (bounded k=10)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Twitter {
@@ -1367,7 +1414,7 @@ class Twitter {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class Twitter {
@@ -1410,7 +1457,7 @@ final class Twitter {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 typedef _Item = ({int t, int id, int u, int idx});
@@ -1461,7 +1508,7 @@ class Twitter {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class Twitter {
@@ -1506,6 +1553,9 @@ class Twitter {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 *(Teaching note: the Swift, Dart and TS heaps above sort for clarity; say “binary heap O(log F)” in interview.)*
 

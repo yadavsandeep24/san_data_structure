@@ -22,7 +22,9 @@ Problems are defined in [`book/part-ii/03-arrays-dynamic-arrays.md`](../../book/
 
 **Mobile note.** Fine on a background thread for large feeds before publishing an immutable list to the UI. For n in the low thousands, a one-shot dedupe on UI can be acceptable; prefer off-main if this runs on every network page merge. Do not nest `result.contains` (that would be O(n²)).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun removeDuplicatesPreserveOrder(ids: List<String>): List<String> {
@@ -40,7 +42,7 @@ fun removeDuplicatesPreserveOrder(ids: List<String>): List<String> {
 // removeDuplicatesPreserveOrder(listOf("a", "b", "a", "c", "b")) == ["a", "b", "c"]
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func removeDuplicatesPreserveOrder(_ ids: [String]) -> [String] {
@@ -58,7 +60,7 @@ func removeDuplicatesPreserveOrder(_ ids: [String]) -> [String] {
 // removeDuplicatesPreserveOrder(["a", "b", "a", "c", "b"]) == ["a", "b", "c"]
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<String> removeDuplicatesPreserveOrder(List<String> ids) {
@@ -75,7 +77,7 @@ List<String> removeDuplicatesPreserveOrder(List<String> ids) {
 // removeDuplicatesPreserveOrder(['a', 'b', 'a', 'c', 'b']) == ['a', 'b', 'c']
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function removeDuplicatesPreserveOrder(ids: string[]): string[] {
@@ -101,6 +103,9 @@ for each id:
     append id
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Problem 2 — Rotate array right by k
@@ -124,7 +129,11 @@ for each id:
 
 **Mobile note.** In-place mutation is allocation-friendly but dangerous if the same array instance is bound to a scrolling list mid-frame — rotate on a background copy, then swap the immutable snapshot into the adapter (`ListAdapter.submitList`), Compose state (`StateFlow` collected by a `LazyColumn`), or `FlatList` data prop. For UI-facing code, the O(n) extra-space copy is often the safer hand-off.
 
-### Kotlin (in-place reverse method)
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*in-place reverse method*
 
 ```kotlin
 fun rotateRightInPlace(a: IntArray, kRaw: Int) {
@@ -153,7 +162,7 @@ fun rotateRightInPlace(a: IntArray, kRaw: Int) {
 // Example: a = [1,2,3,4,5], k = 2 → [4,5,1,2,3]
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func rotateRightInPlace(_ a: inout [Int], kRaw: Int) {
@@ -171,7 +180,7 @@ func rotateRightInPlace(_ a: inout [Int], kRaw: Int) {
 // var a = [1, 2, 3, 4, 5]; rotateRightInPlace(&a, kRaw: 2) // [4, 5, 1, 2, 3]
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void rotateRightInPlace(List<int> a, int kRaw) {
@@ -202,7 +211,7 @@ void rotateRightInPlace(List<int> a, int kRaw) {
 // final a = [1, 2, 3, 4, 5]; rotateRightInPlace(a, 2); // [4, 5, 1, 2, 3]
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function rotateRightInPlace(a: number[], kRaw: number): void {
@@ -231,6 +240,9 @@ function rotateRightInPlace(a: number[], kRaw: number): void {
 
 // const a = [1, 2, 3, 4, 5]; rotateRightInPlace(a, 2); // [4, 5, 1, 2, 3]
 ```
+
+<!-- tabs:end -->
+
 
 ### Alternative — O(n) extra space (clearer hand-off to UI)
 

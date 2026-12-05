@@ -29,7 +29,9 @@ Monotonic decreasing stack of indices, walked **twice** (`i` from `0` to `2n - 1
 
 Carousels and looping playlists wrap around. "Next item with a higher rating" has to look past the end and back to the start.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun nextGreaterCircular(a: IntArray): IntArray {
@@ -45,7 +47,7 @@ fun nextGreaterCircular(a: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func nextGreaterCircular(_ a: [Int]) -> [Int] {
@@ -64,7 +66,7 @@ func nextGreaterCircular(_ a: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> nextGreaterCircular(List<int> a) {
@@ -82,7 +84,7 @@ List<int> nextGreaterCircular(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function nextGreaterCircular(a: number[]): number[] {
@@ -97,6 +99,9 @@ function nextGreaterCircular(a: number[]): number[] {
   return ans;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -123,7 +128,9 @@ Greedy plus a monotonic **increasing** stack. Scan left to right. While `k > 0` 
 
 The same greedy stack picks the "lexicographically smallest subsequence of length L" for things like compact display codes. It runs in O(n) with no backtracking, so it's fine on the main thread.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun removeKdigits(num: String, k: Int): String {
@@ -142,7 +149,7 @@ fun removeKdigits(num: String, k: Int): String {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func removeKdigits(_ num: String, _ k: Int) -> String {
@@ -161,7 +168,7 @@ func removeKdigits(_ num: String, _ k: Int) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String removeKdigits(String num, int k) {
@@ -184,7 +191,7 @@ String removeKdigits(String num, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function removeKdigits(num: string, k: number): string {
@@ -204,6 +211,9 @@ function removeKdigits(num: string, k: number): string {
   return result === '' ? '0' : result;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -232,7 +242,9 @@ One pass with an increasing stack computes both at once. When the current index 
 
 The same "how many windows does this sample dominate?" counting attributes jank: how much each slow frame contributes to the worst-case latency across all time windows in a trace.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun sumSubarrayMins(a: IntArray): Int {
@@ -252,7 +264,7 @@ fun sumSubarrayMins(a: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func sumSubarrayMins(_ a: [Int]) -> Int {
@@ -272,7 +284,7 @@ func sumSubarrayMins(_ a: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int sumSubarrayMins(List<int> a) {
@@ -292,7 +304,7 @@ int sumSubarrayMins(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function sumSubarrayMins(a: number[]): number {
@@ -312,3 +324,6 @@ function sumSubarrayMins(a: number[]): number {
   return total;
 }
 ```
+
+<!-- tabs:end -->
+

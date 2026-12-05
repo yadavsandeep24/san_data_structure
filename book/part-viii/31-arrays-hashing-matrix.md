@@ -37,7 +37,9 @@ Brute force: for each `i`, multiply all other elements, O(n²). Optimal: one lef
 
 **Complexity:** Time O(n), Space O(1) extra (output excluded)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun productExceptSelf(nums: IntArray): IntArray {
@@ -56,7 +58,7 @@ fun productExceptSelf(nums: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func productExceptSelf(_ nums: [Int]) -> [Int] {
@@ -75,7 +77,7 @@ func productExceptSelf(_ nums: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> productExceptSelf(List<int> nums) {
@@ -94,7 +96,7 @@ List<int> productExceptSelf(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function productExceptSelf(nums: number[]): number[] {
@@ -112,6 +114,9 @@ function productExceptSelf(nums: number[]): number[] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** The division trick fails on a zero multiplier (a free item) and loses precision on money; prefix/suffix avoids both.
 
@@ -133,7 +138,9 @@ Brute force: for each filled cell, scan its row, column and box, about 81 × 27 
 
 **Complexity:** Time O(81) = O(1), Space O(27) = O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValidSudoku(board: Array<CharArray>): Boolean {
@@ -156,7 +163,7 @@ fun isValidSudoku(board: Array<CharArray>): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isValidSudoku(_ board: [[Character]]) -> Bool {
@@ -178,7 +185,7 @@ func isValidSudoku(_ board: [[Character]]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isValidSudoku(List<List<String>> board) {
@@ -201,7 +208,7 @@ bool isValidSudoku(List<List<String>> board) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isValidSudoku(board: string[][]): boolean {
@@ -224,6 +231,9 @@ function isValidSudoku(board: string[][]): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** For live feedback while typing, check only the edited cell's row, column and box, not the whole board; on Android Views or Compose, mark the conflicting cells instead of rejecting the input.
 
 ---
@@ -244,7 +254,9 @@ Brute force: join with a delimiter such as `,` — breaks as soon as a message c
 
 **Complexity:** Time O(total length), Space O(total length)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun encode(strs: List<String>): String {
@@ -268,7 +280,7 @@ fun decode(s: String): List<String> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func encode(_ strs: [String]) -> String {
@@ -290,7 +302,7 @@ func decode(_ s: String) -> [String] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:convert';
@@ -314,7 +326,7 @@ List<String> decode(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const utf8 = new TextEncoder();
@@ -339,6 +351,9 @@ function decode(s: string): string[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** Counting UTF-16 units (Kotlin, Dart, TypeScript `length`) or Swift `Character`s instead would give different prefixes for the same text and break cross-platform sync. The TypeScript version needs `TextEncoder` / `TextDecoder`, which Node and browsers provide; check that your React Native JS engine does too. In real code prefer JSON or protobuf; this question tests whether you see why a naive delimiter is not safe.
 
 ---
@@ -359,7 +374,9 @@ Brute force: build a new string and copy it back, O(n) extra space. Optimal: a `
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun compress(chars: CharArray): Int {
@@ -379,7 +396,7 @@ fun compress(chars: CharArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func compress(_ chars: inout [Character]) -> Int {
@@ -405,7 +422,7 @@ func compress(_ chars: inout [Character]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int compress(List<String> chars) {
@@ -429,7 +446,7 @@ int compress(List<String> chars) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function compress(chars: string[]): number {
@@ -449,6 +466,9 @@ function compress(chars: string[]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q5. Maximum Subarray (Best Trading Streak)
@@ -467,7 +487,9 @@ Brute force: try every `(i, j)` pair with a running sum, O(n²). Optimal (Kadane
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxSubArray(nums: IntArray): Int {
@@ -481,7 +503,7 @@ fun maxSubArray(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxSubArray(_ nums: [Int]) -> Int {
@@ -495,7 +517,7 @@ func maxSubArray(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -511,7 +533,7 @@ int maxSubArray(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxSubArray(nums: number[]): number {
@@ -524,6 +546,9 @@ function maxSubArray(nums: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** For money, keep amounts in minor units as `Long`; Kadane is the same.
 
@@ -545,7 +570,9 @@ Brute force: every `(i, j)` pair with a running product, O(n²). Optimal: Kadane
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxProduct(nums: IntArray): Int {
@@ -564,7 +591,7 @@ fun maxProduct(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxProduct(_ nums: [Int]) -> Int {
@@ -579,7 +606,7 @@ func maxProduct(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -596,7 +623,7 @@ int maxProduct(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxProduct(nums: number[]): number {
@@ -614,6 +641,9 @@ function maxProduct(nums: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -633,7 +663,9 @@ Brute force: copy the matrix, or keep a row set and a column set, O(m + n) space
 
 **Complexity:** Time O(m·n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun setZeroes(matrix: Array<IntArray>) {
@@ -656,7 +688,7 @@ fun setZeroes(matrix: Array<IntArray>) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func setZeroes(_ matrix: inout [[Int]]) {
@@ -681,7 +713,7 @@ func setZeroes(_ matrix: inout [[Int]]) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void setZeroes(List<List<int>> matrix) {
@@ -712,7 +744,7 @@ void setZeroes(List<List<int>> matrix) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function setZeroes(matrix: number[][]): void {
@@ -739,6 +771,9 @@ function setZeroes(matrix: number[][]): void {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** In the UI layer you would not mutate in place; you would derive a new immutable grid for Compose state or a `RecyclerView` adapter. The in-place version is the interview constraint.
 
 ---
@@ -759,7 +794,9 @@ Brute force: walk with a direction vector and a `visited` matrix, O(m·n) extra 
 
 **Complexity:** Time O(m·n), Space O(1) extra
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun spiralOrder(matrix: Array<IntArray>): List<Int> {
@@ -787,7 +824,7 @@ fun spiralOrder(matrix: Array<IntArray>): List<Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func spiralOrder(_ matrix: [[Int]]) -> [Int] {
@@ -813,7 +850,7 @@ func spiralOrder(_ matrix: [[Int]]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> spiralOrder(List<List<int>> matrix) {
@@ -839,7 +876,7 @@ List<int> spiralOrder(List<List<int>> matrix) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function spiralOrder(matrix: number[][]): number[] {
@@ -867,6 +904,9 @@ function spiralOrder(matrix: number[][]): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** Compute the order once, then use each tile's index in the list as its animation delay (a staggered `animate*AsState` in Compose, or `ViewPropertyAnimator.setStartDelay` with Views).
 
 ---
@@ -887,7 +927,9 @@ Brute force: loop from `left` to `right` per query, O(n) each. Optimal: precompu
 
 **Complexity:** Time O(n) build, O(1) per query; Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class NumArray(nums: IntArray) {
@@ -901,7 +943,7 @@ class NumArray(nums: IntArray) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class NumArray {
@@ -918,7 +960,7 @@ final class NumArray {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class NumArray {
@@ -934,7 +976,7 @@ class NumArray {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class NumArray {
@@ -950,6 +992,9 @@ class NumArray {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Build the prefix array off the main thread when the data loads; slider drags then cost O(1) each and never drop a frame.
 
@@ -973,7 +1018,9 @@ Brute force: put everything in a hash set and count up from 1 (O(n) space), or s
 
 The Kotlin and TypeScript versions reorder the caller's array in place; the Swift and Dart versions copy it first (Swift parameters are immutable), which costs O(n) extra space.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun firstMissingPositive(nums: IntArray): Int {
@@ -989,7 +1036,7 @@ fun firstMissingPositive(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func firstMissingPositive(_ input: [Int]) -> Int {
@@ -1005,7 +1052,7 @@ func firstMissingPositive(_ input: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int firstMissingPositive(List<int> input) {
@@ -1026,7 +1073,7 @@ int firstMissingPositive(List<int> input) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function firstMissingPositive(nums: number[]): number {
@@ -1041,6 +1088,9 @@ function firstMissingPositive(nums: number[]): number {
   return n + 1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

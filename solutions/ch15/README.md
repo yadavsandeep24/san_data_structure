@@ -29,7 +29,9 @@ Prefix sum without storing the array. Compute `total` once. Walk left to right k
 
 "Where does the timeline balance?" A split marker on a budget chart that puts equal spend on each side, computed once when the data loads.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun pivotIndex(a: IntArray): Int {
@@ -43,7 +45,7 @@ fun pivotIndex(a: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func pivotIndex(_ a: [Int]) -> Int {
@@ -57,7 +59,7 @@ func pivotIndex(_ a: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int pivotIndex(List<int> a) {
@@ -71,7 +73,7 @@ int pivotIndex(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function pivotIndex(a: number[]): number {
@@ -84,6 +86,9 @@ function pivotIndex(a: number[]): number {
   return -1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -111,7 +116,9 @@ Store the first index only. A later index would give a shorter subarray.
 
 The same shape answers "longest stretch where up-votes equal down-votes" or "longest period where inflow equals outflow" on a small on-device series.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findMaxLength(a: IntArray): Int {
@@ -127,7 +134,7 @@ fun findMaxLength(a: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findMaxLength(_ a: [Int]) -> Int {
@@ -145,7 +152,7 @@ func findMaxLength(_ a: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findMaxLength(List<int> a) {
@@ -164,7 +171,7 @@ int findMaxLength(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findMaxLength(a: number[]): number {
@@ -180,6 +187,9 @@ function findMaxLength(a: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -208,7 +218,9 @@ If the location range is huge or sparse, sort the `(location, delta)` events ins
 
 This is a seat-booking check for a shuttle or ride-share app, and it can run on device for instant feedback before the server confirms.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun carPooling(trips: Array<IntArray>, capacity: Int): Boolean {
@@ -226,7 +238,7 @@ fun carPooling(trips: Array<IntArray>, capacity: Int): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func carPooling(_ trips: [[Int]], _ capacity: Int) -> Bool {
@@ -244,7 +256,7 @@ func carPooling(_ trips: [[Int]], _ capacity: Int) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool carPooling(List<List<int>> trips, int capacity) {
@@ -262,7 +274,7 @@ bool carPooling(List<List<int>> trips, int capacity) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function carPooling(trips: [number, number, number][], capacity: number): boolean {
@@ -279,3 +291,6 @@ function carPooling(trips: [number, number, number][], capacity: number): boolea
   return true;
 }
 ```
+
+<!-- tabs:end -->
+

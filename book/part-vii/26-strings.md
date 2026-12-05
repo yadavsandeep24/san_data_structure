@@ -27,7 +27,9 @@ return map.values
 
 Time O(n · k log k) with sort keys, or O(n · k) with counts; space O(n · k).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun groupAnagrams(strs: Array<String>): List<List<String>> {
@@ -40,7 +42,7 @@ fun groupAnagrams(strs: Array<String>): List<List<String>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func groupAnagrams(_ strs: [String]) -> [[String]] {
@@ -53,7 +55,7 @@ func groupAnagrams(_ strs: [String]) -> [[String]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<String>> groupAnagrams(List<String> strs) {
@@ -66,7 +68,7 @@ List<List<String>> groupAnagrams(List<String> strs) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function groupAnagrams(strs: string[]): string[][] {
@@ -79,6 +81,9 @@ function groupAnagrams(strs: string[]): string[][] {
   return [...map.values()];
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Valid anagram:** same idea with one pair — compare sorted forms or two frequency arrays.
 
@@ -122,7 +127,9 @@ fun longestPalindrome(s: String): String {
 }
 ```
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func longestPalindrome(_ s: String) -> String {
@@ -146,7 +153,7 @@ func longestPalindrome(_ s: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String longestPalindrome(String s) {
@@ -176,7 +183,7 @@ String longestPalindrome(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestPalindrome(s: string): string {
@@ -205,6 +212,9 @@ function longestPalindrome(s: string): string {
 }
 ```
 
+<!-- tabs:end -->
+
+
 Indexing by UTF-16 code unit (Kotlin `String` / JS / Dart) is fine for interview ASCII; real emoji needs grapheme-aware APIs (below).
 
 ## StringBuilder and concatenation cost
@@ -218,7 +228,9 @@ Strings are often **immutable**. Building a result with `s = s + chunk` in a loo
 | **Dart** | `StringBuffer` | `s = s + x` in tight loops |
 | **TypeScript** | Array of parts + `join("")` | Repeated `s +=` on huge outputs (engines optimize some cases; don’t rely on it for megabyte builders) |
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun joinCsv(parts: List<String>): String = buildString {
@@ -229,7 +241,7 @@ fun joinCsv(parts: List<String>): String = buildString {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func joinCsv(_ parts: [String]) -> String {
@@ -237,7 +249,7 @@ func joinCsv(_ parts: [String]) -> String {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 String joinCsv(List<String> parts) {
@@ -250,13 +262,16 @@ String joinCsv(List<String> parts) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function joinCsv(parts: string[]): string {
   return parts.join(",");
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Swift: Character vs String, grapheme clusters
 
@@ -279,7 +294,9 @@ Array(flag.utf16).count    // 4  (UTF-16 code units)
 
 ## Kotlin, Dart and TypeScript string notes
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 - JVM/Android `String` is UTF-16; `length` and `s[i]` are **code units**.
 - `codePointCount` / `codePoints()` count code points; user-perceived characters need `BreakIterator` (`android.icu.text.BreakIterator` on Android; `java.text.BreakIterator` only clusters flags/ZWJ correctly on JDK 20+).
@@ -299,7 +316,7 @@ val codePoints = flag.codePointCount(0, flag.length) // 2 (code points)
 val graphemes = graphemeCount(flag)                  // 1 (JDK 20+; Android: android.icu.text.BreakIterator)
 ```
 
-### Dart
+#### **Dart**
 
 - `String` is UTF-16; `s.length` is **UTF-16 code units**, not graphemes.
 - `s[i]` / `s.codeUnitAt(i)` are code units — can split a surrogate pair.
@@ -313,7 +330,9 @@ print(s.length);            // 4 (UTF-16 units for many flags)
 print(s.characters.length); // 1
 ```
 
-### TypeScript / JavaScript
+#### **TypeScript**
+
+*/ JavaScript*
 
 - Strings are UTF-16 code unit sequences.
 - `s.length` and `s[i]` are code-unit based.
@@ -327,6 +346,9 @@ flag.length;           // 4
 const seg = new Intl.Segmenter("en", { granularity: "grapheme" });
 [...seg.segment(flag)].length; // 1
 ```
+
+<!-- tabs:end -->
+
 
 ## Emoji counting pitfall
 

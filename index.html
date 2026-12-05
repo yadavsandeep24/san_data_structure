@@ -13,12 +13,27 @@
       .markdown-section pre {
         font-size: 0.85em;
       }
+      /* Language tabs (docsify-tabs) */
+      :root {
+        --docsifytabs-border-color: #e5e7eb;
+        --docsifytabs-tab-highlight-color: var(--theme-color);
+        --docsifytabs-tab-color: #6b7280;
+        --docsifytabs-content-padding: 0.5rem 0 0;
+      }
+      .docsify-tabs__content > em:first-child,
+      .docsify-tabs__content > p:first-child {
+        margin-top: 0.75rem;
+      }
       @media (max-width: 768px) {
         .markdown-section {
           padding: 1rem;
         }
         .markdown-section pre {
           font-size: 0.75em;
+        }
+        .docsify-tabs--classic .docsify-tabs__tab {
+          padding: 0.4em 0.65em;
+          font-size: 0.85em;
         }
       }
     </style>
@@ -56,10 +71,21 @@
             nextText: "Next →",
             crossChapter: true,
           },
+          // Code in Kotlin / Swift / Dart / TypeScript is grouped in tabs.
+          // sync: picking a language switches every tab group on the page;
+          // persist: the choice is remembered across pages and visits.
+          tabs: {
+            persist: true,
+            sync: true,
+            theme: "classic",
+            tabComments: true,
+            tabHeadings: true,
+          },
         };
       })();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docsify-tabs@1.6.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>

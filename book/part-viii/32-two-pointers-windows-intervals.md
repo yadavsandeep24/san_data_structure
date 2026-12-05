@@ -37,7 +37,9 @@ Brute force: build the filtered lowercase string and compare it with its reverse
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isPalindrome(s: String): Boolean {
@@ -62,7 +64,7 @@ fun isPalindrome(s: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isPalindrome(_ s: String) -> Bool {
@@ -87,7 +89,7 @@ func isPalindrome(_ s: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isPalindrome(String s) {
@@ -117,7 +119,7 @@ bool isPalindrome(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isPalindrome(s: string): boolean {
@@ -143,6 +145,9 @@ function isPalindrome(s: string): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q2. Two Sum II: Input Array Is Sorted (Sorted Price Pair)
@@ -161,7 +166,9 @@ Brute force: all pairs, O(n²); or binary search for the complement, O(n log n).
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun twoSumSorted(numbers: IntArray, target: Int): IntArray {
@@ -179,7 +186,7 @@ fun twoSumSorted(numbers: IntArray, target: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func twoSumSorted(_ numbers: [Int], _ target: Int) -> [Int] {
@@ -194,7 +201,7 @@ func twoSumSorted(_ numbers: [Int], _ target: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> twoSumSorted(List<int> numbers, int target) {
@@ -213,7 +220,7 @@ List<int> twoSumSorted(List<int> numbers, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function twoSumSorted(numbers: number[], target: number): number[] {
@@ -228,6 +235,9 @@ function twoSumSorted(numbers: number[], target: number): number[] {
   return [];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -247,7 +257,9 @@ Brute force: three nested loops plus a set of sorted triples, O(n³). Optimal: s
 
 **Complexity:** Time O(n²), Space O(1) extra besides the sorted copy and output
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun threeSum(nums: IntArray): List<List<Int>> {
@@ -276,7 +288,7 @@ fun threeSum(nums: IntArray): List<List<Int>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func threeSum(_ nums: [Int]) -> [[Int]] {
@@ -302,7 +314,7 @@ func threeSum(_ nums: [Int]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> threeSum(List<int> nums) {
@@ -330,7 +342,7 @@ List<List<int>> threeSum(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function threeSum(nums: number[]): number[][] {
@@ -357,6 +369,9 @@ function threeSum(nums: number[]): number[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q4. Container With Most Water (Widest Chart Band)
@@ -375,7 +390,9 @@ Brute force: all pairs, O(n²). Optimal: start with the widest pair. The shorter
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxArea(height: IntArray): Int {
@@ -390,7 +407,7 @@ fun maxArea(height: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxArea(_ height: [Int]) -> Int {
@@ -405,7 +422,7 @@ func maxArea(_ height: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -426,7 +443,7 @@ int maxArea(List<int> height) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxArea(height: number[]): number {
@@ -441,6 +458,9 @@ function maxArea(height: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -460,7 +480,9 @@ Brute force: every buy/sell pair, O(n²). Optimal: walk once, tracking the lowes
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxProfit(prices: IntArray): Int {
@@ -474,7 +496,7 @@ fun maxProfit(prices: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxProfit(_ prices: [Int]) -> Int {
@@ -487,7 +509,7 @@ func maxProfit(_ prices: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -506,7 +528,7 @@ int maxProfit(List<int> prices) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxProfit(prices: number[]): number {
@@ -519,6 +541,9 @@ function maxProfit(prices: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** For a live price stream, keep `minSoFar` and `best` as state and update them per tick in O(1); never rescan the history.
 
@@ -540,7 +565,9 @@ Brute force: every substring, check `length − mostFrequent ≤ k`, O(n²·26).
 
 **Complexity:** Time O(n), Space O(26)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun characterReplacement(s: String, k: Int): Int {
@@ -560,7 +587,7 @@ fun characterReplacement(s: String, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func characterReplacement(_ s: String, _ k: Int) -> Int {
@@ -583,7 +610,7 @@ func characterReplacement(_ s: String, _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -605,7 +632,7 @@ int characterReplacement(String s, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function characterReplacement(s: string, k: number): number {
@@ -625,6 +652,9 @@ function characterReplacement(s: string, k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q7. Permutation in String (Scrambled Code Search)
@@ -643,7 +673,9 @@ Brute force: sort every window of length `|s1|` and compare, O(n·m log m). Opti
 
 **Complexity:** Time O(|s2|), Space O(26)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun checkInclusion(s1: String, s2: String): Boolean {
@@ -660,7 +692,7 @@ fun checkInclusion(s1: String, s2: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func checkInclusion(_ s1: String, _ s2: String) -> Bool {
@@ -683,7 +715,7 @@ func checkInclusion(_ s1: String, _ s2: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool checkInclusion(String s1, String s2) {
@@ -702,7 +734,7 @@ bool checkInclusion(String s1, String s2) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function checkInclusion(s1: string, s2: string): boolean {
@@ -718,6 +750,9 @@ function checkInclusion(s1: string, s2: string): boolean {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -737,7 +772,9 @@ Brute force: check every substring against `t`'s counts, O(n²) windows. Optimal
 
 **Complexity:** Time O(|s| + |t|), Space O(128)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minWindow(s: String, t: String): String {
@@ -763,7 +800,7 @@ fun minWindow(s: String, t: String): String {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minWindow(_ s: String, _ t: String) -> String {
@@ -791,7 +828,7 @@ func minWindow(_ s: String, _ t: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String minWindow(String s, String t) {
@@ -815,7 +852,7 @@ String minWindow(String s, String t) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minWindow(s: string, t: string): string {
@@ -841,6 +878,9 @@ function minWindow(s: string, t: string): string {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q9. Minimum Size Subarray Sum (Shortest Run to Reach a Spend Goal)
@@ -859,7 +899,9 @@ Brute force: every subarray with a running sum, O(n²). Optimal: grow right, add
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minSubArrayLen(target: Int, nums: IntArray): Int {
@@ -877,7 +919,7 @@ fun minSubArrayLen(target: Int, nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minSubArrayLen(_ target: Int, _ nums: [Int]) -> Int {
@@ -896,7 +938,7 @@ func minSubArrayLen(_ target: Int, _ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -916,7 +958,7 @@ int minSubArrayLen(int target, List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minSubArrayLen(target: number, nums: number[]): number {
@@ -933,6 +975,9 @@ function minSubArrayLen(target: number, nums: number[]): number {
   return best === Infinity ? 0 : best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -952,7 +997,9 @@ Brute force: sort each window and compare, O(n·m log m). Optimal: the Q7 window
 
 **Complexity:** Time O(|s|), Space O(26) besides the output
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findAnagrams(s: String, p: String): List<Int> {
@@ -970,7 +1017,7 @@ fun findAnagrams(s: String, p: String): List<Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findAnagrams(_ s: String, _ p: String) -> [Int] {
@@ -994,7 +1041,7 @@ func findAnagrams(_ s: String, _ p: String) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> findAnagrams(String s, String p) {
@@ -1014,7 +1061,7 @@ List<int> findAnagrams(String s, String p) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findAnagrams(s: string, p: string): number[] {
@@ -1031,6 +1078,9 @@ function findAnagrams(s: string, p: string): number[] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** To highlight matches, turn the indices into spans: `SpannableString` with Views, `AnnotatedString` with Compose.
 
@@ -1052,7 +1102,9 @@ Brute force: try sets of positions, exponential. Optimal: sort by **end**. Shoot
 
 **Complexity:** Time O(n log n), Space O(n) for the sorted copy
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findMinArrowShots(points: Array<IntArray>): Int {
@@ -1070,7 +1122,7 @@ fun findMinArrowShots(points: Array<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findMinArrowShots(_ points: [[Int]]) -> Int {
@@ -1086,7 +1138,7 @@ func findMinArrowShots(_ points: [[Int]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findMinArrowShots(List<List<int>> points) {
@@ -1104,7 +1156,7 @@ int findMinArrowShots(List<List<int>> points) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findMinArrowShots(points: number[][]): number {
@@ -1121,6 +1173,9 @@ function findMinArrowShots(points: number[][]): number {
   return arrows;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This is the reasoning behind batching work into shared windows (WorkManager on Android, `BGTaskScheduler` on iOS): fewer wake-ups save battery.
 
@@ -1142,7 +1197,9 @@ Brute force: compare every pair, O(m·n). Optimal: one pointer per list. The ove
 
 **Complexity:** Time O(m + n), Space O(1) besides the output
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun intervalIntersection(a: Array<IntArray>, b: Array<IntArray>): List<IntArray> {
@@ -1159,7 +1216,7 @@ fun intervalIntersection(a: Array<IntArray>, b: Array<IntArray>): List<IntArray>
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func intervalIntersection(_ a: [[Int]], _ b: [[Int]]) -> [[Int]] {
@@ -1175,7 +1232,7 @@ func intervalIntersection(_ a: [[Int]], _ b: [[Int]]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -1197,7 +1254,7 @@ List<List<int>> intervalIntersection(List<List<int>> a, List<List<int>> b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function intervalIntersection(a: number[][], b: number[][]): number[][] {
@@ -1214,6 +1271,9 @@ function intervalIntersection(a: number[][], b: number[][]): number[][] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

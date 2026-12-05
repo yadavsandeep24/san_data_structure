@@ -18,7 +18,9 @@ Walk the string once with an index. On `\{{` emit `{{`. On `{{` find the next `}
 
 **Complexity:** Time O(n), Space O(n) for the output
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun render(
@@ -45,7 +47,7 @@ fun render(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct TemplateError: Error { let message: String }
@@ -80,7 +82,7 @@ func render(
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String render(
@@ -110,7 +112,7 @@ String render(
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function render(
@@ -139,6 +141,9 @@ function render(
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Think bigger:** the same engine fills email, SMS, push and PDF fields, so pass an escaper (HTML-escape for email, none for a PDF field). Render on the server to keep PII off the device; render on the client only for offline previews.
 
 ---
@@ -157,7 +162,9 @@ Build a canonical key: Unicode NFD, drop combining marks (`José` → `Jose`), l
 
 **Complexity:** Time O(n · k log k) for k tokens per name, Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.text.Normalizer
@@ -178,7 +185,7 @@ fun duplicateGroups(names: List<String>): List<List<String>> =
     names.groupBy(::canonical).values.filter { it.size > 1 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 import Foundation
@@ -207,7 +214,7 @@ func duplicateGroups(_ names: [String]) -> [[String]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 // Dart core has no Unicode normalization; fold common Latin accents by table.
@@ -241,7 +248,7 @@ List<List<String>> duplicateGroups(List<String> names) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function canonical(name: string): string {
@@ -267,6 +274,9 @@ function duplicateGroups(names: string[]): string[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Say the trade-offs:** sorting tokens also merges "John Paul" with "Paul John". Kotlin's `lowercase()` is locale-invariant (the Turkish dotless-ı bug comes from Java's `toLowerCase()` with the default locale). Names are weak identity — match on verified email or phone and use the name only to suggest a merge.
 
 ---
@@ -285,7 +295,9 @@ Two regex passes. Emails run **first**, so the digits inside an address are not 
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 private val email = Regex("""[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}""")
@@ -301,7 +313,7 @@ fun redact(text: String): String =
     }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 let email = #/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/#
@@ -319,7 +331,7 @@ func redact(_ text: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 final _email = RegExp(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}');
@@ -337,7 +349,7 @@ String redact(String text) => text
     });
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
@@ -352,6 +364,9 @@ function redact(text: string): string {
     });
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Think bigger:** pattern-based redaction always misses something (names, addresses, document text). Prevent the leak at the source: wrap sensitive values in types like `@JvmInline value class Email(val raw: String)` whose `toString()` returns `Email(***)`, add a lint rule against logging raw values, and strip verbose logs in release builds with R8.
 
@@ -388,7 +403,9 @@ Method out loud: reproduce with a failing test, form a hypothesis, make the smal
 
 **Complexity:** Time O(n log n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Envelope(val id: String, val status: String, val completedAt: Long?)
@@ -403,7 +420,7 @@ fun recentCompleted(all: List<Envelope>, n: Int): List<Envelope> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Envelope { let id: String; let status: String; let completedAt: Int64? }
@@ -421,7 +438,7 @@ func recentCompleted(_ all: [Envelope], _ n: Int) -> [Envelope] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Envelope {
@@ -446,7 +463,7 @@ List<Envelope> recentCompleted(List<Envelope> all, int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Envelope = { id: string; status: string; completedAt: number | null };
@@ -459,6 +476,9 @@ function recentCompleted(all: Envelope[], n: number): Envelope[] {
     .slice(0, n);
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Lead-level follow-up:** "Where should the case bug really be fixed?" At the boundary: map the API string to a `Status` enum (with an `Unknown` value) in the data layer, so screens never compare raw strings. Fix the class of bug, not the one line.
 
@@ -480,7 +500,9 @@ Simple version: one buffer plus a cursor index — every mid-text edit shifts th
 
 **Complexity:** Insert O(length added); move / delete / print x chars O(x); nothing is O(document length)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TextEditor {
@@ -522,7 +544,7 @@ class TextEditor {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TextEditor {
@@ -558,7 +580,7 @@ final class TextEditor {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -596,7 +618,7 @@ class TextEditor {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TextEditor {
@@ -638,6 +660,9 @@ class TextEditor {
 }
 ```
 
+<!-- tabs:end -->
+
+
 *(Swift, Dart and TS name the moves `moveLeft` / `moveRight` because `left` / `right` are the fields. Real editors use a rope or piece table for huge documents.)*
 
 ---
@@ -658,7 +683,9 @@ Halving a big number removes more than halving a small one, so always halve the 
 
 **Complexity:** Time O(n + k log n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import java.util.PriorityQueue
@@ -677,7 +704,7 @@ fun minSumAfterHalving(nums: IntArray, k: Int): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 /// Array-backed max-heap of Ints.
@@ -728,7 +755,7 @@ func minSumAfterHalving(_ nums: [Int], _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 /// Array-backed max-heap of ints.
@@ -790,7 +817,7 @@ int minSumAfterHalving(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 /** Array-backed max-heap of numbers. */
@@ -843,6 +870,9 @@ function minSumAfterHalving(nums: number[], k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Watch out:** `(x + 1) / 2` overflows at `Int.MAX_VALUE`; `x − x / 2` rounds up safely. Keep the sum in a `Long`. Swift, Dart and TS have no built-in heap, so write a small one (say so before you start).
 
 ---
@@ -863,7 +893,9 @@ Brute force checks all O(n²) substrings, O(n³) total. Better: split into runs 
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun countBinarySubstrings(s: String): Int {
@@ -883,7 +915,7 @@ fun countBinarySubstrings(s: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func countBinarySubstrings(_ s: String) -> Int {
@@ -902,7 +934,7 @@ func countBinarySubstrings(_ s: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int countBinarySubstrings(String s) {
@@ -920,7 +952,7 @@ int countBinarySubstrings(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function countBinarySubstrings(s: string): number {
@@ -937,6 +969,9 @@ function countBinarySubstrings(s: string): number {
   return count + Math.min(previous, current);
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Watch out:** add the last boundary after the loop; length 0 or 1 gives 0.
 
