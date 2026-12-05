@@ -22,7 +22,9 @@ Dart snippets use `max` from `dart:math` (`import 'dart:math';`).
 
 ## Q3 — Largest rectangle in histogram (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func largestRectangleArea(_ heights: [Int]) -> Int {
@@ -41,7 +43,7 @@ func largestRectangleArea(_ heights: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int largestRectangleArea(List<int> heights) {
@@ -60,11 +62,16 @@ int largestRectangleArea(List<int> heights) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q5 — Search in rotated sorted array (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func searchRotated(_ nums: [Int], _ target: Int) -> Int {
@@ -82,7 +89,7 @@ func searchRotated(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int searchRotated(List<int> nums, int target) {
@@ -100,11 +107,16 @@ int searchRotated(List<int> nums, int target) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q8 — Koko eating bananas (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func minEatingSpeed(_ piles: [Int], _ h: Int) -> Int {
@@ -118,7 +130,7 @@ func minEatingSpeed(_ piles: [Int], _ h: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int minEatingSpeed(List<int> piles, int h) {
@@ -131,6 +143,9 @@ int minEatingSpeed(List<int> piles, int h) {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

@@ -27,14 +27,16 @@ XOR every element. Pairs cancel (`x ^ x = 0`); identity `x ^ 0 = x` leaves the u
 
 Teaching/interview pattern. Real “find unique ID in a stream” on device still favors hashing if appearances are not exactly twice — XOR assumes the classic constraint.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun singleNumber(nums: IntArray): Int =
     nums.fold(0) { acc, x -> acc xor x }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func singleNumber(_ nums: [Int]) -> Int {
@@ -42,7 +44,7 @@ func singleNumber(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int singleNumber(List<int> nums) {
@@ -54,13 +56,16 @@ int singleNumber(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function singleNumber(nums: number[]): number {
   return nums.reduce((a, x) => a ^ x, 0);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -86,7 +91,9 @@ Scan each cell. When you find land `'1'`, increment the island count and **DFS (
 
 Map tile / game board / heat-map region counting. Prefer iterative BFS if grids are large (avoid deep recursion on mobile stacks). Mutating the grid in place saves memory; copy first if the caller needs the original.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun numIslands(grid: Array<CharArray>): Int {
@@ -112,7 +119,7 @@ fun numIslands(grid: Array<CharArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func numIslands(_ grid: [[Character]]) -> Int {
@@ -135,7 +142,7 @@ func numIslands(_ grid: [[Character]]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int numIslands(List<List<String>> grid) {
@@ -163,7 +170,7 @@ int numIslands(List<List<String>> grid) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function numIslands(grid: string[][]): number {
@@ -190,6 +197,9 @@ function numIslands(grid: string[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Rotate image 90 degrees
@@ -213,7 +223,9 @@ In-place for `n × n`: (1) **transpose** along the main diagonal; (2) **reverse 
 
 Interview version mutates an int matrix. Real camera/avatar rotation should use platform image APIs (orientation flags, GPU transforms) — do not manually rotate megapixel buffers on the UI thread with this nested loop.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun rotate(matrix: Array<IntArray>) {
@@ -229,7 +241,7 @@ fun rotate(matrix: Array<IntArray>) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func rotate(_ matrix: inout [[Int]]) {
@@ -247,7 +259,7 @@ func rotate(_ matrix: inout [[Int]]) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void rotate(List<List<int>> matrix) {
@@ -273,7 +285,7 @@ void rotate(List<List<int>> matrix) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function rotate(matrix: number[][]): void {
@@ -288,3 +300,6 @@ function rotate(matrix: number[][]): void {
   for (const row of matrix) row.reverse();
 }
 ```
+
+<!-- tabs:end -->
+

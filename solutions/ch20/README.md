@@ -67,7 +67,11 @@ For each scenario: pick a structure (or hybrid) and justify. Expected answers be
 
 Android `RecyclerView` (`onBindViewHolder`) and Jetpack Compose (`LazyColumn` item lambdas, which re-run on recomposition), iOS cell config, Flutter `itemBuilder`, RN `renderItem` — all share this trap. Pass `Set`/`Set<String>` into bind, or hold it on the view model.
 
-### Kotlin — fixed
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*fixed*
 
 ```kotlin
 // BAD
@@ -83,7 +87,7 @@ fun bindRow(sku: String, cartSet: Set<String>, check: CheckBox) {
 }
 ```
 
-### Kotlin (Jetpack Compose) — fixed
+**Jetpack Compose) — fixed**
 
 ```kotlin
 // BAD — O(m) list scan per visible row, on every recomposition
@@ -108,7 +112,9 @@ fun CartList(skus: List<String>, cartSkus: List<String>, onToggle: (String) -> U
 }
 ```
 
-### Swift — fixed
+#### **Swift**
+
+*fixed*
 
 ```swift
 // BAD
@@ -124,7 +130,9 @@ func bindRow(sku: String, cartSet: Set<String>, check: UISwitch) {
 }
 ```
 
-### Dart — fixed
+#### **Dart**
+
+*fixed*
 
 ```dart
 // BAD
@@ -140,7 +148,9 @@ void bindRow(String sku, Set<String> cartSet, void Function(bool) setChecked) {
 }
 ```
 
-### TypeScript — fixed
+#### **TypeScript**
+
+*fixed*
 
 ```typescript
 // BAD — inside renderItem
@@ -157,6 +167,9 @@ function isInCart(sku: string, cartSet: Set<string>): boolean {
   return cartSet.has(sku); // O(1)
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

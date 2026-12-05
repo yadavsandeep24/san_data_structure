@@ -20,7 +20,9 @@ Full **Kotlin + TypeScript** solutions live inline in [`book/part-viii/35-heaps-
 
 ## Q3 — Task Scheduler (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func leastInterval(_ tasks: [Character], _ n: Int) -> Int {
@@ -35,7 +37,7 @@ func leastInterval(_ tasks: [Character], _ n: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int leastInterval(List<String> tasks, int n) {
@@ -50,11 +52,16 @@ int leastInterval(List<String> tasks, int n) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q5 — Word Search II (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 final class WordNode {
@@ -99,7 +106,7 @@ func findWords(_ board: [[Character]], _ words: [String]) -> [String] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class WordNode {
@@ -144,11 +151,16 @@ List<String> findWords(List<List<String>> board, List<String> words) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q8 — Hand of Straights (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func isNStraightHand(_ hand: [Int], _ groupSize: Int) -> Bool {
@@ -168,7 +180,7 @@ func isNStraightHand(_ hand: [Int], _ groupSize: Int) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isNStraightHand(List<int> hand, int groupSize) {
@@ -190,6 +202,9 @@ bool isNStraightHand(List<int> hand, int groupSize) {
   return true;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

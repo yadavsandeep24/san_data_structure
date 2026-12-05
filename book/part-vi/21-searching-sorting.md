@@ -70,7 +70,9 @@ First and last position of `x` in a sorted array with duplicates:
 
 ### Worked binary search (four languages)
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchInsert(nums: IntArray, target: Int): Int {
@@ -84,7 +86,7 @@ fun searchInsert(nums: IntArray, target: Int): Int {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func searchInsert(_ nums: [Int], _ target: Int) -> Int {
@@ -97,7 +99,7 @@ func searchInsert(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int searchInsert(List<int> nums, int target) {
@@ -114,7 +116,7 @@ int searchInsert(List<int> nums, int target) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function searchInsert(nums: number[], target: number): number {
@@ -127,6 +129,9 @@ function searchInsert(nums: number[], target: number): number {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Why you rarely write sort on mobile
 
@@ -159,14 +164,16 @@ Implementing merge sort from scratch belongs in interviews and course homework �
 
 ### Safe multi-key compare sketch
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val byTimeThenId = compareBy<Message>({ it.sentAt }, { it.id })
 messages.sortWith(byTimeThenId)
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 messages.sort { a, b in
@@ -174,7 +181,7 @@ messages.sort { a, b in
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int byTimeThenId(Message a, Message b) {
@@ -185,7 +192,9 @@ int byTimeThenId(Message a, Message b) {
 messages.sort(byTimeThenId);
 ```
 
-**TypeScript** — explicit branches, no subtraction
+#### **TypeScript**
+
+Explicit branches, no subtraction
 
 ```typescript
 const byTimeThenId = (a: Message, b: Message): number =>
@@ -194,6 +203,9 @@ const byTimeThenId = (a: Message, b: Message): number =>
     : (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 messages.sort(byTimeThenId);
 ```
+
+<!-- tabs:end -->
+
 
 ## Merge of two sorted arrays (offline sync mental model)
 
@@ -235,7 +247,9 @@ while lo < hi:
 return lo
 ```
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun minDailyQuota(files: IntArray, days: Int): Int {
@@ -258,7 +272,7 @@ fun minDailyQuota(files: IntArray, days: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func minDailyQuota(_ files: [Int], _ days: Int) -> Int {
@@ -279,7 +293,7 @@ func minDailyQuota(_ files: [Int], _ days: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int minDailyQuota(List<int> files, int days) {
@@ -309,7 +323,7 @@ int minDailyQuota(List<int> files, int days) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function minDailyQuota(files: number[], days: number): number {
@@ -335,6 +349,9 @@ function minDailyQuota(files: number[], days: number): number {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Complexity:** O(n · log(sum)) time, O(1) space. The same shape answers "highest image quality that fits the upload limit" ([Ch 42 Q9](../part-ix/42-document-signing-drill-bank-q08-q13.md)), "slowest eating speed that finishes in time" ([Ch 33 Q8 — Koko Eating Bananas](../part-viii/33-stacks-binary-search.md)) and "smallest bitrate that avoids rebuffering". **Tip:** in TypeScript, `Math.max(...files)` can overflow the call stack for arrays with ~100k+ items. Use a loop for big inputs.
 

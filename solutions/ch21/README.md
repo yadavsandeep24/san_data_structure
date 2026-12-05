@@ -28,7 +28,9 @@ Lower bound on a sorted ascending array: find the first index `i` where `nums[i]
 
 Use when inserting a timestamped event into an already-sorted in-memory log without a full re-sort. Keep the array sorted on write path; do not binary-search unsorted UI state.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchInsert(nums: IntArray, target: Int): Int {
@@ -42,7 +44,7 @@ fun searchInsert(nums: IntArray, target: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func searchInsert(_ nums: [Int], _ target: Int) -> Int {
@@ -55,7 +57,7 @@ func searchInsert(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int searchInsert(List<int> nums, int target) {
@@ -72,7 +74,7 @@ int searchInsert(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function searchInsert(nums: number[], target: number): number {
@@ -85,6 +87,9 @@ function searchInsert(nums: number[], target: number): number {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -110,7 +115,9 @@ On a sorted array, run lower bound for `target` (first `>= target`) and upper bo
 
 Useful for “all events in this second” on a sorted timeline without scanning. Prefer DB range queries (`BETWEEN`) when data lives in SQLite rather than pulling full arrays to JS/Kotlin.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchRange(nums: IntArray, target: Int): IntArray {
@@ -138,7 +145,7 @@ fun searchRange(nums: IntArray, target: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func searchRange(_ nums: [Int], _ target: Int) -> [Int] {
@@ -164,7 +171,7 @@ func searchRange(_ nums: [Int], _ target: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> searchRange(List<int> nums, int target) {
@@ -200,7 +207,7 @@ List<int> searchRange(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function searchRange(nums: number[], target: number): number[] {
@@ -228,6 +235,9 @@ function searchRange(nums: number[], target: number): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Merge two sorted arrays
@@ -252,7 +262,9 @@ Two-pointer merge: compare heads of `a` and `b`, append the smaller, advance tha
 
 Mental model for offline sync: local and remote change-logs already ordered by `updatedAt`. Merge linearly instead of `concat + sort`. Run off the UI thread when merging tens of thousands of rows; publish an immutable result to the list adapter (Views) or the `StateFlow` your `LazyColumn` collects (Compose).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun mergeSorted(a: IntArray, b: IntArray): IntArray {
@@ -269,7 +281,7 @@ fun mergeSorted(a: IntArray, b: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func mergeSorted(_ a: [Int], _ b: [Int]) -> [Int] {
@@ -289,7 +301,7 @@ func mergeSorted(_ a: [Int], _ b: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> mergeSorted(List<int> a, List<int> b) {
@@ -312,7 +324,7 @@ List<int> mergeSorted(List<int> a, List<int> b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function mergeSorted(a: number[], b: number[]): number[] {
@@ -327,3 +339,6 @@ function mergeSorted(a: number[], b: number[]): number[] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+

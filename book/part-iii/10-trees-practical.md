@@ -26,7 +26,9 @@ In-order traversal yields sorted keys: `1,3,6,8,10,14`.
 
 ### Search and insert
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun search(root: TreeNode?, key: Int): TreeNode? {
@@ -50,7 +52,7 @@ fun insert(root: TreeNode?, key: Int): TreeNode {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func search(_ root: TreeNode?, _ key: Int) -> TreeNode? {
@@ -71,7 +73,7 @@ func insert(_ root: TreeNode?, _ key: Int) -> TreeNode {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 TreeNode? search(TreeNode? root, int key) {
@@ -95,7 +97,7 @@ TreeNode insert(TreeNode? root, int key) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function search(root: TreeNode | null, key: number): TreeNode | null {
@@ -116,6 +118,9 @@ function insert(root: TreeNode | null, key: number): TreeNode {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Complexity
 
 | Operation | Balanced BST | Skewed BST |
@@ -130,7 +135,9 @@ Mobile platforms usually expose **balanced** sorted maps (`TreeMap`, `SplayTreeM
 
 Not enough that it “looks mostly sorted”. A common bug: only compare each node to its immediate children. Correct approach: each node must lie in a **(low, high)** open range tightened along the path.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValidBST(root: TreeNode?): Boolean {
@@ -144,7 +151,7 @@ fun isValidBST(root: TreeNode?): Boolean {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func isValidBST(_ root: TreeNode?) -> Bool {
@@ -158,7 +165,7 @@ func isValidBST(_ root: TreeNode?) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool isValidBST(TreeNode? root) {
@@ -172,7 +179,7 @@ bool isValidBST(TreeNode? root) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function isValidBST(root: TreeNode | null): boolean {
@@ -185,6 +192,9 @@ function isValidBST(root: TreeNode | null): boolean {
   return go(root, null, null);
 }
 ```
+
+<!-- tabs:end -->
+
 
 Alternatively: in-order walk and ensure values are strictly increasing.
 
@@ -256,7 +266,9 @@ Use `Map`/`HashMap` for sparse alphabets (Unicode). Fixed `array[26]` is fine fo
 
 Same API and `walk` helper as the TypeScript sketch. The Kotlin version is the one in [Worked code: Trie in Kotlin](#worked-code-trie-in-kotlin).
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Trie {
@@ -290,7 +302,7 @@ class Trie {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class Trie {
@@ -333,7 +345,7 @@ final class Trie {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class _TrieNode {
@@ -368,6 +380,9 @@ class Trie {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## JSON as a tree
 
 Decoded JSON is an n-ary tree: objects are maps of string → node; arrays are ordered lists of nodes; leaves are scalars.
@@ -393,7 +408,9 @@ Tree shape:
 
 Flattening for logs / form errors often uses **JSON path** style keys: `user.name`, `tags[0]`.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun flatten(node: Any?, prefix: String = ""): Map<String, Any?> {
@@ -416,7 +433,7 @@ fun flatten(node: Any?, prefix: String = ""): Map<String, Any?> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 // JSONSerialization output: [String: Any] objects, [Any] arrays, scalars
@@ -438,7 +455,7 @@ func flatten(_ node: Any?, _ prefix: String = "") -> [String: Any?] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 Map<String, Object?> flatten(Object? node, [String prefix = '']) {
@@ -464,7 +481,7 @@ Map<String, Object?> flatten(Object? node, [String prefix = '']) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function flatten(node: unknown, prefix = ''): Map<string, unknown> {
@@ -485,6 +502,9 @@ function flatten(node: unknown, prefix = ''): Map<string, unknown> {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 Yields `user.id → 7`, `user.name → Ada`, `tags[0] → pay`, …
 

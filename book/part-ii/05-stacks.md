@@ -191,7 +191,9 @@ Every function call pushes a frame; every return pops one. Deep recursion (parsi
 
 ### Minimal stack wrapper
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Stack<T> {
@@ -203,7 +205,7 @@ class Stack<T> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 struct Stack<Element> {
@@ -215,7 +217,7 @@ struct Stack<Element> {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class Stack<E> {
@@ -227,7 +229,7 @@ class Stack<E> {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class Stack<T> {
@@ -239,11 +241,16 @@ class Stack<T> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Valid parentheses (classic)
 
 Push opening brackets; on close, pop and match. Empty stack at the end ⇒ valid.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValid(s: String): Boolean {
@@ -257,7 +264,7 @@ fun isValid(s: String): Boolean {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func isValid(_ s: String) -> Bool {
@@ -271,7 +278,7 @@ func isValid(_ s: String) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool isValid(String s) {
@@ -289,7 +296,7 @@ bool isValid(String s) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function isValid(s: string): boolean {
@@ -303,11 +310,16 @@ function isValid(s: string): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Min stack (O(1) getMin)
 
 Keep a parallel stack of minima (or encode min into values). Each push records `min(x, currentMin)`.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class MinStack {
@@ -324,7 +336,7 @@ class MinStack {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class MinStack {
@@ -340,7 +352,7 @@ final class MinStack {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class MinStack {
@@ -356,7 +368,7 @@ class MinStack {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class MinStack {
@@ -372,6 +384,9 @@ class MinStack {
   getMin(): number { return this.mins[this.mins.length - 1]; }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Common mistakes
 

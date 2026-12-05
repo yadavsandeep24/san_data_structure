@@ -19,7 +19,9 @@ Full **Kotlin + TypeScript** solutions live inline in [`book/part-viii/31-arrays
 
 ## Q1 — Product of array except self (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func productExceptSelf(_ nums: [Int]) -> [Int] {
@@ -38,7 +40,7 @@ func productExceptSelf(_ nums: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> productExceptSelf(List<int> nums) {
@@ -57,11 +59,16 @@ List<int> productExceptSelf(List<int> nums) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q6 — Maximum product subarray (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func maxProduct(_ nums: [Int]) -> Int {
@@ -76,7 +83,7 @@ func maxProduct(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -93,13 +100,18 @@ int maxProduct(List<int> nums) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q10 — First missing positive (Swift / Dart)
 
 Both ports copy the input first: Swift parameters are immutable, and in Dart the copy keeps the caller's list from being reordered.
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func firstMissingPositive(_ input: [Int]) -> Int {
@@ -115,7 +127,7 @@ func firstMissingPositive(_ input: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int firstMissingPositive(List<int> input) {
@@ -135,6 +147,9 @@ int firstMissingPositive(List<int> input) {
   return n + 1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

@@ -23,7 +23,9 @@ Even “one-liners” like `count++` are typically **read-modify-write**, not at
 
 ### Broken counter (do not ship)
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // Shared without synchronization
@@ -31,7 +33,7 @@ var count = 0
 fun inc() { count++ } // race if called from many threads
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 // Shared without synchronization
@@ -41,7 +43,9 @@ final class UnsafeCounter {
 }
 ```
 
-**Dart** — single-threaded like JS; `await` is the interleaving point
+#### **Dart**
+
+Single-threaded like JS; `await` is the interleaving point
 
 ```dart
 // One isolate, no threads — yet an await between read and write loses updates.
@@ -53,7 +57,7 @@ Future<void> inc() async {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 // JS is single-threaded for JS heap — races still appear with
@@ -65,6 +69,9 @@ async function inc() {
   count = c + 1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 JavaScript’s main thread avoids true parallel mutation of ordinary objects, but **`await` interleaving**, Worker threads, and native modules reintroduce concurrency bugs. Treat shared mutable state carefully on every platform.
 
@@ -84,7 +91,11 @@ JavaScript’s main thread avoids true parallel mutation of ordinary objects, bu
 
 A **serial queue** executes blocks one-at-a-time FIFO. Shared state mutated only from that queue is safe without fine-grained locks.
 
-**Swift (GCD)** — prefer **`actor`** for new code (see below). GCD remains common in legacy modules:
+<!-- tabs:start -->
+
+#### **Swift**
+
+*GCD* — prefer **`actor`** for new code (see below). GCD remains common in legacy modules:
 
 ```swift
 final class Counter {
@@ -101,7 +112,9 @@ final class Counter {
 
 **GCD footgun:** never call `queue.sync` from a block already running on that queue (deadlock on main). Prefer `actor SafeCounter` or `@MainActor` for UI-adjacent state.
 
-**Kotlin** — single-thread dispatcher or mutex:
+#### **Kotlin**
+
+Single-thread dispatcher or mutex:
 
 ```kotlin
 class Counter {
@@ -112,7 +125,9 @@ class Counter {
 }
 ```
 
-**Dart** — prefer isolate message passing for true parallelism; within one isolate, async interleaving still needs care for shared mutable fields (similar to JS). Use a lock/`synchronized` package or serialize through a single `Stream`/`Queue` of commands. Dependency-free, the same future-chain idea as the TypeScript version below:
+#### **Dart**
+
+Prefer isolate message passing for true parallelism; within one isolate, async interleaving still needs care for shared mutable fields (similar to JS). Use a lock/`synchronized` package or serialize through a single `Stream`/`Queue` of commands. Dependency-free, the same future-chain idea as the TypeScript version below:
 
 ```dart
 import 'dart:async';
@@ -128,7 +143,9 @@ class SerialQueue {
 }
 ```
 
-**TypeScript** — serialize with a promise chain mutex:
+#### **TypeScript**
+
+Serialize with a promise chain mutex:
 
 ```typescript
 class SerialQueue {
@@ -140,6 +157,9 @@ class SerialQueue {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Swift actors
 
@@ -162,7 +182,11 @@ Actors prevent data races at compile time for actor-isolated properties. Prefer 
 
 The other three have no `actor` keyword; these are the closest equivalents of the same idea (one owner, serialized access):
 
-**Kotlin** — a single-parallelism dispatcher confines the state
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+A single-parallelism dispatcher confines the state
 
 ```kotlin
 import kotlinx.coroutines.Dispatchers
@@ -177,7 +201,9 @@ class SafeCounter {
 }
 ```
 
-**Dart** — an isolate is a real actor: separate heap, message passing only
+#### **Dart**
+
+An isolate is a real actor: separate heap, message passing only
 
 ```dart
 import 'dart:isolate';
@@ -207,7 +233,9 @@ Future<int> ask(SendPort counter, String cmd) async {
 }
 ```
 
-**TypeScript** — an actor-like wrapper; matters once methods `await` inside
+#### **TypeScript**
+
+An actor-like wrapper; matters once methods `await` inside
 
 ```typescript
 // No `actor` keyword: route every method through the SerialQueue above.
@@ -223,6 +251,9 @@ class SafeCounter {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Atomics
 
 **Atomic** operations update a value with hardware/OS guarantees (e.g. compare-and-swap). Good for counters and flags; not a substitute for multi-field invariants (use locks/actors for “check then act” across fields).
@@ -234,14 +265,18 @@ class SafeCounter {
 | Dart | Limited; prefer isolates or locks for shared memory |
 | TypeScript | `Atomics` on `SharedArrayBuffer` (Workers) |
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val count = java.util.concurrent.atomic.AtomicInteger(0)
 count.incrementAndGet()
 ```
 
-**Swift** — the `Synchronization` module
+#### **Swift**
+
+The `Synchronization` module
 
 ```swift
 import Synchronization
@@ -250,14 +285,21 @@ let count = Atomic<Int>(0) // iOS 18+ / macOS 15+; older SDKs: OSAllocatedUnfair
 count.add(1, ordering: .relaxed)
 ```
 
-**Dart** — no shared-memory atomics. Inside one isolate, synchronous code between `await`s runs without preemption, so a plain `count++` is already safe there; across isolates, send messages instead.
+#### **Dart**
 
-**TypeScript** — only meaningful with Workers sharing the buffer
+No shared-memory atomics. Inside one isolate, synchronous code between `await`s runs without preemption, so a plain `count++` is already safe there; across isolates, send messages instead.
+
+#### **TypeScript**
+
+Only meaningful with Workers sharing the buffer
 
 ```typescript
 const count = new Int32Array(new SharedArrayBuffer(4)); // shareable with Workers
 Atomics.add(count, 0, 1);
 ```
+
+<!-- tabs:end -->
+
 
 ## Concurrent collections — notes
 
@@ -288,7 +330,9 @@ Producer (socket) → bounded buffer → Consumer (parser / UI)
 | **Async channel** | Suspending send/receive (Kotlin channels, Swift AsyncStream with buffering policy) |
 | **Reactive demand** | Consumer requests n items (Rx / Flowable) |
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // Sketch: capacity 16
@@ -299,7 +343,7 @@ channel.send(chunk) // suspends when full
 for (chunk in channel) parse(chunk)
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 actor BoundedBuffer<T> {
@@ -342,7 +386,9 @@ actor BoundedBuffer<T> {
 }
 ```
 
-**Dart** — same waiter queues with `Completer`s on one isolate
+#### **Dart**
+
+Same waiter queues with `Completer`s on one isolate
 
 ```dart
 import 'dart:async';
@@ -388,7 +434,9 @@ class BoundedBuffer<T> {
 }
 ```
 
-**TypeScript** — same shape with promise resolvers
+#### **TypeScript**
+
+Same shape with promise resolvers
 
 ```typescript
 class BoundedBuffer<T> {
@@ -428,6 +476,9 @@ class BoundedBuffer<T> {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 Full four-language versions: [solutions/ch28](../../solutions/ch28/README.md#p2-bounded-blocking-queue-or-async-channel).
 

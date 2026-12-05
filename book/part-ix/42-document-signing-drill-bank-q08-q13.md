@@ -20,7 +20,9 @@ Brute force rescans the whole list for each comment's replies: O(n²). Better: o
 
 **Complexity:** Time O(n log n) (the sorts), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Comment(val id: String, val parentId: String?, val at: Long, val text: String)
@@ -47,7 +49,7 @@ fun buildThreads(all: List<Comment>): List<Thread> {
 fun Thread.count(): Int = 1 + replies.sumOf { it.count() }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Comment { let id: String; let parentId: String?; let at: Int64; let text: String }
@@ -72,7 +74,7 @@ func buildThreads(_ all: [Comment]) -> [Thread] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Comment {
@@ -109,7 +111,7 @@ List<Thread> buildThreads(List<Comment> all) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Comment = { id: string; parentId: string | null; at: number; text: string };
@@ -140,6 +142,9 @@ function buildThreads(all: Comment[]): Thread[] {
 const countThread = (t: Thread): number => 1 + t.replies.reduce((s, r) => s + countThread(r), 0);
 ```
 
+<!-- tabs:end -->
+
+
 **Watch out:** show "reply to a deleted comment" on promoted orphans; log comments dropped by a cycle. For very deep threads build with an explicit stack instead of recursion.
 
 ---
@@ -160,7 +165,9 @@ Brute force tries 100, 99, … — up to 100 encodes. Since size only grows with
 
 **Complexity:** O(log range) encodes (7 for 1..100), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 /** size(q) must not decrease as q rises. Largest q in [lo, hi] with size(q) <= limit, or null. */
@@ -176,7 +183,7 @@ fun bestQuality(lo: Int, hi: Int, limit: Long, size: (Int) -> Long): Int? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 /// size(q) must not decrease as q rises. Largest q in lo...hi with size(q) <= limit, or nil.
@@ -191,7 +198,7 @@ func bestQuality(_ lo: Int, _ hi: Int, _ limit: Int64, _ size: (Int) -> Int64) -
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 /// size(q) must not decrease as q rises. Largest q in [lo, hi] with size(q) <= limit, or null.
@@ -211,7 +218,7 @@ int? bestQuality(int lo, int hi, int limit, int Function(int q) size) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 /** size(q) must not decrease as q rises. Largest q in [lo, hi] with size(q) <= limit, or null. */
@@ -225,6 +232,9 @@ function bestQuality(lo: number, hi: number, limit: number, size: (q: number) =>
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Dry run:** 50 fits → 75 fits → 88 fits → 94 too big → 91 too big → 89 fits → 90 too big → 89 after 7 encodes. **Mobile tell:** encode off the main thread; real JPEG sizes are not perfectly monotonic, so try one or two neighbours of the answer. If nothing fits, shrink the image instead.
 
@@ -246,7 +256,9 @@ Example: `/envelopes/drafts/sign` — the static `drafts` node has no `sign` chi
 
 **Complexity:** O(segments) per link in the usual case (backtracking only when a static branch dead-ends); O(total pattern segments) space
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Router<T> {
@@ -288,7 +300,7 @@ class Router<T> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class Router<T> {
@@ -342,7 +354,7 @@ final class Router<T> {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class _Node<T> {
@@ -398,7 +410,7 @@ class Router<T> {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Match<T> = { value: T; params: Record<string, string> };
@@ -451,6 +463,9 @@ class Router<T> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Watch out:** one param name per node — `/envelopes/:id` and `/envelopes/:envId/sign` would both report `id`, so use the same name at the same level. Parse the query string separately, and validate the id before you open a signing screen from an untrusted link.
 
 ---
@@ -471,7 +486,9 @@ Brute force (try every shortcut i → j, then fewest hops) finds the true minimu
 
 **Complexity:** Time O(n log n) on typical strokes, O(n²) worst case; Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import kotlin.math.hypot
@@ -506,7 +523,7 @@ fun simplify(points: List<Pt>, epsilon: Double): List<Pt> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Pt: Equatable { let x: Double; let y: Double }
@@ -538,7 +555,7 @@ func simplify(_ points: [Pt], _ epsilon: Double) -> [Pt] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -582,7 +599,7 @@ List<Pt> simplify(List<Pt> points, double epsilon) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Pt = { x: number; y: number };
@@ -614,6 +631,9 @@ function simplify(points: Pt[], epsilon: number): Pt[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Watch out:** RDP is not always the absolute minimum, but it is close and much faster. Distance must be to the **segment**, not the infinite line, or a stroke that doubles back loses points. A zig-zag stroke is the O(n²) worst case.
 
 ---
@@ -634,7 +654,9 @@ Greedy. Keep a running letter count so each word is checked in O(1): take words 
 
 **Complexity:** Time O(total characters), Space O(width) per line
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun justify(words: List<String>, width: Int): List<String> {
@@ -666,7 +688,7 @@ fun justify(words: List<String>, width: Int): List<String> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func justify(_ words: [String], _ width: Int) -> [String] {
@@ -695,7 +717,7 @@ func justify(_ words: [String], _ width: Int) -> [String] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<String> justify(List<String> words, int width) {
@@ -723,7 +745,7 @@ List<String> justify(List<String> words, int width) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function justify(words: string[], width: number): string[] {
@@ -752,6 +774,9 @@ function justify(words: string[], width: number): string[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Watch out:** agree what to do with a word longer than the width (this code throws). On a real phone you measure in pixels and let the platform line breaker do it; this is the algorithm underneath.
 
 ---
@@ -770,7 +795,9 @@ Simple version: roll a random number per user and store it on the device — a s
 
 **Complexity:** O(length of id) per check, O(1) space
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun fnv1a(s: String): Int {
@@ -788,7 +815,7 @@ fun bucket(flag: String, userId: String) = Math.floorMod(fnv1a("$flag:$userId"),
 fun isOn(flag: String, userId: String, percent: Double) = bucket(flag, userId) < (percent * 100).toInt()
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func fnv1a(_ s: String) -> Int32 {
@@ -811,7 +838,7 @@ func isOn(_ flag: String, _ userId: String, _ percent: Double) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:convert';
@@ -834,7 +861,7 @@ int bucket(String flag, String userId) => fnv1a('$flag:$userId') % 10000; // Dar
 bool isOn(String flag, String userId, double percent) => bucket(flag, userId) < (percent * 100).toInt();
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const utf8 = new TextEncoder();
@@ -858,6 +885,9 @@ function isOn(flag: string, userId: string, percent: number): boolean {
   return bucket(flag, userId) < Math.trunc(percent * 100);
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Checked:** over 100,000 test users, a 10% flag turned on 10,093; two different 10% flags overlapped on 1,090 (about the 1,000 you expect by chance). Kotlin and TS give the same bucket for the same id. **Watch out:** floor-mod, not `%`, on a signed hash. To roll out per company, hash the account id instead.
 

@@ -64,7 +64,9 @@ Think Venn diagrams. These show up when merging permission lists, tag filters, a
 | **Intersection** `A ∩ B` | In both | Selected IDs that still exist in the album |
 | **Difference** `A − B` | In A but not B | Stale cache IDs to evict |
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val a = setOf(1, 2, 3)
@@ -74,7 +76,7 @@ val inter = a intersect b          // 2,3
 val diff = a subtract b            // 1
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 let a: Set = [1, 2, 3]
@@ -84,7 +86,7 @@ let inter = a.intersection(b)      // 2,3
 let diff = a.subtracting(b)        // 1
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 final a = {1, 2, 3};
@@ -94,7 +96,7 @@ final inter = a.intersection(b);   // 2,3
 final diff = a.difference(b);      // 1
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 const a = new Set([1, 2, 3]);
@@ -103,6 +105,9 @@ const union = new Set([...a, ...b]);                 // 1,2,3,4
 const inter = new Set([...a].filter((x) => b.has(x))); // 2,3
 const diff = new Set([...a].filter((x) => !b.has(x))); // 1
 ```
+
+<!-- tabs:end -->
+
 
 Same ideas:
 
@@ -131,7 +136,9 @@ Iterate the **smaller** set when intersecting for fewer lookups.
 
 ### Selected IDs pattern
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class SelectionTracker {
@@ -146,7 +153,7 @@ class SelectionTracker {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class SelectionTracker {
@@ -167,7 +174,7 @@ final class SelectionTracker {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class SelectionTracker {
@@ -182,7 +189,7 @@ class SelectionTracker {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class SelectionTracker {
@@ -198,11 +205,16 @@ class SelectionTracker {
 }
 ```
 
+<!-- tabs:end -->
+
+
 Bind checkboxes with `isSelected`; submit with `snapshot()`. Do **not** scan an array of thousands of media models to count checkmarks.
 
 ## Worked code: sets in four languages
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val seen = HashSet<String>()
@@ -216,7 +228,7 @@ ordered.add("second")
 println(ordered.toList())      // [first, second]
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 var seen: Set<String> = []
@@ -232,7 +244,7 @@ func select(_ id: String) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 final seen = <String>{};
@@ -246,7 +258,7 @@ ordered.add('second');
 print(ordered.toList());       // [first, second]
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 const seen = new Set<string>();
@@ -259,11 +271,16 @@ const ordered = new Set<string>(['first', 'second']);
 console.log([...ordered]);     // ['first', 'second']
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: contains duplicate
 
 If you ever see the same element twice while scanning, return true. A set of seen values is the textbook approach.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun containsDuplicate(nums: IntArray): Boolean {
@@ -275,7 +292,7 @@ fun containsDuplicate(nums: IntArray): Boolean {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func containsDuplicate(_ nums: [Int]) -> Bool {
@@ -287,7 +304,7 @@ func containsDuplicate(_ nums: [Int]) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool containsDuplicate(List<int> nums) {
@@ -299,7 +316,7 @@ bool containsDuplicate(List<int> nums) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function containsDuplicate(nums: number[]): boolean {
@@ -312,11 +329,16 @@ function containsDuplicate(nums: number[]): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: longest consecutive sequence
 
 Given unsorted ints, find the length of the longest run of consecutive numbers (`1,2,3,4` length 4). Put all values in a set. Only start counting from numbers where `x-1` is **absent** — that means `x` is the start of a run. Average O(n).
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestConsecutive(nums: IntArray): Int {
@@ -336,7 +358,7 @@ fun longestConsecutive(nums: IntArray): Int {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func longestConsecutive(_ nums: [Int]) -> Int {
@@ -355,7 +377,7 @@ func longestConsecutive(_ nums: [Int]) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int longestConsecutive(List<int> nums) {
@@ -375,7 +397,7 @@ int longestConsecutive(List<int> nums) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function longestConsecutive(nums: number[]): number {
@@ -394,6 +416,9 @@ function longestConsecutive(nums: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Common mistakes
 

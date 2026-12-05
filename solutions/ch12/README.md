@@ -30,7 +30,9 @@ Alternative: full sort O(n log n) — fine for tiny n; heap wins when k ≪ n.
 
 Top scores / “kth hottest search” without sorting the full analytics array on device. Prefer server-side Top-K when n is huge; on device keep k small (10–100).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findKthLargest(nums: IntArray, k: Int): Int {
@@ -43,7 +45,7 @@ fun findKthLargest(nums: IntArray, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findKthLargest(_ nums: [Int], _ k: Int) -> Int {
@@ -90,7 +92,7 @@ struct MinHeap {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'package:collection/collection.dart';
@@ -145,7 +147,7 @@ int findKthLargestManual(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MinHeap {
@@ -198,6 +200,9 @@ function findKthLargest(nums: number[], k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P2: Top K frequent
@@ -222,7 +227,9 @@ Count frequencies in a hash map O(n). Push `(freq, value)` into a min-heap keyed
 
 “Top searched terms this session” on device. Cap k; do not sort the entire frequency map on every keystroke — update counts incrementally and refresh Top-K on a debounce.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun topKFrequent(nums: IntArray, k: Int): IntArray {
@@ -237,7 +244,7 @@ fun topKFrequent(nums: IntArray, k: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func topKFrequent(_ nums: [Int], _ k: Int) -> [Int] {
@@ -288,7 +295,7 @@ struct MinHeapPair {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> topKFrequent(List<int> nums, int k) {
@@ -332,7 +339,7 @@ List<int> topKFrequent(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function topKFrequent(nums: number[], k: number): number[] {
@@ -370,6 +377,9 @@ function topKFrequent(nums: number[], k: number): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Last stone weight
@@ -394,7 +404,9 @@ Simulate with a max-heap: while at least two stones remain, pop two heaviest `x 
 
 Toy combat / merge simulation. In production game loops, prefer a binary heap over re-sorting the array each smash.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun lastStoneWeight(stones: IntArray): Int {
@@ -409,7 +421,7 @@ fun lastStoneWeight(stones: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func lastStoneWeight(_ stones: [Int]) -> Int {
@@ -457,7 +469,7 @@ struct MaxHeap {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int lastStoneWeight(List<int> stones) {
@@ -507,7 +519,7 @@ int lastStoneWeight(List<int> stones) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MaxHeap {
@@ -560,3 +572,6 @@ function lastStoneWeight(stones: number[]): number {
   return h.size ? h.pop() : 0;
 }
 ```
+
+<!-- tabs:end -->
+

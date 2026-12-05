@@ -22,7 +22,9 @@ Maintain `inbound` (enqueue target) and `outbound` (dequeue source). `push` alwa
 
 Handy interview answer and a fine teaching model. In production Kotlin/Dart/TS prefer native deques; on Swift the head-index queue from Chapter 6 is clearer for real ingest loops.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class MyQueue {
@@ -51,7 +53,7 @@ class MyQueue {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class MyQueue {
@@ -80,7 +82,7 @@ final class MyQueue {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class MyQueue {
@@ -111,7 +113,7 @@ class MyQueue {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MyQueue {
@@ -139,6 +141,9 @@ class MyQueue {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -168,7 +173,11 @@ Queue starts with root. While non-empty, drain `size` nodes for the current leve
 
 Sliding max over the last N frame times is a cheap jank detector. Level-order mirrors “layout this UI tree layer by layer” without recursion depth risk.
 
-### Kotlin — sliding window
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*sliding window*
 
 ```kotlin
 fun maxSlidingWindow(nums: IntArray, k: Int): IntArray {
@@ -185,7 +194,9 @@ fun maxSlidingWindow(nums: IntArray, k: Int): IntArray {
 }
 ```
 
-### Swift — sliding window
+#### **Swift**
+
+*sliding window*
 
 ```swift
 func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
@@ -201,7 +212,9 @@ func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
 }
 ```
 
-### Dart — sliding window
+#### **Dart**
+
+*sliding window*
 
 ```dart
 import 'dart:collection';
@@ -220,7 +233,9 @@ List<int> maxSlidingWindow(List<int> nums, int k) {
 }
 ```
 
-### TypeScript — sliding window
+#### **TypeScript**
+
+*sliding window*
 
 ```typescript
 function maxSlidingWindow(nums: number[], k: number): number[] {
@@ -238,7 +253,13 @@ function maxSlidingWindow(nums: number[], k: number): number[] {
 }
 ```
 
-### Kotlin — level order (BFS preview)
+<!-- tabs:end -->
+
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*level order (BFS preview*
 
 ```kotlin
 class TreeNode(var value: Int) {
@@ -265,7 +286,9 @@ fun levelOrder(root: TreeNode?): List<List<Int>> {
 }
 ```
 
-### Swift / Dart / TypeScript — level order
+#### **Swift**
+
+*/ Dart / TypeScript — level order*
 
 Same loop: queue + `for size` drain. Swift uses `Array` + head index or accepts `removeFirst` for tree width; Dart uses `Queue`; TypeScript uses the Chapter 6 `Queue<T>` class.
 
@@ -289,6 +312,9 @@ function levelOrder(root: TreeNode | null): number[][] {
   return res;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -316,7 +342,9 @@ Match Android `WorkManager` constraints and iOS background transfer limits. Log 
 
 **Production note:** do not invoke `execute` / network callbacks **while holding** `@Synchronized` or `NSLock` — if the callback re-enters the queue or blocks, you risk deadlock or ANR. Dequeue under lock, then dispatch work on a serial executor / `Task` / coroutine outside the critical section.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 enum class DropPolicy { DropNewest, DropOldest }
@@ -361,7 +389,7 @@ class BoundedRequestQueue(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 enum DropPolicy { case dropNewest, dropOldest }
@@ -420,7 +448,7 @@ final class BoundedRequestQueue {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -479,7 +507,7 @@ class BoundedRequestQueue {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type DropPolicy = 'dropNewest' | 'dropOldest';
@@ -521,5 +549,8 @@ class BoundedRequestQueue {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 Use the Chapter 6 `Queue<T>` (head-index) so `dequeue` stays O(1). Wire `onComplete` from your HTTP client callback; hop to the main/JS thread only for UI, not for queue mutation if a worker owns the queue.

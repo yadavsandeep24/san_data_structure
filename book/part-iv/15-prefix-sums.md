@@ -93,7 +93,9 @@ Prefix arrays are **immutable-friendly**. If the underlying values change often,
 
 ## Worked example 1: O(1) spend between two days
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class SpendRanges(daily: LongArray) {
@@ -106,7 +108,7 @@ class SpendRanges(daily: LongArray) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct SpendRanges {
@@ -120,7 +122,7 @@ struct SpendRanges {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class SpendRanges {
@@ -134,7 +136,7 @@ class SpendRanges {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class SpendRanges {
@@ -149,6 +151,9 @@ class SpendRanges {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Complexity:** O(n) build, O(1) per query, O(n) space. **Mobile note:** build it when the data loads (off the main thread for large histories) and keep it in the ViewModel or state holder. Drag handlers then do two array reads.
 
 ---
@@ -157,7 +162,9 @@ class SpendRanges {
 
 Each booking is `[start, end]` (inclusive hours, `0 ≤ start ≤ end < hours`). Return how many bookings cover each hour.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun bookingsPerHour(hours: Int, bookings: List<IntArray>): IntArray {
@@ -176,7 +183,7 @@ fun bookingsPerHour(hours: Int, bookings: List<IntArray>): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func bookingsPerHour(_ hours: Int, _ bookings: [(start: Int, end: Int)]) -> [Int] {
@@ -195,7 +202,7 @@ func bookingsPerHour(_ hours: Int, _ bookings: [(start: Int, end: Int)]) -> [Int
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> bookingsPerHour(int hours, List<List<int>> bookings) {
@@ -214,7 +221,7 @@ List<int> bookingsPerHour(int hours, List<List<int>> bookings) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function bookingsPerHour(hours: number, bookings: [number, number][]): number[] {
@@ -232,6 +239,9 @@ function bookingsPerHour(hours: number, bookings: [number, number][]): number[] 
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Complexity:** O(b + hours) time vs O(b · hours) naive. **Mobile note:** the same idea draws a calendar's "busy density" strip, or works out how many downloads overlap each second of a session timeline.
 

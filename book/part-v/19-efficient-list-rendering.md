@@ -256,7 +256,9 @@ The Kotlin for all of this is in **Worked examples** below.
 ## Worked examples (four languages)
 ### Stable keys from IDs
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class FeedItem(val id: String, val title: String)
@@ -264,7 +266,7 @@ data class FeedItem(val id: String, val title: String)
 fun keyOf(item: FeedItem) = item.id  // never position
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 struct FeedItem: Hashable {
@@ -274,7 +276,7 @@ struct FeedItem: Hashable {
 // DiffableDataSource item identifier: item.id
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class FeedItem {
@@ -287,7 +289,7 @@ class FeedItem {
 Widget buildRow(FeedItem item) => ListTile(key: ValueKey(item.id), title: Text(item.title));
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 type FeedItem = { id: string; title: string };
@@ -295,11 +297,16 @@ type FeedItem = { id: string; title: string };
 const keyExtractor = (item: FeedItem) => item.id; // FlatList
 ```
 
+<!-- tabs:end -->
+
+
 ### Minimal ID-based diff (insert / remove / update)
 
 Sketch: map old IDs → items; walk new list; collect removals for IDs not in new; updates when identity matches but contents differ.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 sealed class ListEdit {
@@ -326,7 +333,7 @@ fun diff(old: List<Item>, new: List<Item>): List<ListEdit> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 enum ListEdit: Equatable {
@@ -356,7 +363,9 @@ func diff(_ old: [Item], _ new: [Item]) -> [ListEdit] {
 }
 ```
 
-**Dart** — `new` is reserved, so the second list is `next`
+#### **Dart**
+
+`new` is reserved, so the second list is `next`
 
 ```dart
 sealed class ListEdit {}
@@ -403,7 +412,9 @@ List<ListEdit> diff(List<Item> old, List<Item> next) {
 }
 ```
 
-**TypeScript** — a discriminated union instead of a sealed class
+#### **TypeScript**
+
+A discriminated union instead of a sealed class
 
 ```typescript
 type ListEdit =
@@ -427,11 +438,16 @@ function diff(old: Item[], next: Item[]): ListEdit[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 Ports appear in the solutions for Practice 1.
 
 ### Append page without duplicates
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun appendPage(
@@ -448,7 +464,7 @@ fun appendPage(
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func appendPage(
@@ -464,7 +480,7 @@ func appendPage(
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 List<FeedItem> appendPage(
@@ -481,7 +497,7 @@ List<FeedItem> appendPage(
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function appendPage(
@@ -498,6 +514,9 @@ function appendPage(
   return next;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ### Android, both toolkits: one ViewModel, two renderers
 

@@ -22,7 +22,9 @@ Full **Kotlin + TypeScript** solutions live inline in [`book/part-ix/42-document
 
 ## Q5 — Text editor with a cursor (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 final class TextEditor {
@@ -58,7 +60,7 @@ final class TextEditor {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -96,11 +98,16 @@ class TextEditor {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q8 — Comment threads from a flat list (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 struct Comment { let id: String; let parentId: String?; let at: Int64; let text: String }
@@ -125,7 +132,7 @@ func buildThreads(_ all: [Comment]) -> [Thread] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Comment {
@@ -162,11 +169,16 @@ List<Thread> buildThreads(List<Comment> all) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q10 — Deep-link router (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 final class Router<T> {
@@ -220,7 +232,7 @@ final class Router<T> {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class _Node<T> {
@@ -276,11 +288,16 @@ class Router<T> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q12 — Justify text (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func justify(_ words: [String], _ width: Int) -> [String] {
@@ -309,7 +326,7 @@ func justify(_ words: [String], _ width: Int) -> [String] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<String> justify(List<String> words, int width) {
@@ -336,6 +353,9 @@ List<String> justify(List<String> words, int width) {
   return lines;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

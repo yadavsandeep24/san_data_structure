@@ -22,7 +22,9 @@ Index the old list by `id`. Build the set of new IDs. Every old ID missing from 
 
 This is the mental model behind `DiffUtil.areItemsTheSame` (ID) vs `areContentsTheSame` (value) in the View system, and behind `LazyColumn` `key` (ID) plus recomposition skipping (value) in Jetpack Compose. Prefer the framework on device; know this algorithm in interviews.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Row(val id: String, val value: String)
@@ -51,7 +53,7 @@ fun minimalDiff(old: List<Row>, new: List<Row>): List<Edit> {
 }
 ```
 
-### Kotlin — the same split inside both Android toolkits
+**The same split inside both Android toolkits**
 
 ```kotlin
 // Views: ListAdapter runs this diff off the main thread and emits notifyItem* calls
@@ -69,7 +71,7 @@ fun Rows(rows: List<Row>) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Row: Equatable {
@@ -101,7 +103,7 @@ func minimalDiff(old: [Row], new: [Row]) -> [Edit] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Row {
@@ -145,7 +147,7 @@ List<Edit> minimalDiff(List<Row> old, List<Row> neu) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Row = { id: string; value: string };
@@ -170,6 +172,9 @@ function minimalDiff(old: Row[], neu: Row[]): Edit[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P2: Paginated feed buffer
@@ -193,7 +198,9 @@ Keep `items: List`, `seen: Set<id>`, and `nextCursor`. `append(page, cursor)` ad
 
 Prefer cursor tokens from the server. Pair with `DiffUtil`/`ListAdapter` (Views), `LazyColumn` `key` (Compose), or `keyExtractor` (RN) when replacing the UI list reference. On Android, Paging 3 (`PagingDataAdapter` / `collectAsLazyPagingItems`) packages this buffer for you — Chapter 19.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class FeedItem(val id: String, val body: String)
@@ -224,7 +231,7 @@ class FeedBuffer {
 }
 ```
 
-### Kotlin — "load more" trigger in both Android toolkits
+**"load more" trigger in both Android toolkits**
 
 Both call the same `onLoadMore()`, which must be idempotent (ignore calls while a page is in flight) because scroll events fire many times.
 
@@ -252,7 +259,7 @@ fun LoadMoreEffect(listState: LazyListState, threshold: Int = 5, onLoadMore: () 
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct FeedItem: Hashable {
@@ -287,7 +294,7 @@ final class FeedBuffer {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class FeedItem {
@@ -325,7 +332,7 @@ class FeedBuffer {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type FeedItem = { id: string; body: string };
@@ -361,6 +368,9 @@ class FeedBuffer {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Stable key generator
@@ -384,7 +394,9 @@ Namespace keys by type prefix so a post with id `"1"` and an ad with id `"1"` ca
 
 Use as `keyExtractor`, `ValueKey`, diffable item identifier, `DiffUtil` identity (Android Views), or `LazyColumn` `key` (Jetpack Compose — where a duplicate key throws at runtime). Prefixing is the standard fix for heterogeneous lists (stories + ads + markers).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 sealed class FeedEntry {
@@ -408,7 +420,7 @@ fun stableKey(entry: FeedEntry): String = when (entry) {
 // Collision proof sketch: Post("1") → "post:1"; Ad("1") → "ad:1" — unequal strings
 ```
 
-### Kotlin — wiring the key into Views and Compose
+**Wiring the key into Views and Compose**
 
 ```kotlin
 // Views: identity in DiffUtil; the entry class picks the view type
@@ -432,7 +444,7 @@ fun Entries(entries: List<FeedEntry>) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 enum FeedEntry {
@@ -453,7 +465,7 @@ func stableKey(_ entry: FeedEntry) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 sealed class FeedEntry {}
@@ -485,7 +497,7 @@ String stableKey(FeedEntry entry) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type FeedEntry =
@@ -509,3 +521,6 @@ function stableKey(entry: FeedEntry): string {
 
 // FlatList: keyExtractor={(item) => stableKey(item)}
 ```
+
+<!-- tabs:end -->
+

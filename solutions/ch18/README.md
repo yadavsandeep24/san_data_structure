@@ -22,7 +22,9 @@ Store entries as `(value, expiresAt)`. Keep a hash map for O(1) lookup and an LR
 
 Use for small API response caches on device. For bitmaps prefer platform `LruCache` / image loaders; still apply TTL at the HTTP or metadata layer.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TtlLruCache<K, V>(
@@ -58,7 +60,7 @@ class TtlLruCache<K, V>(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TtlLruCache<Key: Hashable, Value> {
@@ -114,7 +116,7 @@ final class TtlLruCache<Key: Hashable, Value> {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class TtlLruCache<K, V> {
@@ -169,7 +171,7 @@ class _Entry<V> {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Entry<V> = { value: V; expiresAt: number };
@@ -207,6 +209,9 @@ class TtlLruCache<K, V> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P2: Two-level (memory + disk) cache API sketch
@@ -230,7 +235,9 @@ Define `MemoryCache` (fast, trim-able) and `DiskCache` (slower fake store). `Two
 
 Never call real disk on the UI thread; expose `suspend` / async APIs in production. This sketch stays synchronous for clarity.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 interface MemoryCache<K, V> {
@@ -305,7 +312,7 @@ class TwoLevelCache<K, V>(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 protocol MemoryCache {
@@ -358,7 +365,7 @@ where M.Key == D.Key, M.Value == D.Value {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 abstract class MemoryCache<K, V> {
@@ -407,7 +414,7 @@ class TwoLevelCache<K, V> {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 interface MemoryCache<K, V> {
@@ -453,6 +460,9 @@ class TwoLevelCache<K, V> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Cache hit-rate helper
@@ -476,7 +486,9 @@ Increment `hits` or `misses` on each lookup outcome. `hitRate = hits / (hits + m
 
 Attach to your cache wrapper in debug/QA builds to verify warming after a scroll session. Do not log to disk every hit in production hot paths.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class HitRateCounter {
@@ -503,7 +515,7 @@ class HitRateCounter {
 // val v = map[key]; if (v == null) { counter.recordMiss(); return null } else { counter.recordHit(); return v }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class HitRateCounter {
@@ -520,7 +532,7 @@ final class HitRateCounter {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class HitRateCounter {
@@ -537,7 +549,7 @@ class HitRateCounter {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class HitRateCounter {
@@ -556,3 +568,6 @@ class HitRateCounter {
   }
 }
 ```
+
+<!-- tabs:end -->
+

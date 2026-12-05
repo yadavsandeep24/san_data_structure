@@ -86,7 +86,9 @@ If the time range is small and discrete (minutes in a day, 1,440 slots), a **dif
 
 Merge overlapping `[start, end)` blocks. Blocks that only touch (`[1, 3)` and `[3, 5)`) are merged too, so the day view shows one continuous busy bar. Use `<` instead of `<=` if touching blocks should stay separate.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun mergeBusy(blocks: List<IntArray>): List<IntArray> {
@@ -106,7 +108,7 @@ fun mergeBusy(blocks: List<IntArray>): List<IntArray> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func mergeBusy(_ blocks: [(start: Int, end: Int)]) -> [(start: Int, end: Int)] {
@@ -123,7 +125,7 @@ func mergeBusy(_ blocks: [(start: Int, end: Int)]) -> [(start: Int, end: Int)] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> mergeBusy(List<List<int>> blocks) {
@@ -140,7 +142,7 @@ List<List<int>> mergeBusy(List<List<int>> blocks) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function mergeBusy(blocks: [number, number][]): [number, number][] {
@@ -155,6 +157,9 @@ function mergeBusy(blocks: [number, number][]): [number, number][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Complexity:** O(n log n) time for the sort, O(n) for the output. **Mobile note:** copy before mutating (`copyOf`, spread). Sorting or extending the caller's list in place can corrupt state that Compose or SwiftUI is still rendering.
 
 ---
@@ -163,7 +168,9 @@ function mergeBusy(blocks: [number, number][]): [number, number][] {
 
 Given `[start, end)` download intervals, return the maximum number active at the same instant.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun peakConcurrent(intervals: List<IntArray>): Int {
@@ -183,7 +190,7 @@ fun peakConcurrent(intervals: List<IntArray>): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func peakConcurrent(_ intervals: [(start: Int, end: Int)]) -> Int {
@@ -203,7 +210,7 @@ func peakConcurrent(_ intervals: [(start: Int, end: Int)]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int peakConcurrent(List<List<int>> intervals) {
@@ -222,7 +229,7 @@ int peakConcurrent(List<List<int>> intervals) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function peakConcurrent(intervals: [number, number][]): number {
@@ -240,6 +247,9 @@ function peakConcurrent(intervals: [number, number][]): number {
   return peak;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Complexity:** O(n log n) time, O(n) space. **Mobile note:** compare the result with your HTTP client's per-host connection limit (OkHttp's dispatcher allows 5 per host by default, `URLSession` usually 6). If the peak is higher, requests waited in a queue, which explains "slow" images that weren't slow on the network.
 

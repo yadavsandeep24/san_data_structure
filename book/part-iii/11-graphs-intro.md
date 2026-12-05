@@ -32,7 +32,9 @@ Undirected:    1 — 2 — 3        Directed:    1 → 2 → 3
 
 For each vertex, store a list (or set) of neighbors. Sparse graphs (most social / navigation graphs) love this.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // Undirected: add both ways
@@ -43,7 +45,7 @@ fun addEdge(u: Int, v: Int) {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 // Undirected: add both ways
@@ -54,7 +56,7 @@ func addEdge(_ u: Int, _ v: Int) {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 // Undirected: add both ways
@@ -65,7 +67,7 @@ void addEdge(int u, int v) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 // Undirected: add both ways
@@ -77,6 +79,9 @@ function addEdge(u: number, v: number): void {
   g.get(v)!.push(u);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ### Adjacency matrix
 
@@ -103,7 +108,9 @@ Both visit every reachable vertex from a source (on an undirected connected grap
 
 ### BFS template
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun bfs(graph: Map<Int, List<Int>>, start: Int): List<Int> {
@@ -121,7 +128,7 @@ fun bfs(graph: Map<Int, List<Int>>, start: Int): List<Int> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func bfs(_ graph: [Int: [Int]], start: Int) -> [Int] {
@@ -140,7 +147,7 @@ func bfs(_ graph: [Int: [Int]], start: Int) -> [Int] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -160,7 +167,7 @@ List<int> bfs(Map<int, List<int>> graph, int start) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function bfs(graph: Map<number, number[]>, start: number): number[] {
@@ -182,11 +189,16 @@ function bfs(graph: Map<number, number[]>, start: number): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 Mark **seen when enqueued** (not when dequeued) to avoid duplicate queue entries.
 
 ### DFS template
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun dfs(graph: Map<Int, List<Int>>, start: Int): List<Int> {
@@ -202,7 +214,7 @@ fun dfs(graph: Map<Int, List<Int>>, start: Int): List<Int> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func dfs(_ graph: [Int: [Int]], start: Int) -> [Int] {
@@ -220,7 +232,7 @@ func dfs(_ graph: [Int: [Int]], start: Int) -> [Int] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 List<int> dfs(Map<int, List<int>> graph, int start) {
@@ -238,7 +250,7 @@ List<int> dfs(Map<int, List<int>> graph, int start) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function dfs(graph: Map<number, number[]>, start: number): number[] {
@@ -255,6 +267,9 @@ function dfs(graph: Map<number, number[]>, start: number): number[] {
   return order;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Social graph
 
@@ -274,7 +289,9 @@ Queries:
 
 Treat each route as a vertex: `Home`, `Product`, `Cart`, `Checkout`, `Login`. Edges are legal transitions (including deeplinks).
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 val nav = mapOf(
@@ -286,7 +303,7 @@ val nav = mapOf(
 )
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 let nav: [String: [String]] = [
@@ -298,7 +315,7 @@ let nav: [String: [String]] = [
 ]
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 final nav = <String, List<String>>{
@@ -310,7 +327,7 @@ final nav = <String, List<String>>{
 };
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 const nav = new Map<string, string[]>([
@@ -321,6 +338,9 @@ const nav = new Map<string, string[]>([
   ['Login', ['Home']],
 ]);
 ```
+
+<!-- tabs:end -->
+
 
 - **BFS from Home** — minimum hops to Checkout (unweighted “how many screens?”).
 - **DFS** — explore whether a deeplink target is reachable without presenting an illegal stack.
@@ -348,7 +368,9 @@ const nav = new Map<string, string[]>([
 
 Given an undirected graph (often as adjacency matrix `isConnected[i][j]`), count components.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findCircleNum(isConnected: Array<IntArray>): Int {
@@ -371,7 +393,7 @@ fun findCircleNum(isConnected: Array<IntArray>): Int {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func findCircleNum(_ isConnected: [[Int]]) -> Int {
@@ -390,7 +412,7 @@ func findCircleNum(_ isConnected: [[Int]]) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int findCircleNum(List<List<int>> isConnected) {
@@ -413,7 +435,7 @@ int findCircleNum(List<List<int>> isConnected) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function findCircleNum(isConnected: number[][]): number {
@@ -436,11 +458,16 @@ function findCircleNum(isConnected: number[][]): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: shortest path in unweighted graph
 
 BFS layers = distance. Store `dist[v]` or parent pointers to reconstruct the path.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun shortestHops(g: Map<String, List<String>>, src: String, dst: String): Int? {
@@ -461,7 +488,7 @@ fun shortestHops(g: Map<String, List<String>>, src: String, dst: String): Int? {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func shortestHops(_ g: [String: [String]], _ src: String, _ dst: String) -> Int? {
@@ -482,7 +509,7 @@ func shortestHops(_ g: [String: [String]], _ src: String, _ dst: String) -> Int?
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -505,7 +532,7 @@ int? shortestHops(Map<String, List<String>> g, String src, String dst) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function shortestHops(g: Map<string, string[]>, src: string, dst: string): number | null {
@@ -526,6 +553,9 @@ function shortestHops(g: Map<string, string[]>, src: string, dst: string): numbe
   return null; // unreachable
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Common mistakes
 

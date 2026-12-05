@@ -21,7 +21,9 @@ Full **Kotlin + TypeScript** solutions live inline in [`book/part-viii/32-two-po
 
 ## Q3 — 3Sum (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func threeSum(_ nums: [Int]) -> [[Int]] {
@@ -47,7 +49,7 @@ func threeSum(_ nums: [Int]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> threeSum(List<int> nums) {
@@ -75,13 +77,18 @@ List<List<int>> threeSum(List<int> nums) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q8 — Minimum window substring (Swift / Dart)
 
 Swift works on UTF-8 bytes (O(1) indexing); Dart uses UTF-16 code units, hence the 65,536-slot table.
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func minWindow(_ s: String, _ t: String) -> String {
@@ -109,7 +116,7 @@ func minWindow(_ s: String, _ t: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String minWindow(String s, String t) {
@@ -133,11 +140,16 @@ String minWindow(String s, String t) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q12 — Interval list intersections (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func intervalIntersection(_ a: [[Int]], _ b: [[Int]]) -> [[Int]] {
@@ -153,7 +165,7 @@ func intervalIntersection(_ a: [[Int]], _ b: [[Int]]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math';
@@ -174,6 +186,9 @@ List<List<int>> intervalIntersection(List<List<int>> a, List<List<int>> b) {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

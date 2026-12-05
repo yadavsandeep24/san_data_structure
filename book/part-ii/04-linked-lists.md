@@ -73,7 +73,9 @@ null ← [A] ⇄ [B] ⇄ [C] → null
 
 ### Singly node + reverse (iterative)
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class ListNode(var value: Int, var next: ListNode? = null)
@@ -91,7 +93,7 @@ fun reverseList(head: ListNode?): ListNode? {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class ListNode {
@@ -116,7 +118,7 @@ func reverseList(_ head: ListNode?) -> ListNode? {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class ListNode {
@@ -138,7 +140,7 @@ ListNode? reverseList(ListNode? head) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class ListNode {
@@ -158,11 +160,16 @@ function reverseList(head: ListNode | null): ListNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Cycle detection (Floyd)
 
 Two pointers, `slow` and `fast`. If they meet, a cycle exists. If `fast` hits null, no cycle. O(n) time, O(1) space — ideal for memory-tight devices.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun hasCycle(head: ListNode?): Boolean {
@@ -177,7 +184,7 @@ fun hasCycle(head: ListNode?): Boolean {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func hasCycle(_ head: ListNode?) -> Bool {
@@ -191,7 +198,7 @@ func hasCycle(_ head: ListNode?) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool hasCycle(ListNode? head) {
@@ -205,7 +212,7 @@ bool hasCycle(ListNode? head) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function hasCycle(head: ListNode | null): boolean {
@@ -219,13 +226,18 @@ function hasCycle(head: ListNode | null): boolean {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## LRU cache: HashMap and doubly linked list
 
 **Idea:** Map `key → node` for O(1) lookup. Doubly linked list orders by recency: head = most recent, tail = least recent. On `get`/`put` hit, splice the node to head. On capacity overflow, drop the tail and remove it from the map.
 
 Dummy head/tail sentinels keep edge cases (empty list, single node) uniform.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class LRUCache(private val capacity: Int) {
@@ -290,7 +302,7 @@ class LRUCache(private val capacity: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class LRUCache {
@@ -362,7 +374,7 @@ final class LRUCache {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class LRUCache {
@@ -432,7 +444,7 @@ class _Node {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class LRUCache {
@@ -500,6 +512,9 @@ class Node {
   constructor(public key: number, public value: number) {}
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Complexity:** `get` and `put` are **O(1)** average (hash) + O(1) list rewiring. Space **O(capacity)**.
 

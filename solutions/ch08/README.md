@@ -21,7 +21,9 @@ Scan the array; insert each value into a hash set. If `add` fails (already prese
 
 Same as detecting duplicate `messageId` in a websocket burst before appending to a chat list.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun containsDuplicate(nums: IntArray): Boolean {
@@ -31,7 +33,7 @@ fun containsDuplicate(nums: IntArray): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func containsDuplicate(_ nums: [Int]) -> Bool {
@@ -43,7 +45,7 @@ func containsDuplicate(_ nums: [Int]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool containsDuplicate(List<int> nums) {
@@ -55,7 +57,7 @@ bool containsDuplicate(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function containsDuplicate(nums: number[]): boolean {
@@ -67,6 +69,9 @@ function containsDuplicate(nums: number[]): boolean {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -92,7 +97,9 @@ Put elements of the smaller array into a set. Scan the larger array; if a value 
 
 `selectedPhotoIds ∩ albumPhotoIds` after a library sync removes stale checkmarks without O(n·m) nested loops.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun intersection(a: IntArray, b: IntArray): IntArray {
@@ -103,7 +110,7 @@ fun intersection(a: IntArray, b: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func intersection(_ a: [Int], _ b: [Int]) -> [Int] {
@@ -111,7 +118,7 @@ func intersection(_ a: [Int], _ b: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> intersection(List<int> a, List<int> b) {
@@ -124,7 +131,7 @@ List<int> intersection(List<int> a, List<int> b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function intersection(a: number[], b: number[]): number[] {
@@ -134,6 +141,9 @@ function intersection(a: number[], b: number[]): number[] {
   return [...out];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -160,7 +170,9 @@ Insert all numbers into a hash set. For each `x` where `x - 1` is **not** in the
 
 Streaks of consecutive “day active” timestamps (normalize to day ids first) use the same “only start at run heads” idea for retention badges.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestConsecutive(nums: IntArray): Int {
@@ -180,7 +192,7 @@ fun longestConsecutive(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func longestConsecutive(_ nums: [Int]) -> Int {
@@ -199,7 +211,7 @@ func longestConsecutive(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int longestConsecutive(List<int> nums) {
@@ -219,7 +231,7 @@ int longestConsecutive(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestConsecutive(nums: number[]): number {
@@ -238,3 +250,6 @@ function longestConsecutive(nums: number[]): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+

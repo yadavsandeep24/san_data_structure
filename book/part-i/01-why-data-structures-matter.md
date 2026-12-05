@@ -71,7 +71,9 @@ Same idea, different names — and different places where the UI thread lives.
 
 Scenario: a multi-select picker. You already have `selectedIds`. For each row you ask “is this id selected?” to draw a checkmark. With an array, each row may scan the whole selection list — nested work. With a set, each row is roughly constant time.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 // BAD — O(n * m) if you do this for every row (n = rows, m = selected size)
@@ -90,7 +92,7 @@ fun isSelectedFast(id: String, selectedSet: Set<String>): Boolean =
     selectedSet.contains(id)       // O(1) average
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 // BAD — linear membership repeated per row
@@ -111,7 +113,7 @@ func isSelectedFast(_ id: String, selectedSet: Set<String>) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 // BAD
@@ -130,7 +132,7 @@ bool isSelectedFast(String id, Set<String> selectedSet) =>
     selectedSet.contains(id);      // O(1) average
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // BAD — avoid inside FlatList renderItem / onChangeText
@@ -150,6 +152,9 @@ function isSelectedFast(id: string, selectedSet: Set<string>): boolean {
   return selectedSet.has(id);      // O(1) average
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Build the `Set` once when selection changes (or when the screen loads), not inside every cell’s bind method. Keep the build off the critical path if `m` is huge; keep lookups on the UI thread only if they stay tiny.
 

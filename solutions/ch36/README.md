@@ -23,7 +23,9 @@ Full **Kotlin + TypeScript** solutions live inline in [`book/part-viii/36-graphs
 
 ## Q3 — Pacific Atlantic Water Flow (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func pacificAtlantic(_ heights: [[Int]]) -> [[Int]] {
@@ -55,7 +57,7 @@ func pacificAtlantic(_ heights: [[Int]]) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> pacificAtlantic(List<List<int>> heights) {
@@ -94,11 +96,16 @@ List<List<int>> pacificAtlantic(List<List<int>> heights) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q9 — Longest Increasing Subsequence (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func lengthOfLIS(_ nums: [Int]) -> Int {
@@ -115,7 +122,7 @@ func lengthOfLIS(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int lengthOfLIS(List<int> nums) {
@@ -140,11 +147,16 @@ int lengthOfLIS(List<int> nums) {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q14 — Target Sum (Swift / Dart)
 
-### Swift
+<!-- tabs:start -->
+
+#### **Swift**
 
 ```swift
 func findTargetSumWays(_ nums: [Int], _ target: Int) -> Int {
@@ -161,7 +173,7 @@ func findTargetSumWays(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findTargetSumWays(List<int> nums, int target) {
@@ -178,6 +190,9 @@ int findTargetSumWays(List<int> nums, int target) {
   return ways[want];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

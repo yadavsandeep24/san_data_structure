@@ -248,7 +248,11 @@ Mobile OS killers do not politely wait for your LRU to drain.
 
 ### Tiny LRU (capacity by entry count)
 
-**Kotlin** — `LinkedHashMap` with access order:
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+`LinkedHashMap` with access order:
 
 ```kotlin
 class LruCache<K, V>(private val capacity: Int) :
@@ -267,7 +271,9 @@ fun demo() {
 }
 ```
 
-**Swift** — map + doubly linked list sketch via array of keys for teaching (O(n) move; production uses a class node list):
+#### **Swift**
+
+Map + doubly linked list sketch via array of keys for teaching (O(n) move; production uses a class node list):
 
 ```swift
 final class LruCache<Key: Hashable, Value> {
@@ -306,7 +312,9 @@ final class LruCache<Key: Hashable, Value> {
 }
 ```
 
-**Dart** — same teaching tradeoff as Swift: `_order.remove` is O(n) per touch. Prefer a node list (Chapter 4) or `LinkedHashMap`-style structure in production.
+#### **Dart**
+
+Same teaching tradeoff as Swift: `_order.remove` is O(n) per touch. Prefer a node list (Chapter 4) or `LinkedHashMap`-style structure in production.
 
 ```dart
 class LruCache<K, V> {
@@ -343,7 +351,7 @@ class LruCache<K, V> {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class LruCache<K, V> {
@@ -369,9 +377,14 @@ class LruCache<K, V> {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### TTL check on read
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Entry<V>(val value: V, val expiresAtMillis: Long)
@@ -383,7 +396,7 @@ fun <V> getIfFresh(map: Map<String, Entry<V>>, key: String, now: Long): V? {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 struct Entry<V> {
@@ -398,7 +411,7 @@ func getIfFresh<V>(_ map: [String: Entry<V>], _ key: String, now: Int64) -> V? {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class Entry<V> {
@@ -415,7 +428,7 @@ V? getIfFresh<V>(Map<String, Entry<V>> map, String key, int now) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 type Entry<V> = { value: V; expiresAtMillis: number };
@@ -427,6 +440,9 @@ function getIfFresh<V>(map: Map<string, Entry<V>>, key: string, now: number): V 
   return e.value;
 }
 ```
+
+<!-- tabs:end -->
+
 
 Same idea in all four: store `expiresAt` next to the value; on `get`, compare to `now` (passed in, so tests control the clock) before returning.
 

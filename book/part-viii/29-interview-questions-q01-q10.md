@@ -20,7 +20,9 @@ One pass. Map `value → index`. For each `x`, look up `target - x`; else store 
 
 **Mobile note:** Same pattern as “find existing cart line for complementary SKU” without nested loops on the main thread.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun twoSum(nums: IntArray, target: Int): IntArray {
@@ -34,7 +36,7 @@ fun twoSum(nums: IntArray, target: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
@@ -47,7 +49,7 @@ func twoSum(_ nums: [Int], _ target: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> twoSum(List<int> nums, int target) {
@@ -61,7 +63,7 @@ List<int> twoSum(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function twoSum(nums: number[], target: number): number[] {
@@ -74,6 +76,9 @@ function twoSum(nums: number[], target: number): number[] {
   return [];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q2. Contains Duplicate (Dedupe Guard)
 
@@ -89,7 +94,9 @@ Insert into a hash set; if insert fails / already present → true.
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun containsDuplicate(nums: IntArray): Boolean {
@@ -99,7 +106,7 @@ fun containsDuplicate(nums: IntArray): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func containsDuplicate(_ nums: [Int]) -> Bool {
@@ -109,7 +116,7 @@ func containsDuplicate(_ nums: [Int]) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool containsDuplicate(List<int> nums) {
@@ -121,7 +128,7 @@ bool containsDuplicate(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function containsDuplicate(nums: number[]): boolean {
@@ -133,6 +140,9 @@ function containsDuplicate(nums: number[]): boolean {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q3. Group Anagrams (Facet Grouping)
 
@@ -148,7 +158,9 @@ Key = sorted characters (or count tuple). Map key → list of words.
 
 **Complexity:** Time O(n · k log k) with sort key (k = max length), Space O(n·k)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun groupAnagrams(strs: Array<String>): List<List<String>> {
@@ -161,7 +173,7 @@ fun groupAnagrams(strs: Array<String>): List<List<String>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func groupAnagrams(_ strs: [String]) -> [[String]] {
@@ -174,7 +186,7 @@ func groupAnagrams(_ strs: [String]) -> [[String]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<String>> groupAnagrams(List<String> strs) {
@@ -187,7 +199,7 @@ List<List<String>> groupAnagrams(List<String> strs) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function groupAnagrams(strs: string[]): string[][] {
@@ -200,6 +212,9 @@ function groupAnagrams(strs: string[]): string[][] {
   return [...m.values()];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q4. Top K Frequent Elements
 
@@ -215,7 +230,9 @@ Count frequencies in a hash map. Use a size-k min-heap **or** bucket sort by fre
 
 **Complexity:** Time O(n log k) heap / O(n) bucket, Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun topKFrequent(nums: IntArray, k: Int): IntArray {
@@ -234,7 +251,7 @@ fun topKFrequent(nums: IntArray, k: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func topKFrequent(_ nums: [Int], _ k: Int) -> [Int] {
@@ -253,7 +270,7 @@ func topKFrequent(_ nums: [Int], _ k: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> topKFrequent(List<int> nums, int k) {
@@ -272,7 +289,7 @@ List<int> topKFrequent(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function topKFrequent(nums: number[], k: number): number[] {
@@ -291,6 +308,9 @@ function topKFrequent(nums: number[], k: number): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q5. Subarray Sum Equals K
 
 **Topic:** Arrays / hashing
@@ -305,7 +325,9 @@ Prefix sums + map `prefixSum → count`. For each prefix `p`, add `count[p - k]`
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun subarraySum(nums: IntArray, k: Int): Int {
@@ -322,7 +344,7 @@ fun subarraySum(nums: IntArray, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func subarraySum(_ nums: [Int], _ k: Int) -> Int {
@@ -337,7 +359,7 @@ func subarraySum(_ nums: [Int], _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int subarraySum(List<int> nums, int k) {
@@ -352,7 +374,7 @@ int subarraySum(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function subarraySum(nums: number[], k: number): number {
@@ -366,6 +388,9 @@ function subarraySum(nums: number[], k: number): number {
   return ans;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q6. Valid Parentheses (Schema or Deep Link Path)
 
@@ -381,7 +406,9 @@ Stack opens; on close, pop must match. Empty stack at end.
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValid(s: String): Boolean {
@@ -395,7 +422,7 @@ fun isValid(s: String): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isValid(_ s: String) -> Bool {
@@ -409,7 +436,7 @@ func isValid(_ s: String) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isValid(String s) {
@@ -424,7 +451,7 @@ bool isValid(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isValid(s: string): boolean {
@@ -437,6 +464,9 @@ function isValid(s: string): boolean {
   return st.length === 0;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q7. Min Stack (Debug Overlay)
 
@@ -452,7 +482,9 @@ Store pairs `(value, minSoFar)` or dual stacks.
 
 **Complexity:** O(1) per op, Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class MinStack {
@@ -467,7 +499,7 @@ class MinStack {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class MinStack {
@@ -482,7 +514,7 @@ final class MinStack {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class MinStack {
@@ -497,7 +529,7 @@ class MinStack {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class MinStack {
@@ -511,6 +543,9 @@ class MinStack {
   getMin(): number { return this.st[this.st.length - 1][1]; }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q8. Sliding Window Maximum (Scroll Velocity)
 
@@ -526,7 +561,9 @@ Monotonic deque of indices: values decreasing. Front is max; pop out-of-window; 
 
 **Complexity:** Time O(n), Space O(k)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxSlidingWindow(nums: IntArray, k: Int): IntArray {
@@ -542,7 +579,7 @@ fun maxSlidingWindow(nums: IntArray, k: Int): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
@@ -557,7 +594,7 @@ func maxSlidingWindow(_ nums: [Int], _ k: Int) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> maxSlidingWindow(List<int> nums, int k) {
@@ -574,7 +611,7 @@ List<int> maxSlidingWindow(List<int> nums, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxSlidingWindow(nums: number[], k: number): number[] {
@@ -591,6 +628,9 @@ function maxSlidingWindow(nums: number[], k: number): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q9. Recent Searches Ring Buffer
 
 **Topic:** Stacks / queues
@@ -605,7 +645,9 @@ Queue for order + set for membership. On add: if already seen, remove it from th
 
 **Complexity:** Amortized O(1) add with proper deque for capacity trims; O(k) when bumping a duplicate in an array queue
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class RecentSearches(private val k: Int) {
@@ -620,7 +662,7 @@ class RecentSearches(private val k: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class RecentSearches {
@@ -644,7 +686,7 @@ final class RecentSearches {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class RecentSearches {
@@ -667,7 +709,7 @@ class RecentSearches {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class RecentSearches {
@@ -691,6 +733,9 @@ class RecentSearches {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q10. Reverse Linked List
 
 **Topic:** Linked lists
@@ -705,7 +750,9 @@ Iterative three pointers: `prev`, `cur`, `next`.
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class ListNode(var `val`: Int, var next: ListNode? = null)
@@ -722,7 +769,7 @@ fun reverseList(head: ListNode?): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 class ListNode {
@@ -739,7 +786,7 @@ func reverseList(_ head: ListNode?) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class ListNode {
@@ -759,7 +806,7 @@ ListNode? reverseList(ListNode? head) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class ListNode {
@@ -774,6 +821,9 @@ function reverseList(head: ListNode | null): ListNode | null {
   return prev;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

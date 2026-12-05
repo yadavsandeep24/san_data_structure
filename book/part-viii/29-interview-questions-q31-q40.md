@@ -18,7 +18,9 @@ Robot on `m×n` grid moves only right/down; count paths to end. Framing: count o
 
 **Complexity:** Time O(mn), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun uniquePaths(m: Int, n: Int): Int {
@@ -28,7 +30,7 @@ fun uniquePaths(m: Int, n: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func uniquePaths(_ m: Int, _ n: Int) -> Int {
@@ -38,7 +40,7 @@ func uniquePaths(_ m: Int, _ n: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int uniquePaths(int m, int n) {
@@ -50,7 +52,7 @@ int uniquePaths(int m, int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function uniquePaths(m: number, n: number): number {
@@ -59,6 +61,9 @@ function uniquePaths(m: number, n: number): number {
   return dp[n - 1];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q32. First Unique Character
 
@@ -74,7 +79,9 @@ Count frequencies; second pass find first with count 1.
 
 **Complexity:** Time O(n), Space O(Σ)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun firstUniqChar(s: String): Int {
@@ -85,7 +92,7 @@ fun firstUniqChar(s: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func firstUniqChar(_ s: String) -> Int {
@@ -97,7 +104,7 @@ func firstUniqChar(_ s: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int firstUniqChar(String s) {
@@ -111,7 +118,7 @@ int firstUniqChar(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function firstUniqChar(s: string): number {
@@ -124,6 +131,9 @@ function firstUniqChar(s: string): number {
   return -1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q33. Longest Substring Without Repeating Characters
 
@@ -139,7 +149,9 @@ Sliding window + last-seen index map; advance `left` past duplicates.
 
 **Complexity:** Time O(n), Space O(Σ)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun lengthOfLongestSubstring(s: String): Int {
@@ -156,7 +168,7 @@ fun lengthOfLongestSubstring(s: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func lengthOfLongestSubstring(_ s: String) -> Int {
@@ -172,7 +184,7 @@ func lengthOfLongestSubstring(_ s: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int lengthOfLongestSubstring(String s) {
@@ -189,7 +201,7 @@ int lengthOfLongestSubstring(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function lengthOfLongestSubstring(s: string): number {
@@ -206,6 +218,9 @@ function lengthOfLongestSubstring(s: string): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q34. Reverse Words in a String
 
 **Topic:** Strings
@@ -220,14 +235,16 @@ Split on whitespace; reverse tokens; join with single spaces. Or two-pointer rev
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun reverseWords(s: String): String =
     s.trim().split(Regex("\\s+")).reversed().joinToString(" ")
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func reverseWords(_ s: String) -> String {
@@ -235,20 +252,23 @@ func reverseWords(_ s: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String reverseWords(String s) =>
     s.trim().split(RegExp(r'\s+')).reversed.join(' ');
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function reverseWords(s: string): string {
   return s.trim().split(/\s+/).reverse().join(" ");
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q35. Implement Trie (Autocomplete Core)
 
@@ -264,7 +284,9 @@ Node with map/array of children + `end` flag.
 
 **Complexity:** O(L) per op
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Trie {
@@ -288,7 +310,7 @@ class Trie {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class Trie {
@@ -312,7 +334,7 @@ final class Trie {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class _Node {
@@ -339,7 +361,7 @@ class Trie {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TrieNode {
@@ -367,6 +389,9 @@ class Trie {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q36. LRU Cache
 
 **Topic:** Concurrency / design
@@ -381,7 +406,9 @@ Hash map + doubly linked list (or access-order LinkedHashMap). Move to head on g
 
 **Complexity:** O(1) per op average
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class LRUCache(private val capacity: Int) {
@@ -411,7 +438,7 @@ class LRUCache(private val capacity: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class LRUCache {
@@ -446,7 +473,7 @@ final class LRUCache {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class _Node {
@@ -482,7 +509,7 @@ class LRUCache {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class LNode {
@@ -520,6 +547,9 @@ class LRUCache {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q37. Thread-Safe Request Coalescer (Single-Flight)
 
 **Topic:** Concurrency / design
@@ -534,7 +564,9 @@ Map key → shared Deferred/Promise; create on miss; remove in `finally`.
 
 **Complexity:** O(1) map ops + producer cost once
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 import kotlinx.coroutines.CoroutineScope
@@ -560,7 +592,7 @@ class Coalescer<T>(private val scope: CoroutineScope) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 // actor = serialized access to the map (Swift's "thread-safe")
@@ -576,7 +608,7 @@ actor Coalescer<T: Sendable> {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Coalescer<T> {
@@ -590,7 +622,7 @@ class Coalescer<T> {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class Coalescer<T> {
@@ -604,6 +636,9 @@ class Coalescer<T> {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q38. Token Bucket Rate Limiter
 
@@ -619,7 +654,9 @@ Track tokens and last refill timestamp; on `allow()`, refill elapsed×rate (capp
 
 **Complexity:** O(1) per allow
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TokenBucket(private val rate: Double, private val capacity: Double) {
@@ -637,7 +674,7 @@ class TokenBucket(private val rate: Double, private val capacity: Double) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class TokenBucket {
@@ -661,7 +698,7 @@ final class TokenBucket {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:math' as math;
@@ -685,7 +722,7 @@ class TokenBucket {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 // JS is single-threaded per realm: no lock needed
@@ -709,6 +746,9 @@ class TokenBucket {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q39. Navigation Back Stack
 
 **Topic:** Concurrency / design
@@ -723,7 +763,9 @@ Array-backed stack; document empty-pop policy.
 
 **Complexity:** O(1) ops; `popToRoot` O(n) clears
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class NavStack {
@@ -739,7 +781,7 @@ class NavStack {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct NavStack {
@@ -755,7 +797,7 @@ struct NavStack {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class NavStack {
@@ -771,7 +813,7 @@ class NavStack {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class NavStack {
@@ -788,6 +830,9 @@ class NavStack {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q40. Debounced Search Index Query
 
 **Topic:** Concurrency / design
@@ -802,7 +847,9 @@ Store timer/generation token; each call increments generation; only matching gen
 
 **Complexity:** O(1) schedule; query cost once per settled query
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class DebouncedSearch(
@@ -826,7 +873,7 @@ class DebouncedSearch(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class DebouncedSearch {
@@ -853,7 +900,7 @@ final class DebouncedSearch {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 import 'dart:async';
@@ -876,7 +923,7 @@ class DebouncedSearch {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class DebouncedSearch {
@@ -898,6 +945,9 @@ class DebouncedSearch {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

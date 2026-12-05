@@ -31,7 +31,9 @@ If the same selection is checked on every frame, keep the set **as the source of
 
 With 2,000 rows and 200 selected IDs, the list scan is ~400k string comparisons per full rebind, which can take tens of milliseconds and drop frames. The set version is ~2,000 hash lookups, well under a millisecond.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun countSelectedVisible(visibleIds: List<String>, selectedIds: List<String>): Int {
@@ -40,7 +42,7 @@ fun countSelectedVisible(visibleIds: List<String>, selectedIds: List<String>): I
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func countSelectedVisible(_ visibleIds: [String], _ selectedIds: [String]) -> Int {
@@ -49,7 +51,7 @@ func countSelectedVisible(_ visibleIds: [String], _ selectedIds: [String]) -> In
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int countSelectedVisible(List<String> visibleIds, List<String> selectedIds) {
@@ -58,7 +60,7 @@ int countSelectedVisible(List<String> visibleIds, List<String> selectedIds) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function countSelectedVisible(visibleIds: string[], selectedIds: string[]): number {
@@ -68,6 +70,9 @@ function countSelectedVisible(visibleIds: string[], selectedIds: string[]): numb
   return count;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

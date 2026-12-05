@@ -102,7 +102,9 @@ fun ParallaxHeader(scroll: ScrollState) {
 
 A **binary tree** gives each node at most two children: `left` and `right`. Many interview problems use binary trees because the API is small and recursion is natural.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TreeNode(var value: Int) {
@@ -111,7 +113,7 @@ class TreeNode(var value: Int) {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 final class TreeNode {
@@ -122,7 +124,7 @@ final class TreeNode {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class TreeNode {
@@ -133,7 +135,7 @@ class TreeNode {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 class TreeNode {
@@ -143,6 +145,9 @@ class TreeNode {
   constructor(value: number) { this.value = value; }
 }
 ```
+
+<!-- tabs:end -->
+
 
 Special shapes (informal):
 
@@ -168,7 +173,9 @@ Visiting every node exactly once. Four classics:
 
 ### Recursive templates
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun preorder(n: TreeNode?, visit: (Int) -> Unit) {
@@ -193,7 +200,7 @@ fun postorder(n: TreeNode?, visit: (Int) -> Unit) {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func preorder(_ n: TreeNode?, _ visit: (Int) -> Void) {
@@ -218,7 +225,7 @@ func postorder(_ n: TreeNode?, _ visit: (Int) -> Void) {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 void preorder(TreeNode? n, void Function(int) visit) {
@@ -243,7 +250,7 @@ void postorder(TreeNode? n, void Function(int) visit) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function preorder(n: TreeNode | null, visit: (v: number) => void): void {
@@ -268,9 +275,14 @@ function postorder(n: TreeNode | null, visit: (v: number) => void): void {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ### Level-order with a queue
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun levelOrder(root: TreeNode?): List<List<Int>> {
@@ -292,7 +304,7 @@ fun levelOrder(root: TreeNode?): List<List<Int>> {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func levelOrder(_ root: TreeNode?) -> [[Int]] {
@@ -315,7 +327,7 @@ func levelOrder(_ root: TreeNode?) -> [[Int]] {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 import 'dart:collection';
@@ -338,7 +350,7 @@ List<List<int>> levelOrder(TreeNode? root) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function levelOrder(root: TreeNode | null): number[][] {
@@ -361,6 +373,9 @@ function levelOrder(root: TreeNode | null): number[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Complexity at a glance
 
 | Algorithm | Time | Extra space |
@@ -375,7 +390,9 @@ There is no free lunch: without ordering invariants (BST), finding a value may r
 
 Directories are nodes; files are usually leaves (or nodes with metadata only). “List all `.kt` files under `src/`” is a tree walk — typically DFS recursion or an explicit stack; “show this folder’s immediate children” is one level.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class FsNode(
@@ -392,7 +409,7 @@ fun walk(n: FsNode, visit: (FsNode) -> Unit) {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 struct FsNode {
@@ -408,7 +425,7 @@ func walk(_ n: FsNode, _ visit: (FsNode) -> Void) {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 class FsNode {
@@ -425,7 +442,7 @@ void walk(FsNode n, void Function(FsNode) visit) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 type FsNode = {
@@ -439,6 +456,9 @@ function walk(n: FsNode, visit: (n: FsNode) => void): void {
   for (const c of n.children) walk(c, visit);
 }
 ```
+
+<!-- tabs:end -->
+
 
 Empty directories are still directories — never infer file vs folder from `children.isEmpty` alone.
 Mobile parallel: walking a nested JSON settings blob or a Compose/SwiftUI preview hierarchy for debugging.
@@ -458,7 +478,9 @@ Mobile parallel: walking a nested JSON settings blob or a Compose/SwiftUI previe
 
 Height of the tree = max depth of any node (root depth 1 counting style used in many interview problems: empty → 0).
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxDepth(root: TreeNode?): Int {
@@ -467,7 +489,7 @@ fun maxDepth(root: TreeNode?): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxDepth(_ root: TreeNode?) -> Int {
@@ -476,7 +498,7 @@ func maxDepth(_ root: TreeNode?) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int maxDepth(TreeNode? root) {
@@ -485,7 +507,7 @@ int maxDepth(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxDepth(root: TreeNode | null): number {
@@ -494,11 +516,16 @@ function maxDepth(root: TreeNode | null): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: invert binary tree
 
 Swap left and right at every node (mirror). Pre-order or post-order both work; BFS works too.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun invertTree(root: TreeNode?): TreeNode? {
@@ -510,7 +537,7 @@ fun invertTree(root: TreeNode?): TreeNode? {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func invertTree(_ root: TreeNode?) -> TreeNode? {
@@ -522,7 +549,7 @@ func invertTree(_ root: TreeNode?) -> TreeNode? {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 TreeNode? invertTree(TreeNode? root) {
@@ -534,7 +561,7 @@ TreeNode? invertTree(TreeNode? root) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function invertTree(root: TreeNode | null): TreeNode | null {
@@ -546,11 +573,16 @@ function invertTree(root: TreeNode | null): TreeNode | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Pattern: same tree
 
 Two trees are the same if structure and values match. Recurse on pairs of nodes.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isSameTree(p: TreeNode?, q: TreeNode?): Boolean {
@@ -561,7 +593,7 @@ fun isSameTree(p: TreeNode?, q: TreeNode?): Boolean {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func isSameTree(_ p: TreeNode?, _ q: TreeNode?) -> Bool {
@@ -575,7 +607,7 @@ func isSameTree(_ p: TreeNode?, _ q: TreeNode?) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool isSameTree(TreeNode? p, TreeNode? q) {
@@ -586,7 +618,7 @@ bool isSameTree(TreeNode? p, TreeNode? q) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
@@ -596,6 +628,9 @@ function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean {
   return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Common mistakes
 

@@ -40,7 +40,9 @@ dp[i] = dp[i-1] + dp[i-2]
 
 Space can roll to two variables. O(n) time, O(1) space.
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun climbStairs(n: Int): Int {
@@ -56,7 +58,7 @@ fun climbStairs(n: Int): Int {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func climbStairs(_ n: Int) -> Int {
@@ -69,7 +71,7 @@ func climbStairs(_ n: Int) -> Int {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 int climbStairs(int n) {
@@ -84,7 +86,7 @@ int climbStairs(int n) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function climbStairs(n: number): number {
@@ -96,6 +98,9 @@ function climbStairs(n: number): number {
   return b;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## House robber
 

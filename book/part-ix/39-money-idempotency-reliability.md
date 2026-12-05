@@ -37,7 +37,9 @@ Scale that to rupees or dollars across fees, tax, and FX, and you get off-by-one
 
 ## Worked code (a) — Money as Long minor units + format
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 data class Money(val amountMinor: Long, val currencyCode: String) {
@@ -71,7 +73,7 @@ fun parseMajorToMinor(majorText: String, scale: Int = 2): Long {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 struct Money: Equatable {
@@ -102,7 +104,7 @@ struct Money: Equatable {
 
 `NSDecimalNumber` / `Decimal` is acceptable **for display and decimal parsing**; the **source of truth** for APIs and ledgers remains integer minor units (or a decimal type that never goes through binary float).
 
-### Dart
+#### **Dart**
 
 ```dart
 class Money {
@@ -127,7 +129,7 @@ class Money {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 export type Money = { amountMinor: number; currencyCode: string }; // use bigint in strict ledgers
@@ -155,6 +157,9 @@ export function parseMajorToMinor(text: string, scale = 2): number {
   return neg ? -minor : minor;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **JS note:** `number` is still IEEE-754. For amounts that fit in a safe integer (`|x| ≤ 2^53−1`), integer minor units are fine. For very large ledgers, use `bigint`.
 
@@ -259,7 +264,9 @@ Without coalescing, a double-tap can fire **two** POSTs with the **same** key (u
 
 Abstract transport: you inject `post(path, headers, body)`. No vendor SDK.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class IdempotentPaymentClient(
@@ -303,7 +310,7 @@ class IdempotentPaymentClient(
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 actor IdempotentPaymentClient {
@@ -339,7 +346,7 @@ actor IdempotentPaymentClient {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 typedef Poster = Future<String> Function(
@@ -372,7 +379,7 @@ class IdempotentPaymentClient {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Poster = (
@@ -404,6 +411,9 @@ export class IdempotentPaymentClient {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

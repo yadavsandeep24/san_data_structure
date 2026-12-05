@@ -31,7 +31,9 @@ A swap-based variant (`swap(a[read], a[write])`) does the same in one loop with 
 
 This is "dismissed cards sink to the bottom" without allocating a new list. With a stable ID per card, the diff only reports moves.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun moveZeroes(a: IntArray) {
@@ -43,7 +45,7 @@ fun moveZeroes(a: IntArray) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func moveZeroes(_ a: inout [Int]) {
@@ -59,7 +61,7 @@ func moveZeroes(_ a: inout [Int]) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void moveZeroes(List<int> a) {
@@ -73,7 +75,7 @@ void moveZeroes(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function moveZeroes(a: number[]): void {
@@ -84,6 +86,9 @@ function moveZeroes(a: number[]): void {
   while (write < a.length) a[write++] = 0;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -110,7 +115,9 @@ Opposite-end pointers. The largest square is at one of the two ends, because the
 
 The same "merge from both ends" move shows up when combining two sorted feeds where one is stored newest-first and the other oldest-first.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun sortedSquares(a: IntArray): IntArray {
@@ -126,7 +133,7 @@ fun sortedSquares(a: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func sortedSquares(_ a: [Int]) -> [Int] {
@@ -142,7 +149,7 @@ func sortedSquares(_ a: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> sortedSquares(List<int> a) {
@@ -162,7 +169,7 @@ List<int> sortedSquares(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function sortedSquares(a: number[]): number[] {
@@ -183,6 +190,9 @@ function sortedSquares(a: number[]): number[] {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -216,7 +226,9 @@ Look at `a[mid]`. If it is 0, swap it to `low` and advance both. If it is 1, adv
 
 Grouping by a small enum (status, priority bucket) never needs a comparison sort. One pass, or counting sort, is enough, and the UI can show section headers right away.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun sortColors(a: IntArray) {
@@ -233,7 +245,7 @@ fun sortColors(a: IntArray) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func sortColors(_ a: inout [Int]) {
@@ -251,7 +263,7 @@ func sortColors(_ a: inout [Int]) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void sortColors(List<int> a) {
@@ -274,7 +286,7 @@ void sortColors(List<int> a) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function sortColors(a: number[]): void {
@@ -295,3 +307,6 @@ function sortColors(a: number[]): void {
   }
 }
 ```
+
+<!-- tabs:end -->
+

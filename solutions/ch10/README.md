@@ -23,7 +23,9 @@ DFS with a legal open interval `(low, high)` for each node. Root starts with unb
 
 When decoding a “sorted” settings blob into a hand-built tree, validate once in debug builds; production usually relies on `TreeMap` / sorted collections instead of raw BSTs.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValidBST(root: TreeNode?): Boolean {
@@ -37,7 +39,7 @@ fun isValidBST(root: TreeNode?): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isValidBST(_ root: TreeNode?) -> Bool {
@@ -51,7 +53,7 @@ func isValidBST(_ root: TreeNode?) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isValidBST(TreeNode? root) {
@@ -65,7 +67,7 @@ bool isValidBST(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isValidBST(root: TreeNode | null): boolean {
@@ -78,6 +80,9 @@ function isValidBST(root: TreeNode | null): boolean {
   return go(root, null, null);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -103,7 +108,9 @@ Each node holds a map/array of children and an `end` flag. `insert` walks/create
 
 Build the Trie once when the dictionary downloads; query on the main thread only for short prefixes. Prefer platform search (FTS, `CNContact`) for huge datasets.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Trie {
@@ -131,7 +138,7 @@ class Trie {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class Trie {
@@ -165,7 +172,7 @@ final class Trie {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Trie {
@@ -202,7 +209,7 @@ class _Node {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TrieNode {
@@ -243,6 +250,9 @@ class Trie {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Flatten nested map keys
@@ -268,7 +278,9 @@ Recursively walk maps and lists. Build a path string: object keys use `parent.ch
 
 Flatten API errors (`user.address.line1`) for inline form field highlighting; run on a background isolate/thread when payloads are large.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 @Suppress("UNCHECKED_CAST")
@@ -295,7 +307,7 @@ fun flatten(node: Any?, prefix: String = ""): Map<String, Any?> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func flatten(_ node: Any, prefix: String = "") -> [String: Any?] {
@@ -321,7 +333,7 @@ func flatten(_ node: Any, prefix: String = "") -> [String: Any?] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 Map<String, Object?> flatten(Object? node, [String prefix = '']) {
@@ -347,7 +359,7 @@ Map<String, Object?> flatten(Object? node, [String prefix = '']) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
@@ -373,3 +385,6 @@ function flatten(node: Json, prefix = ''): Map<string, Json> {
   return out;
 }
 ```
+
+<!-- tabs:end -->
+

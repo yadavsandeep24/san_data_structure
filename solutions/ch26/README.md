@@ -28,7 +28,9 @@ Hash each string by a **canonical key** (sorted characters, or a 26-letter frequ
 
 Contact dedupe / “similar search queries” clustering on-device. Cap `n` and `k`; huge dictionaries belong on the server. Prefer count keys if alphabet is small and k is large.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun groupAnagrams(strs: Array<String>): List<List<String>> {
@@ -53,7 +55,7 @@ fun groupAnagramsCounts(strs: Array<String>): List<List<String>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func groupAnagrams(_ strs: [String]) -> [[String]] {
@@ -66,7 +68,7 @@ func groupAnagrams(_ strs: [String]) -> [[String]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<String>> groupAnagrams(List<String> strs) {
@@ -79,7 +81,7 @@ List<List<String>> groupAnagrams(List<String> strs) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function groupAnagrams(strs: string[]): string[][] {
@@ -93,6 +95,9 @@ function groupAnagrams(strs: string[]): string[][] {
   return [...map.values()];
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -119,7 +124,9 @@ function groupAnagrams(strs: string[]): string[][] {
 
 Interview staple. In product UI (highlight matching spans), prefer constrained n or a library. Expanding on UTF-16 indices can split emoji — use ASCII assumptions for this solution or operate on grapheme arrays when product requires it.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestPalindrome(s: String): String {
@@ -151,7 +158,7 @@ fun longestPalindrome(s: String): String {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func longestPalindrome(_ s: String) -> String {
@@ -176,7 +183,7 @@ func longestPalindrome(_ s: String) -> String {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 String longestPalindrome(String s) {
@@ -207,7 +214,7 @@ String longestPalindrome(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestPalindrome(s: string): string {
@@ -236,6 +243,9 @@ function longestPalindrome(s: string): string {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## P3: Valid anagram or first unique character
@@ -262,7 +272,9 @@ function longestPalindrome(s: string): string {
 
 Anagram checks appear in puzzle games; first-unique in “first unread marker” style scans. For user-facing uniqueness of emoji names, use grapheme-aware iteration (Chapter 26), not raw UTF-16 length.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isAnagram(s: String, t: String): Boolean {
@@ -283,7 +295,7 @@ fun firstUniqChar(s: String): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isAnagram(_ s: String, _ t: String) -> Bool {
@@ -307,7 +319,7 @@ func firstUniqChar(_ s: String) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isAnagram(String s, String t) {
@@ -332,7 +344,7 @@ int firstUniqChar(String s) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isAnagram(s: string, t: string): boolean {
@@ -354,3 +366,6 @@ function firstUniqChar(s: string): number {
   return -1;
 }
 ```
+
+<!-- tabs:end -->
+

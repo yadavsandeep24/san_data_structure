@@ -78,7 +78,9 @@ This is greedy: you only track the best reachability frontier, not every path. O
 
 ### Four-language sketch
 
-**Kotlin**
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun canJump(nums: IntArray): Boolean {
@@ -92,7 +94,7 @@ fun canJump(nums: IntArray): Boolean {
 }
 ```
 
-**Swift**
+#### **Swift**
 
 ```swift
 func canJump(_ nums: [Int]) -> Bool {
@@ -106,7 +108,7 @@ func canJump(_ nums: [Int]) -> Bool {
 }
 ```
 
-**Dart**
+#### **Dart**
 
 ```dart
 bool canJump(List<int> nums) {
@@ -120,7 +122,7 @@ bool canJump(List<int> nums) {
 }
 ```
 
-**TypeScript**
+#### **TypeScript**
 
 ```typescript
 function canJump(nums: number[]): boolean {
@@ -133,6 +135,9 @@ function canJump(nums: number[]): boolean {
   return true;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Assign cookies (lite matching)
 

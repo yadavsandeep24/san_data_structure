@@ -83,7 +83,9 @@ If the elements can be **reordered** or don't need to be next to each other, it 
 
 Return the largest sum of any `k` consecutive frame durations (ms). Assume `1 ≤ k ≤ n`.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun maxWindowSum(frames: IntArray, k: Int): Int {
@@ -98,7 +100,7 @@ fun maxWindowSum(frames: IntArray, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func maxWindowSum(_ frames: [Int], _ k: Int) -> Int {
@@ -112,7 +114,7 @@ func maxWindowSum(_ frames: [Int], _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int maxWindowSum(List<int> frames, int k) {
@@ -129,7 +131,7 @@ int maxWindowSum(List<int> frames, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function maxWindowSum(frames: number[], k: number): number {
@@ -144,6 +146,9 @@ function maxWindowSum(frames: number[], k: number): number {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Complexity:** O(n) time, O(1) space. **Mobile note:** in a live overlay, feed frames into a ring buffer of size k and keep `sum` up to date on each insert. You never rescan.
 
 ---
@@ -152,7 +157,9 @@ function maxWindowSum(frames: number[], k: number): number {
 
 Sizes are non-negative. Return the length of the longest contiguous run whose total is ≤ `budget`.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun longestWithinBudget(sizes: IntArray, budget: Int): Int {
@@ -171,7 +178,7 @@ fun longestWithinBudget(sizes: IntArray, budget: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func longestWithinBudget(_ sizes: [Int], _ budget: Int) -> Int {
@@ -188,7 +195,7 @@ func longestWithinBudget(_ sizes: [Int], _ budget: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int longestWithinBudget(List<int> sizes, int budget) {
@@ -205,7 +212,7 @@ int longestWithinBudget(List<int> sizes, int budget) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function longestWithinBudget(sizes: number[], budget: number): number {
@@ -223,6 +230,9 @@ function longestWithinBudget(sizes: number[], budget: number): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Complexity:** O(n) time (amortized, since `left` only moves forward), O(1) space. If a single item is larger than the budget, the window shrinks to empty (`left = right + 1`) and the length recorded is 0. **Mobile note:** Kotlin uses a `Long` sum, because byte totals overflow `Int` (2 GB) sooner than you'd expect when you sum a long feed.
 

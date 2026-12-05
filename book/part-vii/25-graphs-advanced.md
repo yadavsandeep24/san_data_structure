@@ -45,7 +45,11 @@ while ready not empty:
 if order.length < V: cycle / impossible
 ```
 
-### Kotlin — Kahn sketch
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*Kahn sketch*
 
 ```kotlin
 fun topoSort(n: Int, edges: List<Pair<Int, Int>>): List<Int>? {
@@ -69,7 +73,7 @@ fun topoSort(n: Int, edges: List<Pair<Int, Int>>): List<Int>? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func topoSort(_ n: Int, _ edges: [(Int, Int)]) -> [Int]? {
@@ -94,7 +98,7 @@ func topoSort(_ n: Int, _ edges: [(Int, Int)]) -> [Int]? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int>? topoSort(int n, List<(int, int)> edges) {
@@ -118,7 +122,7 @@ List<int>? topoSort(int n, List<(int, int)> edges) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function topoSort(n: number, edges: [number, number][]): number[] | null {
@@ -142,6 +146,9 @@ function topoSort(n: number, edges: [number, number][]): number[] | null {
   return order.length === n ? order : null;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Course schedule** is Kahn with a boolean: return whether a valid order exists (no cycle among `numCourses` and prerequisite pairs).
 
@@ -173,7 +180,11 @@ while pq not empty:
 
 **Network delay time:** graph of `n` nodes, directed weighted edges, source `k` — answer is `max(dist)` if all reachable, else `-1`.
 
-### Kotlin (PriorityQueue)
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*PriorityQueue*
 
 ```kotlin
 fun networkDelayTime(times: Array<IntArray>, n: Int, k: Int): Int {
@@ -198,7 +209,9 @@ fun networkDelayTime(times: Array<IntArray>, n: Int, k: Int): Int {
 }
 ```
 
-### Swift (min-heap of pairs)
+#### **Swift**
+
+*min-heap of pairs*
 
 ```swift
 func networkDelayTime(_ times: [[Int]], _ n: Int, _ k: Int) -> Int {
@@ -221,7 +234,7 @@ func networkDelayTime(_ times: [[Int]], _ n: Int, _ k: Int) -> Int {
 // MinHeapPair: same sift as Chapter 12, storing (dist, node)
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int networkDelayTime(List<List<int>> times, int n, int k) {
@@ -248,7 +261,7 @@ int networkDelayTime(List<List<int>> times, int n, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function networkDelayTime(times: number[][], n: number, k: number): number {
@@ -276,6 +289,9 @@ function networkDelayTime(times: number[][], n: number, k: number): number {
   return ans;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Stale entries:** binary heaps often allow duplicate node entries instead of decrease-key. Skipping when `d > dist[u]` is correct and simpler on mobile interview whiteboards.
 
@@ -310,7 +326,9 @@ union(a, b):
 
 Amortized nearly O(α(n)) per op — inverse Ackermann, effectively constant.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class UnionFind(n: Int) {
@@ -339,7 +357,7 @@ class UnionFind(n: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class UnionFind {
@@ -368,7 +386,7 @@ final class UnionFind {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class UnionFind {
@@ -401,7 +419,7 @@ class UnionFind {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class UnionFind {
@@ -428,6 +446,9 @@ class UnionFind {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Connected components on an undirected graph:** start with `n` components; `union` each edge; answer is `uf.components`.
 

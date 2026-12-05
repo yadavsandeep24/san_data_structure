@@ -89,7 +89,9 @@ Each index enters and leaves once, so the cost is O(n) total and O(1) amortized 
 
 For each day, return the next price that is strictly higher, or `-1` if none comes.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun nextGreaterValues(prices: IntArray): IntArray {
@@ -105,7 +107,7 @@ fun nextGreaterValues(prices: IntArray): IntArray {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func nextGreaterValues(_ prices: [Int]) -> [Int] {
@@ -122,7 +124,7 @@ func nextGreaterValues(_ prices: [Int]) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> nextGreaterValues(List<int> prices) {
@@ -138,7 +140,7 @@ List<int> nextGreaterValues(List<int> prices) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function nextGreaterValues(prices: number[]): number[] {
@@ -154,6 +156,9 @@ function nextGreaterValues(prices: number[]): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Complexity:** O(n) time, O(n) space. To get "days until warmer" instead of the value, store `i - top` ([Ch 33 Q2 — Daily Temperatures](../part-viii/33-stacks-binary-search.md)).
 
 ---
@@ -162,7 +167,9 @@ function nextGreaterValues(prices: number[]): number[] {
 
 `next(price)` returns how many consecutive days, ending today, had a price ≤ today's. The stack holds `(price, span)` pairs with strictly decreasing prices. Popping a smaller-or-equal price **absorbs its span**, so no day is ever looked at twice.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class PriceSpan {
@@ -181,7 +188,7 @@ class PriceSpan {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class PriceSpan {
@@ -198,7 +205,7 @@ final class PriceSpan {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class PriceSpan {
@@ -217,7 +224,7 @@ class PriceSpan {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class PriceSpan {
@@ -235,6 +242,9 @@ class PriceSpan {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Complexity:** O(1) amortized per call, O(n) space in the worst case (prices strictly falling). **Mobile note:** this suits a WebSocket ticker. Each tick updates the badge in constant time on the main thread, with no history scan.
 

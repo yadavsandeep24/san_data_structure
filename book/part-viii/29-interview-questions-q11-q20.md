@@ -18,7 +18,9 @@ Slow/fast pointers; meet ⇒ cycle. O(1) extra memory.
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun hasCycle(head: ListNode?): Boolean {
@@ -33,7 +35,7 @@ fun hasCycle(head: ListNode?): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func hasCycle(_ head: ListNode?) -> Bool {
@@ -47,7 +49,7 @@ func hasCycle(_ head: ListNode?) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool hasCycle(ListNode? head) {
@@ -61,7 +63,7 @@ bool hasCycle(ListNode? head) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function hasCycle(head: ListNode | null): boolean {
@@ -74,6 +76,9 @@ function hasCycle(head: ListNode | null): boolean {
   return false;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q12. Merge Two Sorted Lists
 
@@ -89,7 +94,9 @@ Dummy head; always take smaller node.
 
 **Complexity:** Time O(n+m), Space O(1) aside from links
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun mergeTwoLists(a: ListNode?, b: ListNode?): ListNode? {
@@ -106,7 +113,7 @@ fun mergeTwoLists(a: ListNode?, b: ListNode?): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func mergeTwoLists(_ a: ListNode?, _ b: ListNode?) -> ListNode? {
@@ -122,7 +129,7 @@ func mergeTwoLists(_ a: ListNode?, _ b: ListNode?) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 ListNode? mergeTwoLists(ListNode? a, ListNode? b) {
@@ -139,7 +146,7 @@ ListNode? mergeTwoLists(ListNode? a, ListNode? b) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function mergeTwoLists(a: ListNode | null, b: ListNode | null): ListNode | null {
@@ -155,6 +162,9 @@ function mergeTwoLists(a: ListNode | null, b: ListNode | null): ListNode | null 
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q13. Maximum Depth of Binary Tree
 
 **Topic:** Trees
@@ -169,7 +179,9 @@ DFS: `1 + max(left, right)`; or BFS levels.
 
 **Complexity:** Time O(n), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class TreeNode(var `val`: Int, var left: TreeNode? = null, var right: TreeNode? = null)
@@ -177,7 +189,7 @@ fun maxDepth(root: TreeNode?): Int =
     if (root == null) 0 else 1 + maxOf(maxDepth(root.left), maxDepth(root.right))
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 class TreeNode {
@@ -190,7 +202,7 @@ func maxDepth(_ root: TreeNode?) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class TreeNode {
@@ -204,7 +216,7 @@ int maxDepth(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class TreeNode {
@@ -218,6 +230,9 @@ function maxDepth(root: TreeNode | null): number {
   return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q14. Invert Binary Tree
 
@@ -233,7 +248,9 @@ DFS/BFS swap children at each node.
 
 **Complexity:** Time O(n), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun invertTree(root: TreeNode?): TreeNode? {
@@ -245,7 +262,7 @@ fun invertTree(root: TreeNode?): TreeNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func invertTree(_ root: TreeNode?) -> TreeNode? {
@@ -257,7 +274,7 @@ func invertTree(_ root: TreeNode?) -> TreeNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 TreeNode? invertTree(TreeNode? root) {
@@ -269,7 +286,7 @@ TreeNode? invertTree(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function invertTree(root: TreeNode | null): TreeNode | null {
@@ -280,6 +297,9 @@ function invertTree(root: TreeNode | null): TreeNode | null {
   return root;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q15. Validate BST
 
@@ -295,7 +315,9 @@ DFS with `(low, high)` bounds tightened along the path.
 
 **Complexity:** Time O(n), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isValidBST(root: TreeNode?): Boolean {
@@ -309,7 +331,7 @@ fun isValidBST(root: TreeNode?): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isValidBST(_ root: TreeNode?) -> Bool {
@@ -323,7 +345,7 @@ func isValidBST(_ root: TreeNode?) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isValidBST(TreeNode? root) {
@@ -337,7 +359,7 @@ bool isValidBST(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isValidBST(root: TreeNode | null): boolean {
@@ -350,6 +372,9 @@ function isValidBST(root: TreeNode | null): boolean {
   return go(root, null, null);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q16. Binary Tree Level Order
 
@@ -365,7 +390,9 @@ BFS queue; for each level size, drain that many nodes.
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun levelOrder(root: TreeNode?): List<List<Int>> {
@@ -387,7 +414,7 @@ fun levelOrder(root: TreeNode?): List<List<Int>> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func levelOrder(_ root: TreeNode?) -> [[Int]] {
@@ -409,7 +436,7 @@ func levelOrder(_ root: TreeNode?) -> [[Int]] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<List<int>> levelOrder(TreeNode? root) {
@@ -432,7 +459,7 @@ List<List<int>> levelOrder(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function levelOrder(root: TreeNode | null): number[][] {
@@ -455,6 +482,9 @@ function levelOrder(root: TreeNode | null): number[][] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ## Q17. Lowest Common Ancestor of BST
 
 **Topic:** Trees
@@ -469,7 +499,9 @@ Walk from root: if both < node go left; both > go right; else node is LCA.
 
 **Complexity:** Time O(h), Space O(1) iterative
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun lowestCommonAncestor(root: TreeNode?, p: TreeNode?, q: TreeNode?): TreeNode? {
@@ -486,7 +518,7 @@ fun lowestCommonAncestor(root: TreeNode?, p: TreeNode?, q: TreeNode?): TreeNode?
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func lowestCommonAncestor(_ root: TreeNode?, _ p: TreeNode?, _ q: TreeNode?) -> TreeNode? {
@@ -501,7 +533,7 @@ func lowestCommonAncestor(_ root: TreeNode?, _ p: TreeNode?, _ q: TreeNode?) -> 
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 TreeNode? lowestCommonAncestor(TreeNode? root, TreeNode? p, TreeNode? q) {
@@ -516,7 +548,7 @@ TreeNode? lowestCommonAncestor(TreeNode? root, TreeNode? p, TreeNode? q) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function lowestCommonAncestor(root: TreeNode | null, p: TreeNode | null, q: TreeNode | null): TreeNode | null {
@@ -530,6 +562,9 @@ function lowestCommonAncestor(root: TreeNode | null, p: TreeNode | null, q: Tree
   return null;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q18. Binary Search
 
@@ -545,7 +580,9 @@ Classic mid compare; watch overflow-safe mid.
 
 **Complexity:** Time O(log n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun search(nums: IntArray, target: Int): Int {
@@ -562,7 +599,7 @@ fun search(nums: IntArray, target: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func search(_ nums: [Int], _ target: Int) -> Int {
@@ -576,7 +613,7 @@ func search(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int search(List<int> nums, int target) {
@@ -590,7 +627,7 @@ int search(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function search(nums: number[], target: number): number {
@@ -603,6 +640,9 @@ function search(nums: number[], target: number): number {
   return -1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q19. Search Insert Position (Lower Bound)
 
@@ -618,7 +658,9 @@ Lower bound binary search — first index with `nums[i] >= target`.
 
 **Complexity:** Time O(log n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun searchInsert(nums: IntArray, target: Int): Int {
@@ -631,7 +673,7 @@ fun searchInsert(nums: IntArray, target: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func searchInsert(_ nums: [Int], _ target: Int) -> Int {
@@ -644,7 +686,7 @@ func searchInsert(_ nums: [Int], _ target: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int searchInsert(List<int> nums, int target) {
@@ -657,7 +699,7 @@ int searchInsert(List<int> nums, int target) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function searchInsert(nums: number[], target: number): number {
@@ -669,6 +711,9 @@ function searchInsert(nums: number[], target: number): number {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Q20. Find Peak Element
 
@@ -684,7 +729,9 @@ Binary search on slope: if `mid < mid+1` climb right, else left. Ends are peaks 
 
 **Complexity:** Time O(log n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun findPeakElement(nums: IntArray): Int {
@@ -697,7 +744,7 @@ fun findPeakElement(nums: IntArray): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func findPeakElement(_ nums: [Int]) -> Int {
@@ -710,7 +757,7 @@ func findPeakElement(_ nums: [Int]) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int findPeakElement(List<int> nums) {
@@ -723,7 +770,7 @@ int findPeakElement(List<int> nums) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function findPeakElement(nums: number[]): number {
@@ -735,6 +782,9 @@ function findPeakElement(nums: number[]): number {
   return lo;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 

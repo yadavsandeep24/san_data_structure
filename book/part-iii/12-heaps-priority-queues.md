@@ -56,7 +56,11 @@ pop():
 | **Dart** | No stdlib heap — use a package (`collection` PriorityQueue) or manual binary heap |
 | **TypeScript** | No stdlib — implement a small `BinaryHeap` class (below) |
 
-### Kotlin PriorityQueue
+<!-- tabs:start -->
+
+#### **Kotlin**
+
+*PriorityQueue*
 
 ```kotlin
 val minPq = java.util.PriorityQueue<Int>()
@@ -66,7 +70,9 @@ minPq.poll() // 1
 val maxPq = java.util.PriorityQueue<Int>(compareByDescending { it })
 ```
 
-### Swift min-heap sketch
+#### **Swift**
+
+*min-heap sketch*
 
 ```swift
 struct MinHeap {
@@ -103,7 +109,9 @@ struct MinHeap {
 }
 ```
 
-### Dart — package pattern or manual
+#### **Dart**
+
+*package pattern or manual*
 
 With `package:collection`:
 
@@ -117,7 +125,9 @@ pq.removeFirst(); // 1
 
 Manual heap mirrors the Swift structure (`List<int>`, sift up/down). Prefer the package in apps; know the manual version for interviews.
 
-### TypeScript binary heap class
+#### **TypeScript**
+
+*binary heap class*
 
 Generic min-heap: pass a comparator `(a, b) => number` (negative when `a` should be above `b`). Default compares numbers.
 
@@ -164,6 +174,9 @@ class MinHeap<T = number> {
   }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ## Classic patterns
 

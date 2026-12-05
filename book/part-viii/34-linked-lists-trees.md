@@ -26,7 +26,9 @@ Companion index: [`solutions/ch34/README.md`](../../solutions/ch34/README.md)
 
 Every entry below uses these two classes (same shape as Chapter 29 and Chapter 30). Q3 defines its own `Node` because it needs a `random` field.
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class ListNode(var `val`: Int, var next: ListNode? = null)
@@ -37,7 +39,7 @@ class TreeNode(var `val`: Int) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class ListNode {
@@ -54,7 +56,7 @@ final class TreeNode {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class ListNode {
@@ -71,7 +73,7 @@ class TreeNode {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class ListNode {
@@ -87,6 +89,9 @@ class TreeNode {
   constructor(val = 0) { this.val = val; }
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -106,7 +111,9 @@ Brute force: copy nodes into an array and relink with two indices, O(n) extra sp
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun reorderList(head: ListNode?) {
@@ -142,7 +149,7 @@ fun reorderList(head: ListNode?) {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func reorderList(_ head: ListNode?) {
@@ -161,7 +168,7 @@ func reorderList(_ head: ListNode?) {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 void reorderList(ListNode? head) {
@@ -191,7 +198,7 @@ void reorderList(ListNode? head) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function reorderList(head: ListNode | null): void {
@@ -227,6 +234,9 @@ function reorderList(head: ListNode | null): void {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q2. Remove Nth Node From End of List (Drop the Nth-Latest Notification)
@@ -245,7 +255,9 @@ Brute force: count the length, then walk `length - n` steps, which takes two pas
 
 **Complexity:** Time O(n), Space O(1)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun removeNthFromEnd(head: ListNode?, n: Int): ListNode? {
@@ -262,7 +274,7 @@ fun removeNthFromEnd(head: ListNode?, n: Int): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func removeNthFromEnd(_ head: ListNode?, _ n: Int) -> ListNode? {
@@ -280,7 +292,7 @@ func removeNthFromEnd(_ head: ListNode?, _ n: Int) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 ListNode? removeNthFromEnd(ListNode? head, int n) {
@@ -297,7 +309,7 @@ ListNode? removeNthFromEnd(ListNode? head, int n) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
@@ -313,6 +325,9 @@ function removeNthFromEnd(head: ListNode | null, n: number): ListNode | null {
   return dummy.next;
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -332,7 +347,9 @@ Brute force: for each node find its `random` target's position by walking from t
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 class Node(var `val`: Int) {
@@ -358,7 +375,7 @@ fun copyRandomList(head: Node?): Node? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 final class Node {
@@ -386,7 +403,7 @@ func copyRandomList(_ head: Node?) -> Node? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 class Node {
@@ -410,7 +427,7 @@ Node? copyRandomList(Node? head) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 class Node {
@@ -432,6 +449,9 @@ function copyRandomList(head: Node | null): Node | null {
 }
 ```
 
+<!-- tabs:end -->
+
+
 **Mobile note:** This is the classic reason to deep-copy before handing state to another screen or thread: a shallow copy would share `random` targets with the original.
 
 ---
@@ -452,7 +472,9 @@ Brute force: convert to numbers, add, convert back, which overflows on long inpu
 
 **Complexity:** Time O(max(m, n)), Space O(max(m, n)) for the output
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun addTwoNumbers(l1: ListNode?, l2: ListNode?): ListNode? {
@@ -473,7 +495,7 @@ fun addTwoNumbers(l1: ListNode?, l2: ListNode?): ListNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func addTwoNumbers(_ l1: ListNode?, _ l2: ListNode?) -> ListNode? {
@@ -494,7 +516,7 @@ func addTwoNumbers(_ l1: ListNode?, _ l2: ListNode?) -> ListNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 ListNode? addTwoNumbers(ListNode? l1, ListNode? l2) {
@@ -515,7 +537,7 @@ ListNode? addTwoNumbers(ListNode? l1, ListNode? l2) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | null {
@@ -533,6 +555,9 @@ function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | nul
   return dummy.next;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** Arbitrary-precision addition is what `BigDecimal` / `BigInt` do internally; in a payments app you use those (or integer minor units) rather than hand-rolled digit lists, but the carry loop is the same.
 
@@ -554,7 +579,9 @@ Brute force: for every node compute the left and right heights separately, O(n²
 
 **Complexity:** Time O(n), Space O(h) recursion
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun diameterOfBinaryTree(root: TreeNode?): Int {
@@ -571,7 +598,7 @@ fun diameterOfBinaryTree(root: TreeNode?): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func diameterOfBinaryTree(_ root: TreeNode?) -> Int {
@@ -588,7 +615,7 @@ func diameterOfBinaryTree(_ root: TreeNode?) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int diameterOfBinaryTree(TreeNode? root) {
@@ -605,7 +632,7 @@ int diameterOfBinaryTree(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function diameterOfBinaryTree(root: TreeNode | null): number {
@@ -621,6 +648,9 @@ function diameterOfBinaryTree(root: TreeNode | null): number {
   return best;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** On Android the deepest View hierarchy or Compose composition branch is what drives measure and layout cost. Deep recursion on a huge or skewed tree can overflow the stack, so production tools walk iteratively.
 
@@ -642,7 +672,9 @@ Brute force: call a separate `height()` at every node, O(n²) worst case. Optima
 
 **Complexity:** Time O(n), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isBalanced(root: TreeNode?): Boolean {
@@ -658,7 +690,7 @@ fun isBalanced(root: TreeNode?): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isBalanced(_ root: TreeNode?) -> Bool {
@@ -674,7 +706,7 @@ func isBalanced(_ root: TreeNode?) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isBalanced(TreeNode? root) {
@@ -690,7 +722,7 @@ bool isBalanced(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isBalanced(root: TreeNode | null): boolean {
@@ -705,6 +737,9 @@ function isBalanced(root: TreeNode | null): boolean {
   return height(root) !== -1;
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** The sentinel-return trick (one value carries both "height" and "failed") keeps the walk to one pass, the same way a lint check over a View tree or composition tree should report the first offender without re-walking subtrees.
 
@@ -726,7 +761,9 @@ Brute force (the expected interview answer): at every node of `root` run a `same
 
 **Complexity:** Time O(m · n) worst case, Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun isSubtree(root: TreeNode?, subRoot: TreeNode?): Boolean {
@@ -740,7 +777,7 @@ fun isSubtree(root: TreeNode?, subRoot: TreeNode?): Boolean {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func isSubtree(_ root: TreeNode?, _ subRoot: TreeNode?) -> Bool {
@@ -754,7 +791,7 @@ func isSubtree(_ root: TreeNode?, _ subRoot: TreeNode?) -> Bool {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 bool isSubtree(TreeNode? root, TreeNode? subRoot) {
@@ -769,7 +806,7 @@ bool isSubtree(TreeNode? root, TreeNode? subRoot) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function isSubtree(root: TreeNode | null, subRoot: TreeNode | null): boolean {
@@ -781,6 +818,9 @@ function isSubtree(root: TreeNode | null, subRoot: TreeNode | null): boolean {
   return same(root, subRoot) || isSubtree(root.left, subRoot) || isSubtree(root.right, subRoot);
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This is the same question a UI test asks when it looks for a component subtree. Espresso matches against the View tree and Compose test finders match against the semantics tree, so structural matching is what both are doing.
 
@@ -802,7 +842,9 @@ Brute force: collect every level fully into lists and then take each list's last
 
 **Complexity:** Time O(n), Space O(w) where w is the widest level
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun rightSideView(root: TreeNode?): List<Int> {
@@ -823,7 +865,7 @@ fun rightSideView(root: TreeNode?): List<Int> {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func rightSideView(_ root: TreeNode?) -> [Int] {
@@ -843,7 +885,7 @@ func rightSideView(_ root: TreeNode?) -> [Int] {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 List<int> rightSideView(TreeNode? root) {
@@ -863,7 +905,7 @@ List<int> rightSideView(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function rightSideView(root: TreeNode | null): number[] {
@@ -883,6 +925,9 @@ function rightSideView(root: TreeNode | null): number[] {
 }
 ```
 
+<!-- tabs:end -->
+
+
 ---
 
 ## Q9. Count Good Nodes in Binary Tree (Record-High Checkpoints)
@@ -901,7 +946,9 @@ Brute force: for each node walk back up its path, O(n·h). Optimal: DFS passing 
 
 **Complexity:** Time O(n), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun goodNodes(root: TreeNode?): Int {
@@ -915,7 +962,7 @@ fun goodNodes(root: TreeNode?): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func goodNodes(_ root: TreeNode?) -> Int {
@@ -929,7 +976,7 @@ func goodNodes(_ root: TreeNode?) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int goodNodes(TreeNode? root) {
@@ -943,7 +990,7 @@ int goodNodes(TreeNode? root) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function goodNodes(root: TreeNode | null): number {
@@ -956,6 +1003,9 @@ function goodNodes(root: TreeNode | null): number {
   return dfs(root, -Infinity);
 }
 ```
+
+<!-- tabs:end -->
+
 
 ---
 
@@ -975,7 +1025,9 @@ Brute force: collect the full in-order list, then index `k - 1`, which is O(n) t
 
 **Complexity:** Time O(h + k), Space O(h)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun kthSmallest(root: TreeNode?, k: Int): Int {
@@ -995,7 +1047,7 @@ fun kthSmallest(root: TreeNode?, k: Int): Int {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func kthSmallest(_ root: TreeNode?, _ k: Int) -> Int {
@@ -1012,7 +1064,7 @@ func kthSmallest(_ root: TreeNode?, _ k: Int) -> Int {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 int kthSmallest(TreeNode? root, int k) {
@@ -1032,7 +1084,7 @@ int kthSmallest(TreeNode? root, int k) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function kthSmallest(root: TreeNode | null, k: number): number {
@@ -1051,6 +1103,9 @@ function kthSmallest(root: TreeNode | null, k: number): number {
   throw new Error("k > number of nodes");
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** If the tree changes often and k-th queries are hot, store subtree sizes in each node (an order-statistic tree) to answer in O(h). A sorted list behind a paging source is often the simpler mobile answer.
 
@@ -1072,7 +1127,9 @@ Brute force: for each root scan `inorder` linearly to find it and slice arrays, 
 
 **Complexity:** Time O(n), Space O(n)
 
-### Kotlin
+<!-- tabs:start -->
+
+#### **Kotlin**
 
 ```kotlin
 fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
@@ -1091,7 +1148,7 @@ fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
 }
 ```
 
-### Swift
+#### **Swift**
 
 ```swift
 func buildTree(_ preorder: [Int], _ inorder: [Int]) -> TreeNode? {
@@ -1110,7 +1167,7 @@ func buildTree(_ preorder: [Int], _ inorder: [Int]) -> TreeNode? {
 }
 ```
 
-### Dart
+#### **Dart**
 
 ```dart
 TreeNode? buildTree(List<int> preorder, List<int> inorder) {
@@ -1129,7 +1186,7 @@ TreeNode? buildTree(List<int> preorder, List<int> inorder) {
 }
 ```
 
-### TypeScript
+#### **TypeScript**
 
 ```typescript
 function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
@@ -1147,6 +1204,9 @@ function buildTree(preorder: number[], inorder: number[]): TreeNode | null {
   return build(0, inorder.length - 1);
 }
 ```
+
+<!-- tabs:end -->
+
 
 **Mobile note:** This is why one traversal alone cannot round-trip a tree, but preorder plus inorder (or preorder with null markers, as in Ch 30 Q5) can, which matters when you persist a navigation or layout tree.
 
